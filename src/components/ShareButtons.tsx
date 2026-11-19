@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link2, Linkedin, Twitter } from "lucide-react";
+import { Link2, Twitter } from "lucide-react";
 
 export default function ShareButtons({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);
@@ -40,7 +40,8 @@ export default function ShareButtons({ title, slug }: { title: string; slug: str
           rel="noopener noreferrer"
           className={btnClass}
         >
-          <Linkedin size={13} strokeWidth={1.8} /> Share on LinkedIn
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/linkedin.svg" alt="" width={13} height={13} /> Share on LinkedIn
         </a>
         <button onClick={copyLink} className={btnClass}>
           <Link2 size={13} strokeWidth={1.8} />

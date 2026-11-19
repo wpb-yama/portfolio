@@ -228,7 +228,73 @@ export const thumbnailMap: Record<string, (c: string) => React.ReactElement> = {
   "cricket-odds-ai":      (c) => <ThumbCricketAI c={c} />,
 };
 
-export default function ArticleCard({ article, heroHeight = 140 }: { article: Article; heroHeight?: number }) {
+export default function ArticleCard({
+  article,
+  heroHeight = 140,
+  variant = "default",
+}: {
+  article: Article;
+  heroHeight?: number;
+  variant?: "default" | "paper";
+}) {
+  if (variant === "paper") return <PaperArticleCard article={article} heroHeight={heroHeight} />;
+  return <DefaultArticleCard article={article} heroHeight={heroHeight} />;
+}
+
+// Warm "paper" card used on the homepage
+function PaperArticleCard({ article, heroHeight }: { article: Article; heroHeight: number }) {
+  const s = categoryStyles[article.category] ?? fallback;
+  const thumb = thumbnailMap[article.slug];
+  return (
+    <Link
+      href={`/articles/${article.slug}`}
+      className="hover:-translate-y-[3px] hover:shadow-[0_12px_28px_rgba(36,36,36,0.08)] transition-all duration-300"
+      style={{
+        textDecoration: "none",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        background: "var(--surface)",
+        border: "1px solid var(--line)",
+        borderRadius: 24,
+        padding: 10,
+      }}
+    >
+      <div
+        style={{
+          height: heroHeight,
+          backgroundColor: article.thumbnailBg ?? s.heroBg,
+          borderRadius: 16,
+          overflow: "hidden",
+          flexShrink: 0,
+        }}
+      >
+        {article.featuredImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={article.featuredImage}
+            alt={article.title}
+            style={{ width: "100%", height: "100%", objectFit: article.thumbnailFit ?? "cover", display: "block" }}
+          />
+        ) : thumb ? thumb(s.color) : null}
+      </div>
+      <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>
+        <span className="proj-tag" style={{ alignSelf: "flex-start", marginBottom: 10, fontSize: 10 }}>
+          {article.category}
+        </span>
+        <p style={{ fontFamily: "var(--font-serif)", fontSize: 19, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, flex: 1, margin: 0 }}>
+          {article.title}
+        </p>
+        <div className="label-mono" style={{ marginTop: 12, display: "flex", justifyContent: "space-between", fontSize: 10 }}>
+          <span>{article.date}</span>
+          <span>{article.readTime}</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+function DefaultArticleCard({ article, heroHeight }: { article: Article; heroHeight: number }) {
   const s = categoryStyles[article.category] ?? fallback;
   const thumb = thumbnailMap[article.slug];
 

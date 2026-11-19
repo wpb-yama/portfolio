@@ -17,21 +17,19 @@ const recent = [...articles]
 
 export default function LatestArticles() {
   return (
-    <section style={{ padding: "1rem 0", background: "#FFFFFF" }}>
-      <div style={{ maxWidth: "64rem", margin: "0 auto", padding: "0 1.5rem" }}>
+    <section style={{ padding: "3rem 0", background: "transparent" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
 
-        <div className="flex items-start justify-between mb-8">
+        <div className="flex items-start justify-between mb-5">
           <div>
-            <h2 className="text-2xl font-bold text-[#1C1C1C] tracking-tight mb-1">
-              Articles
-            </h2>
-            <p className="text-sm text-[#888888]">
+            <p className="label-mono" style={{ margin: "0 0 10px" }}>Articles</p>
+            <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: 0, maxWidth: 480, lineHeight: 1.5 }}>
               Thoughts on product, technology, and building things
             </p>
           </div>
           <Link
             href="/articles"
-            className="flex-shrink-0 inline-flex items-center text-[12px] font-medium text-[#888] border border-[#EBEBEB] rounded-full px-3.5 py-1.5 hover:border-[#1C1C1C] hover:text-[#1C1C1C] transition-all duration-150"
+            className="flex-shrink-0 inline-flex items-center font-mono uppercase tracking-[0.08em] text-[11px] text-ink-soft border border-line rounded-full px-3.5 py-1.5 hover:border-ink hover:text-ink transition-all duration-150"
           >
             See All
           </Link>
@@ -39,7 +37,7 @@ export default function LatestArticles() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-8">
           {recent.map((article) => (
-            <ArticleCard key={article.slug} article={article} heroHeight={140} />
+            <ArticleCard key={article.slug} article={article} heroHeight={130} variant="paper" />
           ))}
         </div>
 

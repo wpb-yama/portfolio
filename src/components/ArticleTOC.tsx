@@ -1,16 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 export type TOCItem = { id: string; text: string; level: 2 | 3 };
 
-export default function ArticleTOC({ items }: { items: TOCItem[] }) {
+const mono = "'Source Code Pro', ui-monospace, monospace";
+
+// Left rail for article pages: back link, table of contents, back to top.
+export default function ArticleTOC({ items, backHref = "/", backLabel = "Home" }: { items: TOCItem[]; backHref?: string; backLabel?: string }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
 
   useEffect(() => {
     if (!items.length) return;
     const observers: IntersectionObserver[] = [];
-
     items.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -21,7 +24,6 @@ export default function ArticleTOC({ items }: { items: TOCItem[] }) {
       obs.observe(el);
       observers.push(obs);
     });
-
     return () => observers.forEach((o) => o.disconnect());
   }, [items]);
 
@@ -29,31 +31,65 @@ export default function ArticleTOC({ items }: { items: TOCItem[] }) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }
 
-  if (!items.length) return null;
-
   return (
-    <nav>
-      <p className="text-[10px] uppercase tracking-widest text-[#AAA] mb-4">
-        On This Page
-      </p>
-      <ul>
-        {items.map(({ id, text, level }) => (
-          <li key={id}>
-            <button
-              onClick={() => scrollTo(id)}
-              className={`w-full text-left py-[5px] border-l-2 leading-[1.4] transition-colors duration-150 ${
-                level === 3 ? "pl-[22px] text-[11px]" : "pl-3 text-[12px]"
-              } ${
-                active === id
-                  ? "text-[#1C1C1C] font-medium border-l-[#1C1C1C]"
-                  : "text-[#888] border-transparent hover:text-[#1C1C1C] hover:border-[#CCC]"
-              }`}
-            >
-              {text}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <aside
+      className="hidden md:flex fixed top-0 left-0 bottom-0 z-40 flex-col justify-between"
+      style={{ width: 303, background: "var(--surface)", borderRight: "1px solid var(--line)", padding: "40px 40px 24px" }}
+    >
+      <div>
+        <Link
+          href={backHref}
+          className="hover:text-ink transition-colors"
+          style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", color: "var(--ink)" }}
+        >
+          ← {backLabel}
+        </Link>
+
+        {items.length > 0 && (
+          <>
+            <div style={{ background: "var(--paper)", borderRadius: 16, padding: 12, marginTop: 36 }}>
+              <p style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", margin: "4px 8px 8px" }}>
+                Table of contents
+              </p>
+              <nav style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                {items.map(({ id, text }, i) => {
+                  const on = active === id;
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => scrollTo(id)}
+                      className="group flex items-center justify-between gap-2 text-left transition-colors hover:text-ink hover:bg-[var(--line)]"
+                      style={{
+                        padding: "8px 12px",
+                        borderRadius: 10,
+                        fontFamily: "var(--font-sans)",
+                        fontSize: 16,
+                        color: on ? "var(--ink)" : "var(--ink-mute)",
+                        ...(on ? { background: "var(--line)" } : {}),
+                        border: 0,
+                        cursor: "pointer",
+                      }}
+                    >
+                      <span>
+                        {String(i + 1).padStart(2, "0")}. {text}
+                      </span>
+                      <span className="transition-transform duration-200 group-hover:translate-x-1" style={{ flexShrink: 0 }}>→</span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+          </>
+        )}
+      </div>
+
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="hover:text-ink transition-colors text-left"
+        style={{ fontFamily: mono, fontSize: 13, textTransform: "uppercase", color: "var(--ink-soft)", background: "none", border: 0, cursor: "pointer", padding: 0 }}
+      >
+        ↑ Back to top
+      </button>
+    </aside>
   );
 }

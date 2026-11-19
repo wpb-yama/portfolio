@@ -1,140 +1,49 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
-const labItems = [
-  {
-    slug: "chicken-road",
-    title: "Chicken Road",
-    tag: "Games · Casino",
-    description:
-      "A casino-style Chicken Road game built with React and PixiJS. Cross 8 lanes of traffic, cash out before you get hit, and watch your multiplier climb.",
-    accent: "#f0c040",
-    image: "/images/labs/chicken-road.png",
-  },
-  {
-    slug: "apex-legends",
-    title: "Apex Tracker",
-    tag: "Tools",
-    description:
-      "Player stats and ALGS esports tracker for Apex Legends. Live ranked stats, full tournament standings from Y3 to Y6, match breakdowns, and player career histories.",
-    accent: "#CC1A1A",
-    image: "/images/labs/apex-legends.png",
-  },
-  {
-    slug: "youtube-tool",
-    title: "YouTube Tool",
-    tag: "Tools",
-    description:
-      "A local browser UI for downloading YouTube videos and pulling transcripts. No signup, no paywall, no ads. Built with Flask and yt-dlp.",
-    accent: "#E11D48",
-    image: "/images/labs/youtube-tool.png",
-  },
-  {
-    slug: "morphing-icons",
-    title: "Morphing Icons",
-    tag: "AI · Craft",
-    description:
-      "Every icon is built from exactly three SVG line elements. That single constraint makes it possible to morph between any two icons without crossfades or swaps.",
-    accent: "#3B5BDB",
-    image: "/images/labs/morphing-icons.png",
-  },
-  {
-    slug: "netflix-casino",
-    title: "Netflix Casino",
-    tag: "Entertainment",
-    description:
-      "Exploring how casinos can modernise their UI to replicate the Netflix experience — personalisation, content surfaces and reduced friction.",
-    accent: "#C0392B",
-    image: "/images/labs/netflix-casino.png",
-  },
-  {
-    slug: "splendor-rag",
-    title: "Boardgame RAG",
-    tag: "AI · Tools",
-    description:
-      "A RAG chatbot that answers Splendor rules questions using the base game and all three expansion rulebooks — Pinecone, Gemini 2 embeddings, and Claude Haiku.",
-    accent: "#4338CA",
-    image: "/images/labs/splendor-rag.png",
-  },
-  {
-    slug: "adaptive-reward-engine",
-    title: "Adaptive Reward Engine",
-    tag: "AI · Tools",
-    description:
-      "A contextual bandit system that personalises discount rewards in real time, maximising daily active engagement and reducing churn risk across iGaming and e-commerce platforms.",
-    accent: "#7C3AED",
-    image: "/images/labs/adaptive-reward-engine.png",
-  },
-];
+import { labItems } from "@/data/labs";
 
 type LabItem = (typeof labItems)[number];
 
-const DiagonalArrow = ({ className = "" }) => (
-  <svg
-    width="12" height="12" viewBox="0 0 24 24"
-    fill="none" stroke="currentColor" strokeWidth="2"
-    className={className}
-  >
-    <polyline points="7,17 17,7" />
-    <polyline points="7,7 17,7 17,17" />
-  </svg>
-);
-
 function LabCard({ item }: { item: LabItem }) {
-  const router = useRouter();
-
   return (
-    <div
-      className="group bg-white rounded-[20px] border border-[#EBEBEB] overflow-hidden flex flex-col transition-all duration-200 cursor-pointer hover:-translate-y-[3px] hover:shadow-xl"
-      onClick={() => router.push(`/lab/${item.slug}`)}
-    >
-      {/* Visual block */}
-      <div className="h-40 relative overflow-hidden">
+    <Link href={`/lab/${item.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
+      <div className="proj-media" style={{ aspectRatio: "16 / 10" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={item.image} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <img src={item.image} alt="" />
+        <span className="proj-cta">View lab</span>
       </div>
-
-      {/* Text content */}
-      <div className="p-6 flex-shrink-0">
-        <p className="text-[10px] font-semibold tracking-[0.1em] uppercase mb-1.5 text-[#AAA]">
-          {item.tag}
-        </p>
-        <h2 className="text-[1.15rem] leading-[1.25] mb-1.5 text-[#1C1C1C]">
+      <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>
+        <span className="proj-tag" style={{ alignSelf: "flex-start", marginBottom: 10, fontSize: 10 }}>{item.tag}</span>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 6px" }}>
           {item.title}
         </h2>
-        <div className="flex items-center justify-between mt-3">
-          <span className="text-[11px] text-[#AAA]">Concept</span>
-          <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-[#F5F5F5] border border-[#EBEBEB] transition-all duration-200 group-hover:bg-[#1C1C1C] group-hover:border-[#1C1C1C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-            <DiagonalArrow className="text-[#999] group-hover:text-white" />
-          </div>
-        </div>
+        <p style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-3">
+          {item.description}
+        </p>
       </div>
-    </div>
+    </Link>
   );
 }
 
 export default function LabPage() {
   return (
-    <div className="min-h-screen bg-white">
-
-      {/* Dark banner header */}
-      <div style={{ background: '#FFFFFF', padding: '80px 24px 72px', textAlign: 'center' }}>
-        <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#AAA', marginBottom: 20 }}>Lab.</p>
-        <h1 style={{ fontSize: '2.75rem', fontWeight: 700, color: '#1C1C1C', letterSpacing: '-1px', lineHeight: 1, margin: '0 0 20px 0' }}>Experiments &amp; Concepts</h1>
-        <p style={{ fontSize: 15, color: '#888', maxWidth: 480, margin: '0 auto' }}>Prototypes, side projects and things built for the sake of building.</p>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6">
-
-        {/* Lab grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-[14px] pb-20">
+    <main>
+      <div className="max-w-[1100px] mx-auto px-6 py-12">
+        <p className="label-mono" style={{ marginBottom: 12 }}>Lab</p>
+        <h1 style={{ fontSize: "clamp(2rem, 4vw, 2.75rem)", lineHeight: 1.15, margin: "0 0 12px" }}>
+          Experiments &amp; Concepts
+        </h1>
+        <p style={{ fontSize: 16, color: "var(--ink-soft)", margin: "0 0 40px" }}>
+          Prototypes, side projects and things built for the sake of building.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">
           {labItems.map((item) => (
             <LabCard key={item.slug} item={item} />
           ))}
         </div>
-
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-
+import { useRef, useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const testimonials = [
   {
@@ -94,142 +94,143 @@ const testimonials = [
   },
 ];
 
-const topRow = testimonials.slice(0, 6);
-const bottomRow = testimonials.slice(6);
-
-type Testimonial = (typeof testimonials)[number] & { avatar?: string };
-type Direction = "left" | "right";
-
-// Duration in ms for one full loop at normal and slow speed
-const LOOP_MS = {
-  normal: { left: 40_000, right: 44_000 },
-  slow:   { left: 160_000, right: 176_000 },
-};
-
-function TestimonialCard({ quote, name, role, company, avatar }: Testimonial) {
-  return (
-    <div className="w-[340px] flex-shrink-0 bg-white rounded-2xl shadow-sm p-5 flex flex-col gap-3 select-none">
-      <p className="text-[#1C1C1C] text-[12px] leading-relaxed flex-1">
-        &ldquo;{quote}&rdquo;
-      </p>
-      <div className="flex items-center gap-3">
-        {avatar ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={avatar}
-            alt={name}
-            className="w-8 h-8 rounded-full object-cover flex-shrink-0"
-          />
-        ) : (
-          <div className="w-8 h-8 rounded-full bg-[#F0F0F0] flex items-center justify-center flex-shrink-0">
-            <span className="text-[11px] font-semibold text-[#AAA]">
-              {name.charAt(0)}
-            </span>
-          </div>
-        )}
-        <div>
-          <p className="text-[#1C1C1C] text-[12px] font-semibold">{name}</p>
-          <p className="text-[#888888] text-[10px] mt-0.5">
-            {role} &middot; {company}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MarqueeRow({
-  cards,
-  direction,
-}: {
-  cards: Testimonial[];
-  direction: Direction;
-}) {
-  const doubled = [...cards, ...cards];
-  const trackRef  = useRef<HTMLDivElement>(null);
-
-  // Mutable refs — no re-renders needed
-  const posRef      = useRef(0);           // progress 0–1 through one loop
-  const slowRef     = useRef(false);
-  const lastTimeRef = useRef<number | null>(null);
-  const rafRef      = useRef<number>(0);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-
-    // Measure after first paint so scrollWidth is accurate
-    const totalWidth = el.scrollWidth / 2;
-
-    function tick(timestamp: number) {
-      if (lastTimeRef.current === null) lastTimeRef.current = timestamp;
-      const delta = timestamp - lastTimeRef.current;
-      lastTimeRef.current = timestamp;
-
-      const duration = slowRef.current
-        ? LOOP_MS.slow[direction]
-        : LOOP_MS.normal[direction];
-
-      // Advance position; wrap at 1 for seamless loop
-      posRef.current = (posRef.current + delta / duration) % 1;
-
-      // left scrolls 0→-totalWidth; right scrolls -totalWidth→0
-      const translateX =
-        direction === "left"
-          ? -posRef.current * totalWidth
-          : -(1 - posRef.current) * totalWidth;
-
-      if (el) el.style.transform = `translateX(${translateX}px)`;
-
-      rafRef.current = requestAnimationFrame(tick);
-    }
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [direction]);
-
-  return (
-    <div
-      className="overflow-visible w-full py-3"
-      onMouseEnter={() => { slowRef.current = true; }}
-      onMouseLeave={() => { slowRef.current = false; }}
-    >
-      <div ref={trackRef} className="flex gap-5 w-max">
-        {doubled.map((t, i) => (
-          <TestimonialCard key={`${t.name}-${i}`} {...t} />
-        ))}
-      </div>
-    </div>
-  );
-}
+const GAP = 16;
 
 export default function Testimonials() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(testimonials.length);
+
+  const perViewOf = (el: HTMLDivElement) => {
+    const card = el.children[0] as HTMLElement;
+    const step = card.offsetWidth + GAP;
+    return { step, perView: Math.max(1, Math.round((el.clientWidth + GAP) / step)) };
+  };
+
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el || !el.children[0]) return;
+    const { step, perView } = perViewOf(el);
+    const total = Math.ceil(testimonials.length / perView);
+    setPages(total);
+    setPage(Math.min(total - 1, Math.round(el.scrollLeft / (step * perView))));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  const goTo = (p: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const { step, perView } = perViewOf(el);
+    const clamped = Math.max(0, Math.min(pages - 1, p));
+    el.scrollTo({ left: clamped * perView * step, behavior: "smooth" });
+  };
+
+  const arrow: React.CSSProperties = {
+    width: 28,
+    height: 28,
+    borderRadius: 9999,
+    border: "1px solid var(--line)",
+    background: "var(--paper)",
+    color: "var(--ink-mute)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+  };
+
   return (
-    <section className="py-12 bg-[#FFFFFF]">
-      <div className="max-w-5xl mx-auto px-6 mb-10">
-        <div className="flex items-center gap-2 mb-1">
-<h2 className="text-2xl font-bold text-[#1C1C1C] tracking-tight">
-            What People Say
-          </h2>
-        </div>
-        <p className="text-sm text-[#888888] ">
+    <section className="py-12 bg-white">
+      <style>{`
+        .tm-track { scrollbar-width: none; }
+        .tm-track::-webkit-scrollbar { display: none; }
+        .tm-card { flex: 0 0 100%; }
+        @media (min-width: 768px) { .tm-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
+      `}</style>
+
+      <div className="max-w-[1100px] mx-auto px-6">
+        <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>
+          What People Say
+        </h2>
+        <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: "0 0 20px", lineHeight: 1.5 }}>
           Kind words from colleagues and collaborators
         </p>
-      </div>
 
-      <div
-        className="relative flex flex-col gap-5 overflow-hidden"
-        style={{
-          // Fade stops align with max-w-5xl (64rem) auto margins + px-6 (1.5rem) padding,
-          // matching the horizontal start of every other section on the page.
-          maskImage:
-            "linear-gradient(to right, transparent 0%, transparent max(0px, calc((100% - 64rem) / 2)), black calc(max(0px, (100% - 64rem) / 2) + 1.5rem), black calc(100% - max(0px, (100% - 64rem) / 2) - 1.5rem), transparent calc(100% - max(0px, (100% - 64rem) / 2)), transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, transparent max(0px, calc((100% - 64rem) / 2)), black calc(max(0px, (100% - 64rem) / 2) + 1.5rem), black calc(100% - max(0px, (100% - 64rem) / 2) - 1.5rem), transparent calc(100% - max(0px, (100% - 64rem) / 2)), transparent 100%)",
-        }}
-      >
-        <MarqueeRow cards={topRow} direction="left" />
-        <MarqueeRow cards={bottomRow} direction="right" />
+        <div
+          ref={ref}
+          className="tm-track"
+          onScroll={measure}
+          style={{ display: "flex", gap: GAP, overflowX: "auto", scrollSnapType: "x mandatory" }}
+        >
+          {testimonials.map((t) => (
+            <figure
+              key={t.name}
+              className="tm-card"
+              style={{
+                margin: 0,
+                scrollSnapAlign: "start",
+                border: "1px solid var(--line)",
+                borderRadius: 22,
+                background: "var(--surface)",
+                padding: 20,
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: 16,
+              }}
+            >
+              <blockquote style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: "var(--ink)" }}>
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <figcaption className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  style={{ width: 32, height: 32, borderRadius: 9999, objectFit: "cover", flexShrink: 0 }}
+                />
+                <div>
+                  <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", margin: 0 }}>{t.name}</p>
+                  <p style={{ fontSize: 12, color: "var(--ink-mute)", margin: "2px 0 0" }}>
+                    {t.role} &middot; {t.company}
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-center gap-3" style={{ marginTop: 20 }}>
+          <button type="button" aria-label="Previous" style={arrow} onClick={() => goTo(page - 1)}>
+            <ChevronLeft size={14} />
+          </button>
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: pages }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Page ${i + 1}`}
+                onClick={() => goTo(i)}
+                style={{
+                  width: 6,
+                  height: 6,
+                  padding: 0,
+                  border: 0,
+                  borderRadius: 9999,
+                  cursor: "pointer",
+                  background: i === page ? "var(--ink)" : "var(--line)",
+                }}
+              />
+            ))}
+          </div>
+          <button type="button" aria-label="Next" style={arrow} onClick={() => goTo(page + 1)}>
+            <ChevronRight size={14} />
+          </button>
+        </div>
       </div>
     </section>
   );

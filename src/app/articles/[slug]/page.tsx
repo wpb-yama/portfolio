@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import articles, { type BodyBlock } from "@/data/articles";
 import summaries from "@/data/summaries.json";
 import TLDRWidget from "@/components/TLDRWidget";
+import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
+import NextUp from "@/components/NextUp";
 
 // ── Static params ──────────────────────────────────────────────────────────────
 
@@ -30,7 +31,7 @@ function renderBlock(block: BodyBlock, index: number) {
         <h2
           key={index}
           id={block.id}
-          className={`text-[1.15rem] font-bold text-[#1C1C1C] mt-12 mb-4 leading-snug scroll-mt-8`}
+          className="text-[1.6rem] text-ink mt-14 mb-4 leading-tight scroll-mt-8"
         >
           {block.text}
         </h2>
@@ -40,14 +41,14 @@ function renderBlock(block: BodyBlock, index: number) {
         <h3
           key={index}
           id={block.id}
-          className={`text-[1.15rem] font-bold text-[#1C1C1C] mt-8 mb-3 leading-snug scroll-mt-8`}
+          className="text-[1.25rem] text-ink mt-8 mb-3 leading-snug scroll-mt-8"
         >
           {block.text}
         </h3>
       );
     case "p":
       return (
-        <p key={index} className="text-[15px] text-[#444] leading-[1.8] mb-5">
+        <p key={index} className="text-[16px] text-ink-soft leading-[1.8] mb-5">
           {block.text}
         </p>
       );
@@ -55,7 +56,7 @@ function renderBlock(block: BodyBlock, index: number) {
       return (
         <blockquote
           key={index}
-          className={`border-l-4 border-[#1C1C1C] pl-5 my-6 text-[1.15rem] text-[#1C1C1C] leading-snug italic`}
+          className="border-l-4 border-accent pl-5 my-6 text-[1.3rem] text-ink leading-snug italic font-serif"
         >
           {block.text}
         </blockquote>
@@ -64,8 +65,8 @@ function renderBlock(block: BodyBlock, index: number) {
       return (
         <ul key={index} className="my-5 flex flex-col gap-2">
           {block.items.map((item, i) => (
-            <li key={i} className="flex items-start gap-3 text-[14.5px] text-[#444] leading-relaxed">
-              <span className="mt-[6px] w-[5px] h-[5px] rounded-full bg-[#1C1C1C] flex-shrink-0" />
+            <li key={i} className="flex items-start gap-3 text-[16px] text-ink-soft leading-relaxed">
+              <span className="mt-[9px] w-[5px] h-[5px] rounded-full bg-accent flex-shrink-0" />
               {item}
             </li>
           ))}
@@ -75,18 +76,18 @@ function renderBlock(block: BodyBlock, index: number) {
       return (
         <div
           key={index}
-          className="my-6 flex gap-3 bg-[#FFFFFF] border border-[#EBEBEB] rounded-xl px-5 py-4"
+          className="my-6 flex gap-3 bg-surface border border-line rounded-2xl px-5 py-4"
         >
           <span className="text-[18px] flex-shrink-0 mt-[1px]">{block.icon}</span>
-          <p className="text-[13.5px] text-[#555] leading-relaxed">{block.text}</p>
+          <p className="text-[15px] text-ink-soft leading-relaxed">{block.text}</p>
         </div>
       );
     case "image":
       return (
         <figure key={index} className="my-8">
-          <img src={block.src} alt={block.alt} className="w-full rounded-xl border border-[#EBEBEB]" />
+          <img src={block.src} alt={block.alt} className="w-full rounded-2xl border border-line" />
           {block.caption && (
-            <figcaption className="text-[12px] text-[#AAA] text-center mt-3">{block.caption}</figcaption>
+            <figcaption className="label-mono text-center mt-3">{block.caption}</figcaption>
           )}
         </figure>
       );
@@ -109,72 +110,72 @@ export default async function ArticlePage({
   const bullets: string[] =
     (summaries as Record<string, string[]>)[slug] ?? [];
 
-  const related = articles.filter((a) => !a.hidden && article.relatedSlugs?.includes(a.slug));
+  const visible = articles.filter((a) => !a.hidden);
+  const nextUp =
+    visible.find((a) => article.relatedSlugs?.includes(a.slug)) ??
+    visible[(visible.findIndex((a) => a.slug === slug) + 1) % visible.length];
+
+  const toc: TOCItem[] = article.body
+    .filter((b): b is Extract<BodyBlock, { type: "h2" }> => b.type === "h2")
+    .map((b) => ({ id: b.id, text: b.text, level: 2 }));
 
   return (
-    <div className={`min-h-screen bg-[#FFFFFF]`}>
-      <div className="max-w-2xl mx-auto px-6 py-16">
+    <>
+      <ArticleTOC items={toc} backHref="/articles" backLabel="Articles" />
+      {/* -mt-20 pulls the paper background up under the layout's top offset */}
+      <div className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
+      <div className="max-w-[1020px] mx-auto px-6 py-10">
 
         {/* ── Article header ────────────────────────────────────────────────── */}
-        <div className="pb-12">
-          <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.6rem)", lineHeight: 1.15, color: "#1C1C1C", margin: "0 0 16px 0" }}>
+        <div style={{ padding: "0 0 32px" }}>
+          <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
+            <span className="proj-tag">{article.category}</span>
+            <span className="proj-tag">{article.readTime}</span>
+          </div>
+          <h1 style={{ fontFamily: "var(--font-serif)", fontWeight: 400, fontSize: "clamp(2rem, 4vw, 2.75rem)", lineHeight: 1.15, color: "var(--ink)", margin: "0 0 16px 0" }}>
+            <span style={{ color: "var(--accent)", marginRight: 10 }}>✳</span>
             {article.title}
           </h1>
-          <p style={{ fontSize: 15, color: "#666", lineHeight: 1.75, margin: "0 0 14px 0" }}>
+          <p style={{ fontSize: 16, color: "var(--ink-soft)", lineHeight: 1.6, margin: 0, maxWidth: 720 }}>
             {article.excerpt}
           </p>
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#888]">
-              {article.category}
-            </span>
-            <span className="text-[#DDD]">·</span>
-            <span className="text-[11px] text-[#AAA]">{article.date}</span>
-            <span className="text-[#DDD]">·</span>
-            <span className="text-[11px] text-[#AAA]">{article.readTime}</span>
-          </div>
+        </div>
+
+        {/* ── Meta card ─────────────────────────────────────────────────────── */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+          style={{ background: "var(--accent)", color: "#fff", borderRadius: 16, padding: "20px 24px", marginBottom: 48 }}
+        >
+          {[
+            ["Category", article.category],
+            ["Published", article.date],
+            ["Read time", article.readTime],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <p style={{ fontFamily: "var(--font-mono)", fontSize: 14, textTransform: "uppercase", margin: "0 0 6px" }}>{label}</p>
+              <p style={{ fontSize: 15, margin: 0, opacity: 0.85 }}>{value}</p>
+            </div>
+          ))}
         </div>
 
         {/* ── Content ───────────────────────────────────────────────────────── */}
-        <div>
+        <div className="max-w-[720px]">
           {bullets.length > 0 && <TLDRWidget bullets={bullets} />}
           {article.body.map((block, i) => renderBlock(block, i))}
-          <p className="text-[15px] text-[#888] leading-[1.8] mt-10 pt-8 border-t border-[#EBEBEB]">
+          <p className="text-[15px] leading-[1.8] mt-10 pt-8" style={{ color: "var(--ink-soft)", borderTop: "1px solid var(--line)" }}>
             Thanks for reading.<br />—Will
           </p>
         </div>
 
-        {/* ── Related articles ──────────────────────────────────────────────── */}
-        {related.length > 0 && (
-          <div className="mt-20 pt-10 border-t border-[#EBEBEB]">
-            <p className="text-[10px] uppercase tracking-widest text-[#AAA] mb-6">
-              Related Reading
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {related.map((a) => (
-                <Link
-                  key={a.slug}
-                  href={`/articles/${a.slug}`}
-                  className="group bg-white rounded-2xl border border-[#EBEBEB] p-6 hover:border-[#1C1C1C] transition-colors duration-150"
-                >
-                  <p className="text-[10px] uppercase tracking-widest text-[#AAA] mb-2">
-                    {a.category}
-                  </p>
-                  <h3 className={`text-[1.1rem] text-[#1C1C1C] leading-snug mb-2`}>
-                    {a.title}
-                  </h3>
-                  <p className="text-[12.5px] text-[#888] line-clamp-2 leading-relaxed mb-3">
-                    {a.excerpt}
-                  </p>
-                  <span className="text-[12px] font-medium text-[#888] group-hover:text-[#1C1C1C] transition-colors duration-150">
-                    Read →
-                  </span>
-                </Link>
-              ))}
-            </div>
+        {/* ── Next up ──────────────────────────────────────────────────────── */}
+        {nextUp && (
+          <div className="mt-16">
+            <NextUp href={`/articles/${nextUp.slug}`} title={nextUp.title} description={nextUp.excerpt} />
           </div>
         )}
 
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -53,9 +53,11 @@ export default function ChickenRoadPage() {
         <div style={{ marginBottom: 40 }}>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 12 }}>
             <div>
-              <p style={{ fontSize: 11, letterSpacing: "0.12em", color: "#AAA", textTransform: "uppercase", marginBottom: 8, marginTop: 0 }}>
-                Games · Casino · Experiment
-              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
+                {["Games", "Casino", "Experiment"].map((t) => (
+                  <span key={t} className="proj-tag">{t}</span>
+                ))}
+              </div>
               <h1 style={{ fontFamily: "Roobert, Manrope, Arial, sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 700, color: "#1C1C1C", margin: 0, letterSpacing: -1 }}>
                 Chicken Road
               </h1>

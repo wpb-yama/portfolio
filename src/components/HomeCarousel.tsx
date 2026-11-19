@@ -60,7 +60,7 @@ function DarkCard({ href, image, tag, title, award }: {
         flexShrink: 0,
         width: CARD_W,
         height: CARD_H,
-        borderRadius: 14,
+        borderRadius: 20,
         overflow: "hidden",
         position: "relative",
         display: "block",
@@ -104,8 +104,8 @@ function ArticleCarouselCard({ article }: { article: (typeof recentArticles)[num
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
-        background: "#fff",
-        border: "1px solid #EBEBEB",
+        background: "var(--surface)",
+        border: "1px solid var(--line)",
         textDecoration: "none",
         scrollSnapAlign: "start",
       }}
@@ -121,7 +121,7 @@ function ArticleCarouselCard({ article }: { article: (typeof recentArticles)[num
         <span style={{ fontSize: 10, fontWeight: 500, backgroundColor: s.badgeBg, color: s.badgeText, padding: "2px 7px", borderRadius: 4, alignSelf: "flex-start", marginBottom: 8 }}>
           {article.category}
         </span>
-        <p style={{ fontSize: 13, fontWeight: 500, color: "#1C1C1C", lineHeight: 1.4, flex: 1, margin: 0 }}>
+        <p style={{ fontFamily: "var(--font-serif)", fontSize: 16, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, flex: 1, margin: 0 }}>
           {article.title}
         </p>
         <div style={{ marginTop: 8, display: "flex", justifyContent: "space-between" }}>
@@ -143,11 +143,9 @@ function CarouselSection({ title, subtitle, href, children }: {
       {/* Header */}
       <div style={{ display: "flex", alignItems: subtitle ? "flex-start" : "baseline", justifyContent: "space-between", padding: "0 1.5rem", marginBottom: 14 }}>
         <div>
-          <h2 style={{ fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif", fontSize: 18, fontWeight: 700, color: "#1C1C1C", margin: 0, letterSpacing: "-0.02em" }}>
-            {title}
-          </h2>
+          <p className="label-mono" style={{ margin: 0 }}>{title}</p>
           {subtitle && (
-            <p style={{ fontSize: 12, color: "#888", margin: "2px 0 0" }}>{subtitle}</p>
+            <p style={{ fontSize: 12, color: "var(--ink-soft)", margin: "6px 0 0" }}>{subtitle}</p>
           )}
         </div>
         <Link
@@ -155,8 +153,8 @@ function CarouselSection({ title, subtitle, href, children }: {
           style={{
             fontSize: 12,
             fontWeight: 500,
-            color: "#888",
-            border: "1px solid #EBEBEB",
+            color: "var(--ink-soft)",
+            border: "1px solid var(--line)",
             borderRadius: 9999,
             padding: "6px 14px",
             textDecoration: "none",
@@ -193,36 +191,6 @@ function CarouselSection({ title, subtitle, href, children }: {
 export default function HomeCarousel() {
   return (
     <div>
-      <CarouselSection title="Featured Projects" subtitle="A selection of product work" href="/projects">
-        {projects.map((p) => (
-          <DarkCard key={p.slug} href={`/projects/${p.slug}`} image={p.image} tag={p.tag} title={p.title} award={p.award} />
-        ))}
-      </CarouselSection>
-
-      <CarouselSection title="Labs" subtitle="Experiments, prototypes, and side projects" href="/lab">
-        {labs.map((l, i) =>
-          l.slug === null ? (
-            <div
-              key={i}
-              style={{
-                flexShrink: 0,
-                width: CARD_W,
-                height: CARD_H,
-                borderRadius: 14,
-                overflow: "hidden",
-                position: "relative",
-                scrollSnapAlign: "start",
-              }}
-            >
-              <video src={l.video} autoPlay loop muted playsInline
-                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-            </div>
-          ) : (
-            <DarkCard key={l.slug} href={`/lab/${l.slug}`} image={l.image!} tag={l.tag} title={l.title} />
-          )
-        )}
-      </CarouselSection>
-
       <CarouselSection title="Articles" subtitle="Thoughts on product, technology, and building things" href="/articles">
         {recentArticles.map((a) => (
           <ArticleCarouselCard key={a.slug} article={a} />

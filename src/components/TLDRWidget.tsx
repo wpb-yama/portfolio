@@ -63,7 +63,7 @@ export default function TLDRWidget({ bullets }: { bullets: string[] }) {
       : "bg-[#1C1C1C] animate-pulse";
 
   return (
-    <div className="bg-white rounded-2xl border border-[#EBEBEB] shadow-sm overflow-hidden mb-8">
+    <div className="bg-surface rounded-2xl border border-line overflow-hidden mb-8">
 
       {/* ── Top accent bar ─────────────────────────────────────────────────── */}
       <div

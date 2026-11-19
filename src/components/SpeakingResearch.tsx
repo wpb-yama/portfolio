@@ -1,105 +1,128 @@
 "use client";
 
+import { useRef, useState, useEffect, useCallback } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const items = [
   { image: "/images/speaking_worktrips/speaking-turkey.jpg",     caption: "Speaking in Antalya, Turkey" },
-  { image: "/images/speaking_worktrips/team1.jpeg",              caption: "Client trip in Rio, Brazil" },
-  { image: "/images/speaking_worktrips/conference-london.jpg",   caption: "Conference in London, UK" },
-  { image: "/images/speaking_worktrips/team3.jpeg",              caption: "Maracanã in Rio, Brazil" },
-  { image: "/images/speaking_worktrips/research-manila.jpg",     caption: "Research team, Manila" },
-  { image: "/images/speaking_worktrips/team4.jpeg",              caption: "Work trip in Antalya, Turkey" },
   { image: "/images/speaking_worktrips/conference-saopaulo.jpg", caption: "Conference in São Paulo, Brazil" },
+  { image: "/images/speaking_worktrips/conference-london.jpg",   caption: "Conference in London, UK" },
+  { image: "/images/speaking_worktrips/research-manila.jpg",     caption: "Research team, Manila" },
+  { image: "/images/speaking_worktrips/team3.jpeg",              caption: "Maracanã in Rio, Brazil" },
+  { image: "/images/speaking_worktrips/team4.jpeg",              caption: "Work trip in Antalya, Turkey" },
+  { image: "/images/speaking_worktrips/team1.jpeg",              caption: "Client trip in Rio, Brazil" },
   { image: "/images/speaking_worktrips/team2.jpeg",              caption: "Work trip in Rio, Brazil" },
 ];
 
-// 15% smaller than original 320 × 220
-const CARD_W  = 272;
-const CARD_H  = 187;
-const CARD_GAP = 16;
-const STRIP_W = items.length * (CARD_W + CARD_GAP);
-
-const MASK =
-  "linear-gradient(to right, transparent 0%, transparent max(0px, calc((100% - 64rem) / 2)), black calc(max(0px, (100% - 64rem) / 2) + 1.5rem), black calc(100% - max(0px, (100% - 64rem) / 2) - 1.5rem), transparent calc(100% - max(0px, (100% - 64rem) / 2)), transparent 100%)";
+const GAP = 16;
 
 export default function SpeakingResearch() {
-  const doubled = [...items, ...items];
+  const ref = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(items.length);
+
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const card = el.children[0] as HTMLElement | undefined;
+    if (!card) return;
+    const step = card.offsetWidth + GAP;
+    const perView = Math.max(1, Math.round((el.clientWidth + GAP) / step));
+    setPages(Math.ceil(items.length / perView));
+    setPage(Math.min(Math.ceil(items.length / perView) - 1, Math.round(el.scrollLeft / (step * perView))));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  const goTo = (p: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(pages - 1, p));
+    const card = el.children[0] as HTMLElement;
+    const step = card.offsetWidth + GAP;
+    const perView = Math.max(1, Math.round((el.clientWidth + GAP) / step));
+    el.scrollTo({ left: clamped * perView * step, behavior: "smooth" });
+  };
+
+  const arrow: React.CSSProperties = {
+    width: 28,
+    height: 28,
+    borderRadius: 9999,
+    border: "1px solid var(--line)",
+    background: "var(--paper)",
+    color: "var(--ink-mute)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    cursor: "pointer",
+  };
 
   return (
-    <section className="pt-12 pb-12 bg-[#FFFFFF] overflow-hidden">
+    <section className="py-12 bg-white">
       <style>{`
-        @keyframes scroll-speaking {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-${STRIP_W}px); }
-        }
+        .sr-track { scrollbar-width: none; }
+        .sr-track::-webkit-scrollbar { display: none; }
+        .sr-card { flex: 0 0 calc((100% - ${GAP}px) / 2); }
+        @media (min-width: 768px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 3}px) / 4); } }
       `}</style>
 
-      {/* Header — constrained like every other section */}
-      <div className="max-w-5xl mx-auto px-6 mb-10">
-        <div className="flex items-center gap-2 mb-1">
-<h2 className="text-2xl font-bold text-[#1C1C1C] tracking-tight">
-            Speaking, Research &amp; Work Trips
-          </h2>
-        </div>
-        <p className="text-sm text-[#888888] ">
+      <div className="max-w-[1100px] mx-auto px-6">
+        <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>
+          Speaking, Research &amp; Work Trips
+        </h2>
+        <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: "0 0 20px", lineHeight: 1.5 }}>
           Conferences, workshops, and research sessions
         </p>
-      </div>
 
-      {/* Full-width carousel with edge fades matching Testimonials */}
-      <div
-        style={{
-          width: "100%",
-          overflow: "hidden",
-          maskImage: MASK,
-          WebkitMaskImage: MASK,
-        }}
-      >
         <div
-          style={{
-            display: "flex",
-            gap: CARD_GAP,
-            width: "max-content",
-            animation: `scroll-speaking ${items.length * 9}s linear infinite`,
-          }}
+          ref={ref}
+          className="sr-track"
+          onScroll={measure}
+          style={{ display: "flex", gap: GAP, overflowX: "auto", scrollSnapType: "x mandatory" }}
         >
-          {doubled.map((item, i) => (
-            <div
-              key={i}
-              style={{
-                width: CARD_W,
-                flexShrink: 0,
-                borderRadius: 14,
-                overflow: "hidden",
-                position: "relative",
-                border: "1px solid #EBEBEB",
-                boxSizing: "border-box",
-              }}
-            >
+          {items.map((item) => (
+            <figure key={item.image} className="sr-card" style={{ margin: 0, scrollSnapAlign: "start" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.image}
                 alt={item.caption}
-                style={{ width: "100%", height: CARD_H, objectFit: "cover", display: "block" }}
+                style={{ width: "100%", aspectRatio: "3 / 2", objectFit: "cover", display: "block", borderRadius: 22 }}
               />
-              {item.caption && (
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    padding: "24px 12px 10px",
-                    background: "linear-gradient(to top, rgba(0,0,0,0.55), transparent)",
-                    color: "white",
-                    fontSize: 11,
-                    fontWeight: 500,
-                  }}
-                >
-                  {item.caption}
-                </div>
-              )}
-            </div>
+              <figcaption style={{ fontSize: 14, color: "var(--ink)", marginTop: 12 }}>{item.caption}</figcaption>
+            </figure>
           ))}
+        </div>
+
+        <div className="flex items-center justify-center gap-3" style={{ marginTop: 20 }}>
+          <button type="button" aria-label="Previous" style={arrow} onClick={() => goTo(page - 1)}>
+            <ChevronLeft size={14} />
+          </button>
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: pages }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Page ${i + 1}`}
+                onClick={() => goTo(i)}
+                style={{
+                  width: 6,
+                  height: 6,
+                  padding: 0,
+                  border: 0,
+                  borderRadius: 9999,
+                  cursor: "pointer",
+                  background: i === page ? "var(--ink)" : "var(--line)",
+                }}
+              />
+            ))}
+          </div>
+          <button type="button" aria-label="Next" style={arrow} onClick={() => goTo(page + 1)}>
+            <ChevronRight size={14} />
+          </button>
         </div>
       </div>
     </section>

@@ -1,0 +1,143 @@
+import Link from "next/link";
+import projects from "@/data/projects";
+
+// Card media (video/image) per project slug
+const media: Record<string, string> = {
+  "casino-rebuild": "/images/casino-rebuild/zeus_bass.jpg",
+  "sportsbook-rebuild": "/images/sportsbook/messi_ronaldo.jpg",
+  pickem: "/videos/pickem-1.webm",
+  reveals: "/images/reveals/reveals-thumb2.png",
+};
+
+// Short card-sized stats (full versions live on each project page)
+const stats: Record<string, { value: string; label: string }[]> = {
+  "casino-rebuild": [
+    { value: "1 mo", label: "Brief to Live" },
+    { value: "8", label: "New widgets" },
+    { value: "~85%", label: "First pass usable" },
+  ],
+  "sportsbook-rebuild": [
+    { value: "1 mo", label: "Brief to Live" },
+    { value: "4", label: "New widgets" },
+    { value: "65%", label: "Bets in-play" },
+  ],
+  pickem: [
+    { value: "10 mo", label: "Concept to live" },
+    { value: "5", label: "Continents" },
+    { value: "3", label: "Aggregator deals" },
+  ],
+  reveals: [
+    { value: "30%+", label: "Daily logins" },
+    { value: "AI", label: "Personalised" },
+    { value: "3 mo", label: "Idea to shipped" },
+  ],
+};
+
+// Card-specific descriptions (project data keeps the longer versions)
+const descriptions: Record<string, string> = {
+  "casino-rebuild": "A B2B casino rebuilt end to end in one month",
+  "sportsbook-rebuild": "A legacy Sportsbook rebuilt live-first for mobile",
+  pickem: "A B2B 'More or Less' player props sportsbook",
+  reveals: "AI-powered personalisation to increase DAU",
+};
+
+type Project = {
+  slug: string;
+  gradient?: string;
+  title: string;
+  description: string;
+  type?: string;
+  category?: string[];
+  duration?: string;
+  season?: string;
+  role?: string;
+  dateRange?: string;
+  heroAward?: { title: string } | null;
+  impactStats?: { value: string; label: string }[];
+};
+
+const featured = (projects as Project[]).filter(
+  (p) => media[p.slug] || p.slug === "casino-rebuild" || p.slug === "sportsbook-rebuild"
+);
+
+function Media({ src, title }: { src: string; title: string }) {
+  const isVideo = src.endsWith(".webm") || src.endsWith(".mp4");
+  return isVideo ? (
+    <video src={src} autoPlay loop muted playsInline />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={title} />
+  );
+}
+
+export default function FeaturedProjectsList() {
+  return (
+    <section style={{ padding: "3rem 0" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
+        <div className="mb-5">
+          <p className="label-mono" style={{ margin: "0 0 10px" }}>Featured Projects</p>
+          <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: 0, maxWidth: 480, lineHeight: 1.5 }}>
+            A selection of product work
+          </p>
+        </div>
+
+        <div className="proj-grid proj-grid--3">
+          {[0, 1, 2].map((col) => (
+            <div key={col} className="proj-col">
+          {featured.map((p, i) => i % 3 === col && (
+            <Link key={p.slug} href={`/projects/${p.slug}`} className="proj-card is-link" style={{ order: i }}>
+              <div className="proj-media">
+                {media[p.slug] ? (
+                  <Media src={media[p.slug]} title={p.title} />
+                ) : (
+                  <div style={{ width: "100%", height: "100%", background: p.gradient }} />
+                )}
+                <span className="proj-cta">View case study</span>
+              </div>
+
+              <div className="flex items-start justify-between gap-3" style={{ marginTop: 16 }}>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 400, lineHeight: 1.1, margin: 0 }}>
+                  {p.title}
+                </h3>
+                <span className="proj-tag">{p.category?.[0] ?? "Project"}</span>
+              </div>
+              <p className="proj-desc" style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-soft)", margin: "8px 0 0" }}>
+                {descriptions[p.slug] ?? p.description}
+              </p>
+
+              <div className="proj-stats">
+                {(stats[p.slug] ?? p.impactStats ?? []).slice(0, 3).map((s) => (
+                  <div key={s.label}>
+                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 20, lineHeight: 1.1 }}>{s.value}</div>
+                    <div className="label-mono" style={{ fontSize: 10, marginTop: 4 }}>{s.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="proj-more">
+                <div>
+                  <dl className="proj-meta">
+                    <dt>Role</dt>
+                    <dd>{p.role ?? "Product Manager"}</dd>
+                    <dt>Focus</dt>
+                    <dd>{(p.category ?? []).join(", ")}</dd>
+                    <dt>Timeframe</dt>
+                    <dd>{[p.season ?? p.dateRange, p.duration].filter(Boolean).join(" · ")}</dd>
+                    {p.heroAward && (
+                      <>
+                        <dt>Award</dt>
+                        <dd>{p.heroAward.title}</dd>
+                      </>
+                    )}
+                  </dl>
+                </div>
+              </div>
+            </Link>
+          ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

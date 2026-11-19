@@ -6,6 +6,7 @@ import { useParams, notFound } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import projects from '@/data/projects';
 import TLDRWidget from '@/components/TLDRWidget';
+import NextUp from '@/components/NextUp';
 import ArticleTOC from '@/components/ArticleTOC';
 
 // ── Highlighted context paragraph ──────────────────────────────────────────────
@@ -377,14 +378,7 @@ function SidebarCard({ label, children }) {
 // ── Section label ──────────────────────────────────────────────────────────────
 
 function SectionLabel({ children }) {
-  return (
-    <p style={{
-      fontSize: 10, fontWeight: 600, letterSpacing: '0.12em',
-      textTransform: 'uppercase', color: '#AAA', marginBottom: 16, marginTop: 0,
-    }}>
-      {children}
-    </p>
-  );
+  return <p className="label-mono" style={{ margin: '0 0 16px 0' }}>{children}</p>;
 }
 
 // ── Player Carousel ────────────────────────────────────────────────────────────
@@ -538,6 +532,7 @@ export default function ProjectPage() {
   }
 
   const tocItems = [
+    ...(project.articleSections?.map((sec) => ({ id: sec.id, text: sec.tocLabel ?? sec.heading, level: 2 })) ?? []),
     ...(project.opportunitySection ? [{ id: 'opportunity-section', text: project.opportunitySection.label ?? 'Opportunity', level: 2 }] : []),
     ...(project.productDecisions   ? [{ id: 'product-decisions',   text: 'Product decisions', level: 2 }] : []),
     ...(project.coreIdeas          ? [{ id: 'core-ideas',          text: project.coreIdeas.label ?? 'Core ideas',  level: 2 }] : []),
@@ -555,64 +550,79 @@ export default function ProjectPage() {
   const sectionBody = { fontSize: 15, color: '#555', lineHeight: 1.8, margin: 0 };
   const mb40 = { marginBottom: project.sectionGap ?? 40 };
   const mbSection = project.sectionGap ?? 56;
-  const sLabel = { fontFamily: 'Roobert', fontSize: 16, fontWeight: 400, color: '#AAA' };
+  const sLabel = { fontFamily: 'var(--font-mono)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-mute)' };
 
   return (
-    <div className={`min-h-screen bg-white`} style={{ overflowX: 'hidden' }}>
+    <div className="paper-shell theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]" style={{ overflowX: 'hidden', '--accent': project.accent ?? '#1B7A3E' }}>
+      <ArticleTOC items={tocItems} backHref="/projects" backLabel="Projects" />
 
-      {/* ── Page header ───────────────────────────────────────────────────── */}
-      <div style={{ background: 'white' }}>
-        <div className="max-w-5xl mx-auto px-6 pt-16 pb-12">
-
-          <div style={{ display: 'flex', gap: isMobile ? 20 : 24, alignItems: 'flex-start', flexDirection: isMobile ? 'column' : undefined }}>
-            {/* Left: title + description */}
-            <div style={{ maxWidth: isMobile ? '100%' : (project.heroAward ? 520 : '100%'), minWidth: 0, width: '100%' }}>
-              <h1 style={{ fontSize: isMobile ? '1.8rem' : '2.6rem', lineHeight: 1.15, color: '#1C1C1C', margin: '0 0 16px 0' }}>
-                {project.heroTitle ?? project.title}
-              </h1>
-              <p style={{ fontSize: 15, color: '#666', lineHeight: 1.75, margin: 0, maxWidth: project.heroAward ? 520 : 680 }}>
-                {project.description}
-              </p>
+      {/* ── Hero + header ─────────────────────────────────────────────────── */}
+      <div className="max-w-5xl mx-auto px-6">
+        {!project.hideHeroBanner && (() => {
+          const gridImgs = !project.hideHeroGrid ? (project.heroImages ?? []).filter(Boolean) : [];
+          const imgs = gridImgs.length ? gridImgs : (project.belowHeroImages ?? []);
+          const fits = gridImgs.length ? project.heroImagesFit : [];
+          const single = !imgs.length && project.cardImage;
+          return (
+            <div style={{
+              position: 'relative',
+              height: isMobile ? 240 : 380,
+              borderRadius: 28,
+              overflow: 'hidden',
+              background: `linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, var(--paper)) 0%, color-mix(in srgb, var(--accent) 10%, var(--paper)) 100%)`,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: isMobile ? 10 : 24,
+              padding: single ? 0 : (isMobile ? 16 : 28),
+            }}>
+              {single ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={project.cardImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              ) : imgs.map((src, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={i} src={src} alt="" style={{ maxWidth: `${100 / imgs.length}%`, maxHeight: '100%', objectFit: fits?.[i] ?? 'contain', borderRadius: 14, display: 'block', minWidth: 0, filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.15))' }} />
+              ))}
             </div>
+          );
+        })()}
 
-            {/* Right: award */}
-            {project.heroAward && (
-              <div style={{ flexShrink: 0, ...(isMobile ? { alignSelf: 'flex-start' } : {}) }}>
-                <div style={{ background: 'white', border: '1px solid #E0DDD6', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 14 }}>
-                  {/* Medal icon */}
-                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style={{ flexShrink: 0 }}>
-                    <circle cx="16" cy="19" r="10" fill="#F5F0D8" stroke="#C9A800" strokeWidth="1.5" />
-                    <polygon points="16,13 17.5,17 22,17 18.5,19.5 19.8,24 16,21.5 12.2,24 13.5,19.5 10,17 14.5,17" fill="#C9A800" />
-                    <path d="M12 10 L10 4 L16 7 L22 4 L20 10" fill="none" stroke="#C9A800" strokeWidth="1.5" strokeLinejoin="round" />
-                  </svg>
-                  <div>
-                    <p style={{ fontSize: 11, color: '#AAA', margin: '0 0 2px 0', lineHeight: 1 }}>{project.heroAward.year}</p>
-                    <p style={{ fontSize: 14, fontWeight: 700, color: '#1C1C1C', margin: '0 0 1px 0', lineHeight: 1.3 }}>{project.heroAward.title}</p>
-                    <p style={{ fontSize: 12, color: '#666', margin: 0, lineHeight: 1.4, whiteSpace: isMobile ? 'normal' : 'nowrap' }}>{project.heroAward.category}</p>
-                  </div>
-                </div>
-              </div>
-            )}
+        <div style={{ padding: '40px 0 32px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
+            {(project.category ?? []).map((c) => <span key={c} className="proj-tag">{c}</span>)}
+            {project.heroAward && <span className="proj-tag">★ {project.heroAward.title} {project.heroAward.year}</span>}
           </div>
+          <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: isMobile ? '1.8rem' : '2.6rem', lineHeight: 1.15, color: 'var(--ink)', margin: '0 0 16px 0' }}>
+            <span style={{ color: 'var(--accent)', marginRight: 10 }}>✳</span>
+            {project.heroTitle ?? project.title}
+          </h1>
+          <p style={{ fontSize: 16, color: 'var(--ink-soft)', lineHeight: 1.6, margin: 0 }}>
+            {project.heroDescription ?? project.description}
+          </p>
         </div>
-      </div>
 
-      {/* ── Body ───────────────────────────────────────────────────────────── */}
-      <div style={{ paddingTop: '32px' }} className="max-w-5xl mx-auto px-6">
-        <div>
-          <div>
-
-          {/* Hero images */}
-          {!project.hideHeroGrid && project.heroImages?.some(Boolean) && (
-            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : `repeat(${project.heroImages.filter(Boolean).length}, 1fr)`, gap: 10, marginBottom: 40 }}>
-              {project.heroImages.filter(Boolean).map((src, i) => (
-                <div key={i} style={{ borderRadius: 12, overflow: 'hidden', background: 'transparent', aspectRatio: '1 / 1' }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: project.heroImagesFit?.[i] ?? 'cover' }} />
+        {/* Metadata card */}
+        {(() => {
+          const meta = project.metaItems ?? [
+            ['Role', project.role],
+            ['Timeline', [project.season ?? project.dateRange, project.duration].filter(Boolean).join(' · ')],
+            ['Focus', (project.category ?? []).join(', ')],
+            ['Type', project.type],
+          ].filter(([, v]) => v);
+          return meta.length > 0 && (
+            <div style={{ background: 'var(--accent)', color: '#fff', borderRadius: 16, padding: '20px 24px', display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : `repeat(${meta.length}, 1fr)`, gap: 24 }}>
+              {meta.map(([label, value]) => (
+                <div key={label}>
+                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: 14, textTransform: 'uppercase', margin: '0 0 6px' }}>{label}</p>
+                  <p style={{ fontSize: 15, margin: 0, opacity: 0.85 }}>{value}</p>
                 </div>
               ))}
             </div>
-          )}
+          );
+        })()}
+      </div>
+
+      {/* ── Body ───────────────────────────────────────────────────────────── */}
+      <div style={{ paddingTop: '48px' }} className="max-w-5xl mx-auto px-6">
+        <div>
+          <div>
 
           {/* Below-hero video */}
           {project.belowHeroVideo && (
@@ -620,15 +630,6 @@ export default function ProjectPage() {
               <div style={{ width: isMobile ? '100%' : 190, overflow: 'hidden' }}>
                 <video src={project.belowHeroVideo} autoPlay loop muted playsInline style={{ width: 'calc(100% + 30px)', marginLeft: -10, display: 'block' }} />
               </div>
-            </div>
-          )}
-          {/* Below-hero images */}
-          {project.belowHeroImages?.length > 0 && (
-            <div style={{ marginBottom: 40, display: 'flex', gap: 12, justifyContent: isMobile ? 'flex-start' : 'center' }}>
-              {project.belowHeroImages.map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={src} alt="" style={{ width: isMobile ? '50%' : 'auto', maxHeight: isMobile ? undefined : 380, borderRadius: 12, display: 'block', objectFit: 'contain' }} />
-              ))}
             </div>
           )}
 
@@ -642,7 +643,7 @@ export default function ProjectPage() {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       {project.overviewStatement && (
                         <>
-                          <p style={{ ...sLabel, marginBottom: 16, marginTop: 0 }}>Overview</p>
+                          <p className="label-mono" style={{ margin: '0 0 12px' }}>Overview</p>
                           <p style={{ fontSize: isMobile ? '1.15rem' : '1.45rem', lineHeight: 1.55, color: '#1C1C1C', margin: '0 0 32px 0', fontWeight: 400 }}>
                             {project.overviewStatement}
                           </p>
@@ -650,25 +651,28 @@ export default function ProjectPage() {
                       )}
                       {project.impactStats?.length > 0 && (
                         <>
-                          <p style={{ ...sLabel, marginBottom: 20, marginTop: 0 }}>Impact</p>
-                          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : `repeat(${project.impactStats.length}, 1fr)`, gap: isMobile ? 24 : 24 }}>
+                          <p className="label-mono" style={{ margin: '0 0 12px' }}>Impact</p>
+                          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : `repeat(${project.impactStats.length}, 1fr)`, gap: 12 }}>
                             {project.impactStats.map((stat, i) => (
-                              <div key={i}>
-                                <p style={{ fontFamily: 'Roobert', fontSize: 30, fontWeight: 400, color: '#1C1C1C', margin: '0 0 4px 0', lineHeight: 1 }}>{stat.value}</p>
-                                <p style={{ fontSize: 13, fontWeight: 400, color: '#666', margin: '0 0 10px 0' }}>{stat.label}</p>
+                              <div key={i} style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 16, padding: '14px 16px 16px' }}>
+                                <div style={{ width: 18, height: 2, background: 'var(--accent)', marginBottom: 10 }} />
+                                <p style={{ fontFamily: 'var(--font-serif)', fontSize: 32, fontWeight: 400, color: 'var(--ink)', margin: '0 0 6px 0', lineHeight: 1 }}>{stat.value}</p>
+                                <p className="label-mono" style={{ margin: 0, fontSize: 13 }}>{stat.label}</p>
                                 {stat.delta && (
-                                  <p style={{ fontSize: 13, fontWeight: 400, color: '#16a34a', margin: 0, lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 5 }}>
-                                    <svg width="20" height="20" viewBox="0 0 12 12" fill="none" stroke="#16a34a" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}>
-                                      <line x1="6" y1="11" x2="6" y2="1" />
-                                      <polyline points="2,5 6,1 10,5" />
-                                    </svg>
-                                    <span>{stat.delta}</span>
-                                  </p>
+                                  <p style={{ fontSize: 13, color: 'var(--accent)', margin: '10px 0 0', lineHeight: 1.5 }}>{stat.delta}</p>
                                 )}
                               </div>
                             ))}
                           </div>
                         </>
+                      )}
+                      {project.imagesBelowImpact?.length > 0 && (
+                        <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 16, marginTop: 32, alignItems: 'flex-start', justifyContent: 'center' }}>
+                          {project.imagesBelowImpact.map((src, i) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img key={i} src={src} alt="" style={{ width: isMobile ? '55%' : 'calc((100% - 32px) / 6 * 1.1)', aspectRatio: '0.495', objectFit: 'contain', alignSelf: isMobile ? 'center' : undefined, height: 'auto', borderRadius: 14, display: 'block' }} />
+                          ))}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -1326,6 +1330,54 @@ export default function ProjectPage() {
             </div>
           )}
 
+          {/* Article sections (verbatim content blocks) */}
+          {project.articleSections?.map((sec) => (
+            <div key={sec.id} id={sec.id} style={{ marginBottom: mbSection, scrollMarginTop: 80 }}>
+              <h2 style={{ fontSize: 28, fontWeight: 400, color: '#1C1C1C', margin: '0 0 24px 0', lineHeight: 1.2 }}>{sec.heading}</h2>
+              {sec.blocks.map((b, bi) => {
+                if (b.type === 'p') return <p key={bi} style={{ fontSize: 14, color: '#555', lineHeight: 1.75, margin: '0 0 16px 0' }}>{b.text}</p>;
+                if (b.type === 'h3') return <h3 key={bi} style={{ fontSize: '1.1rem', fontWeight: 400, color: '#1C1C1C', margin: '24px 0 12px 0', lineHeight: 1.3 }}>{b.text}</h3>;
+                if (b.type === 'ul') return (
+                  <ul key={bi} style={{ listStyle: 'disc', paddingLeft: 20, margin: '0 0 16px 0', fontSize: 14, color: '#555', lineHeight: 1.75 }}>
+                    {b.items.map((it, ii) => (
+                      <li key={ii} style={{ marginBottom: 8 }}>
+                        <strong style={{ color: '#1C1C1C', fontWeight: 600 }}>{it.title}.</strong> {it.text}
+                      </li>
+                    ))}
+                  </ul>
+                );
+                if (b.type === 'img') return (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={bi} src={b.src} alt="" style={{ width: isMobile ? '100%' : '70%', height: 'auto', borderRadius: 12, display: 'block', margin: '24px auto 0' }} />
+                );
+                if (b.type === 'caption') return <p key={bi} style={{ fontSize: 13, color: '#888', lineHeight: 1.6, margin: '12px 0 16px', textAlign: 'center' }}>{b.text}</p>;
+                if (b.type === 'table') return (
+                  <div key={bi} style={{ overflowX: 'auto', margin: '0 0 16px 0' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, color: '#555', lineHeight: 1.6 }}>
+                      <thead>
+                        <tr>
+                          {b.columns.map((c) => (
+                            <th key={c} style={{ textAlign: 'left', padding: '10px 14px 10px 0', borderBottom: '1px solid #EBEBEB', fontFamily: 'var(--font-mono)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-mute)', fontWeight: 400 }}>{c}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {b.rows.map((r, ri) => (
+                          <tr key={ri}>
+                            {r.map((cell, ci) => (
+                              <td key={ci} style={{ padding: '12px 14px 12px 0', borderBottom: '1px solid #EBEBEB', verticalAlign: 'top', color: ci === 0 ? '#1C1C1C' : '#555', fontWeight: ci === 0 ? 600 : 400 }}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+                return null;
+              })}
+            </div>
+          ))}
+
           {/* Overview section */}
           <section id="overview" style={{ scrollMarginTop: 80 }}>
             {/* Hero images — 2-column row */}
@@ -1522,37 +1574,21 @@ export default function ProjectPage() {
             </section>
           )}
 
-          {/* Prev / Next */}
-          <div style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            marginTop: 40, paddingTop: 36, borderTop: '1px solid #EBEBEB', paddingBottom: 80,
-          }}>
-            {project.prevProject ? (
-              <Link
-                href={`/projects/${project.prevProject.slug}`}
-                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#888] border border-[#E0DDD6] rounded-full px-3.5 py-1.5 hover:border-[#1C1C1C] hover:text-[#1C1C1C] transition-all duration-150"
-              >
-                <ChevronLeft size={13} strokeWidth={2.5} />
-                {project.prevProject.title}
-              </Link>
-            ) : <div />}
-
-            {project.nextProject ? (
-              <Link
+          {/* Next up */}
+          {project.nextProject && (
+            <div style={{ marginTop: 40, paddingBottom: 80 }}>
+              <NextUp
                 href={`/projects/${project.nextProject.slug}`}
-                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#888] border border-[#E0DDD6] rounded-full px-3.5 py-1.5 hover:border-[#1C1C1C] hover:text-[#1C1C1C] transition-all duration-150"
-              >
-                {project.nextProject.title}
-                <ChevronRight size={13} strokeWidth={2.5} />
-              </Link>
-            ) : <div />}
-          </div>
+                title={project.nextProject.title}
+                description={projects.find((x) => x.slug === project.nextProject.slug)?.description}
+                cta="View case study"
+              />
+            </div>
+          )}
           </div>
         </div>
 
       </div>
-
-      {tocItems.length > 0 && !project.hideFloatingTOC && <FloatingTOC items={tocItems} isMobile={isMobile} />}
     </div>
   );
 }

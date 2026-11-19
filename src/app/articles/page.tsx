@@ -2,6 +2,7 @@
 
 import articles from "@/data/articles";
 import ArticleCard from "@/components/ArticleCard";
+import Sidebar from "@/components/Sidebar";
 
 function parseDate(dateStr: string): Date {
   const parts = dateStr.trim().split(" ");
@@ -16,25 +17,26 @@ export default function ArticlesPage() {
     .sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime());
 
   return (
-    <div className="min-h-screen bg-white">
+    <>
+      <Sidebar />
+      {/* -mt-20 pulls the paper background up under the layout's top offset */}
+      <main className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
+        <div className="max-w-[1100px] mx-auto px-6 py-12">
+          <p className="label-mono" style={{ marginBottom: 12 }}>Articles</p>
+          <h1 style={{ fontSize: "clamp(2rem, 4vw, 2.75rem)", lineHeight: 1.15, margin: "0 0 12px" }}>
+            <span style={{ color: "var(--accent)", marginRight: 10 }}>✳</span>Writing &amp; Thinking
+          </h1>
+          <p style={{ fontSize: 16, color: "var(--ink-soft)", margin: "0 0 40px" }}>
+            Thoughts on product, technology, and building things.
+          </p>
 
-      {/* Dark banner header */}
-      <div style={{ background: '#FFFFFF', padding: '80px 24px 72px', textAlign: 'center' }}>
-        <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#AAA', marginBottom: 20 }}>Articles.</p>
-        <h1 style={{ fontSize: '2.75rem', fontWeight: 700, color: '#1C1C1C', letterSpacing: '-1px', lineHeight: 1, margin: '0 0 20px 0' }}>Writing &amp; Thinking</h1>
-        <p style={{ fontSize: 15, color: '#888', maxWidth: 480, margin: '0 auto' }}>Thoughts on product, technology, and building things.</p>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6">
-
-        {/* Article grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-[14px] pb-20">
-          {sorted.map((article) => (
-            <ArticleCard key={article.slug} article={article} heroHeight={160} />
-          ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">
+            {sorted.map((article) => (
+              <ArticleCard key={article.slug} article={article} heroHeight={180} variant="paper" />
+            ))}
+          </div>
         </div>
-
-      </div>
-    </div>
+      </main>
+    </>
   );
 }

@@ -75,12 +75,12 @@ export default function Hero() {
             {/* Left: big name */}
             <h1
               style={{
-                fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif",
+                fontFamily: "var(--font-serif)",
                 fontSize: "clamp(48px, 7.5vw, 116px)",
-                fontWeight: 800,
-                color: "#f0ece3",
+                fontWeight: 400,
+                color: "var(--paper)",
                 lineHeight: 1,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 margin: 0,
               }}
             >
@@ -122,7 +122,7 @@ export default function Hero() {
                   fontFamily: "'Manrope', ui-sans-serif, system-ui, sans-serif",
                   fontWeight: 600,
                   color: "#1c1c1e",
-                  background: "#f0ece3",
+                  background: "var(--paper)",
                   borderRadius: 9999,
                   padding: "8px 14px",
                   textDecoration: "none",
