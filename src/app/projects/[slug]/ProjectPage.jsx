@@ -557,7 +557,7 @@ export default function ProjectPage() {
       <ArticleTOC items={tocItems} backHref="/projects" backLabel="Projects" />
 
       {/* ── Hero + header ─────────────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-[1100px] mx-auto px-6">
         {!project.hideHeroBanner && (() => {
           const gridImgs = !project.hideHeroGrid ? (project.heroImages ?? []).filter(Boolean) : [];
           const imgs = gridImgs.length ? gridImgs : (project.belowHeroImages ?? []);
@@ -620,7 +620,7 @@ export default function ProjectPage() {
       </div>
 
       {/* ── Body ───────────────────────────────────────────────────────────── */}
-      <div style={{ paddingTop: '48px' }} className="max-w-5xl mx-auto px-6">
+      <div style={{ paddingTop: '48px' }} className="max-w-[1100px] mx-auto px-6">
         <div>
           <div>
 

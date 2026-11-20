@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: '/lab/parlay-pilot/app',
+        destination: '/lab/parlay-pilot/app/index.html',
+      },
+      {
         source: '/lab/youtube-tool/app',
         destination: '/youtube-tool/index.html',
       },

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function NetflixCasinoPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-5xl mx-auto px-6" style={{ paddingTop: 64 }}>
+      <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
         <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">

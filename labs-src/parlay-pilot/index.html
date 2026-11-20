@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Parlay Pilot</title>
+</head>
+<body>
+  <div id="game" class="game">
+    <div id="world" class="world"></div>
+
+    <header class="hud">
+      <div class="brand">
+        <h1><span>parlay</span>Pilot</h1>
+        <p>beat the odds</p>
+      </div>
+      <div class="stats">
+        <div class="stat stat--ring">
+          <svg viewBox="0 0 100 100" class="ring" aria-hidden="true">
+            <circle class="ring__bg" cx="50" cy="50" r="42" />
+            <circle id="ring" class="ring__fg" cx="50" cy="50" r="42" />
+          </svg>
+          <div class="stat__text"><label>Matchday</label><b id="level">1</b></div>
+        </div>
+        <div class="stat"><label>Distance</label><b id="distance">0</b></div>
+        <div class="stat"><label>Boosts</label><b id="boosts">0</b></div>
+        <div class="stat stat--bank">
+          <label>Bankroll</label>
+          <div class="bar"><i id="bank"></i></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="toast" class="toast"><b id="toastTitle"></b><span id="toastSub"></span></div>
+
+    <section id="start" class="panel">
+      <h2><span>parlay</span>Pilot</h2>
+      <p class="panel__lead">Fly the season. Stack the boosts. Stay in the game.</p>
+      <ul class="legend">
+        <li><i class="chip chip--boost"></i>Boost <small>ball, puck or tyre &mdash; tops up your bankroll</small></li>
+        <li><i class="chip chip--yellow"></i>Yellow card <small>small hit</small></li>
+        <li><i class="chip chip--red"></i>Red card <small>big hit</small></li>
+      </ul>
+      <p class="panel__hint">Move the mouse (or drag, or use arrow keys / WASD) to fly &mdash; right is faster.</p>
+      <p class="panel__cta">Click or tap to kick off</p>
+      <p class="panel__best" id="startBest"></p>
+    </section>
+
+    <section id="over" class="panel is-hidden">
+      <h2>Full time</h2>
+      <div class="result">
+        <div><label>Distance</label><b id="overDistance">0</b></div>
+        <div><label>Boosts</label><b id="overBoosts">0</b></div>
+        <div><label>Matchday</label><b id="overLevel">1</b></div>
+      </div>
+      <p class="panel__best" id="overBest"></p>
+      <p class="panel__cta">Click or tap to play again</p>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

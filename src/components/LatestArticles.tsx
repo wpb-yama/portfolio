@@ -22,8 +22,8 @@ export default function LatestArticles() {
 
         <div className="flex items-start justify-between mb-5">
           <div>
-            <p className="label-mono" style={{ margin: "0 0 10px" }}>Articles</p>
-            <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: 0, maxWidth: 480, lineHeight: 1.5 }}>
+            <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Articles</h2>
+            <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
               Thoughts on product, technology, and building things
             </p>
           </div>

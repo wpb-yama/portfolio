@@ -22,11 +22,8 @@ export default function ArticlesPage() {
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
       <main className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
         <div className="max-w-[1100px] mx-auto px-6 py-12">
-          <p className="label-mono" style={{ marginBottom: 12 }}>Articles</p>
-          <h1 style={{ fontSize: "clamp(2rem, 4vw, 2.75rem)", lineHeight: 1.15, margin: "0 0 12px" }}>
-            <span style={{ color: "var(--accent)", marginRight: 10 }}>✳</span>Writing &amp; Thinking
-          </h1>
-          <p style={{ fontSize: 16, color: "var(--ink-soft)", margin: "0 0 40px" }}>
+          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>Writing &amp; Thinking</h2>
+          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 32px" }}>
             Thoughts on product, technology, and building things.
           </p>
 

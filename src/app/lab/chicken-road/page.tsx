@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SpritePreview from "./SpritePreview";
+import LabTechStack from "@/components/LabTechStack";
 
 export const metadata: Metadata = {
   title: "Chicken Road | Will Booth",
@@ -24,10 +25,6 @@ const sectionLabel: React.CSSProperties = {
   marginBottom: 16, marginTop: 0,
 };
 
-const fieldLabel: React.CSSProperties = {
-  fontSize: 10, fontWeight: 600, letterSpacing: "0.12em",
-  textTransform: "uppercase", color: "#AAA", marginBottom: 8, marginTop: 0,
-};
 
 const sectionTitle: React.CSSProperties = {
   fontSize: 22, fontWeight: 700, fontFamily: "Roobert, Manrope, Arial, sans-serif",
@@ -47,7 +44,7 @@ const issueTag: React.CSSProperties = {
 export default function ChickenRoadPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-5xl mx-auto px-6" style={{ paddingTop: 64 }}>
+      <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
         <div style={{ marginBottom: 40 }}>
@@ -383,17 +380,7 @@ export default function ChickenRoadPage() {
         </section>
 
         {/* Tech stack */}
-        <section style={{ marginBottom: 80 }}>
-          <p style={sectionLabel}>Tech Stack</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
-            {techStack.map(({ label, value }) => (
-              <div key={label} style={{ background: "white", border: "1px solid #EBEBEB", borderRadius: 12, padding: 20 }}>
-                <p style={fieldLabel}>{label}</p>
-                <p style={{ fontSize: 14, color: "#1C1C1C", margin: 0, fontWeight: 500, fontFamily: "Roobert, Manrope, Arial, sans-serif" }}>{value}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <LabTechStack items={techStack} />
 
       </div>
     </div>

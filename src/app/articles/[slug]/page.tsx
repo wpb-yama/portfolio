@@ -124,7 +124,7 @@ export default async function ArticlePage({
       <ArticleTOC items={toc} backHref="/articles" backLabel="Articles" />
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
       <div className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
-      <div className="max-w-[1020px] mx-auto px-6 py-10">
+      <div className="max-w-[1100px] mx-auto px-6 py-10">
 
         {/* ── Article header ────────────────────────────────────────────────── */}
         <div style={{ padding: "0 0 32px" }}>

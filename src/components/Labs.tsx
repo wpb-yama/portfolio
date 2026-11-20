@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 const projects = [
+  { slug: "parlay-pilot", title: "Parlay Pilot", image: "/images/labs/parlay-pilot.png", summary: "Aviator-style Three.js flyer, reskinned for sportsbook." },
+
   { slug: "chicken-road", title: "Chicken Road", image: "/images/labs/chicken-road.png", summary: "A browser-based arcade game built with vanilla JS and a custom sprite engine." },
   { slug: "apex-legends", title: "Apex Tracker", image: "/images/labs/apex-legends.png", summary: "Live stat tracking for Apex Legends — kill stats, rank history, and legend breakdown." },
   { slug: "youtube-tool", title: "YouTube Tool", image: "/images/labs/youtube-tool.png", summary: "Download videos and pull transcripts locally. No paywall, no ads, no account." },

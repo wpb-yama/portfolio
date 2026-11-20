@@ -1,10 +1,19 @@
 export const labItems = [
   {
+    slug: "parlay-pilot",
+    title: "Parlay Pilot",
+    tag: "Games · Sportsbook",
+    description:
+      "Aviator-style Three.js flyer, reskinned for sportsbook.",
+    accent: "#1f6fb2",
+    image: "/images/labs/parlay-pilot.png",
+  },
+  {
     slug: "chicken-road",
     title: "Chicken Road",
     tag: "Games · Casino",
     description:
-      "A casino-style Chicken Road game built with React and PixiJS. Cross 8 lanes of traffic, cash out before you get hit, and watch your multiplier climb.",
+      "Casino crash game: cross 8 lanes, cash out in time.",
     accent: "#f0c040",
     image: "/images/labs/chicken-road.png",
   },
@@ -13,7 +22,7 @@ export const labItems = [
     title: "Apex Tracker",
     tag: "Tools",
     description:
-      "Player stats and ALGS esports tracker for Apex Legends. Live ranked stats, full tournament standings from Y3 to Y6, match breakdowns, and player career histories.",
+      "Live ranked stats and ALGS esports standings.",
     accent: "#CC1A1A",
     image: "/images/labs/apex-legends.png",
   },
@@ -22,7 +31,7 @@ export const labItems = [
     title: "YouTube Tool",
     tag: "Tools",
     description:
-      "A local browser UI for downloading YouTube videos and pulling transcripts. No signup, no paywall, no ads. Built with Flask and yt-dlp.",
+      "Local YouTube video and transcript downloader.",
     accent: "#E11D48",
     image: "/images/labs/youtube-tool.png",
   },
@@ -31,7 +40,7 @@ export const labItems = [
     title: "Morphing Icons",
     tag: "AI · Craft",
     description:
-      "Every icon is built from exactly three SVG line elements. That single constraint makes it possible to morph between any two icons without crossfades or swaps.",
+      "SVG icons that morph using just three lines.",
     accent: "#3B5BDB",
     image: "/images/labs/morphing-icons.png",
   },
@@ -40,7 +49,7 @@ export const labItems = [
     title: "Netflix Casino",
     tag: "Entertainment",
     description:
-      "Exploring how casinos can modernise their UI to replicate the Netflix experience — personalisation, content surfaces and reduced friction.",
+      "Casino UI reimagined with the Netflix experience.",
     accent: "#C0392B",
     image: "/images/labs/netflix-casino.png",
   },
@@ -49,7 +58,7 @@ export const labItems = [
     title: "Boardgame RAG",
     tag: "AI · Tools",
     description:
-      "A RAG chatbot that answers Splendor rules questions using the base game and all three expansion rulebooks — Pinecone, Gemini 2 embeddings, and Claude Haiku.",
+      "Splendor rules chatbot built on RAG.",
     accent: "#4338CA",
     image: "/images/labs/splendor-rag.png",
   },
@@ -58,7 +67,7 @@ export const labItems = [
     title: "Adaptive Reward Engine",
     tag: "AI · Tools",
     description:
-      "A contextual bandit system that personalises discount rewards in real time, maximising daily active engagement and reducing churn risk across iGaming and e-commerce platforms.",
+      "Bandit-driven personalised rewards in real time.",
     accent: "#7C3AED",
     image: "/images/labs/adaptive-reward-engine.png",
   },

@@ -10,7 +10,7 @@ export default function Home() {
     <>
       <Sidebar />
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
-      <main className="theme-paper min-h-screen -mt-20 pt-14 md:pl-[303px]">
+      <main className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
         {/* Hero banner hidden for now */}
         {/* <Hero /> */}
         {/* Desktop: stacked sections */}

@@ -28,7 +28,10 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
         while (used.has(id)) id += "-2";
         used.add(id);
         h.id = id;
-        return { id, text: h.textContent ?? "", level: 2 as const };
+        // Prefer the small section label above the heading ("The Question") over the heading itself
+        const prev = h.previousElementSibling;
+        const label = prev?.matches("p.label-mono, p[style*=\"Roobert\"]") ? prev.textContent?.trim() : "";
+        return { id, text: label || (h.textContent ?? ""), level: 2 as const };
       })
     );
   }, [pathname, isIndex]);
@@ -44,7 +47,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
         className="lab-shell theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
         {children}
         {next && (
-          <div className="max-w-5xl mx-auto px-6 pb-20">
+          <div className="max-w-[1100px] mx-auto px-6 pb-20">
             <NextUp href={`/lab/${next.slug}`} title={next.title} description={next.description} cta="View lab" />
           </div>
         )}

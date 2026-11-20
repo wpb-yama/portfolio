@@ -75,8 +75,8 @@ export default function FeaturedProjectsList() {
     <section style={{ padding: "3rem 0" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
         <div className="mb-5">
-          <p className="label-mono" style={{ margin: "0 0 10px" }}>Featured Projects</p>
-          <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: 0, maxWidth: 480, lineHeight: 1.5 }}>
+          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Featured Projects</h2>
+          <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
             A selection of product work
           </p>
         </div>

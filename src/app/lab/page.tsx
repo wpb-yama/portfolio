@@ -19,7 +19,7 @@ function LabCard({ item }: { item: LabItem }) {
         <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 6px" }}>
           {item.title}
         </h2>
-        <p style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-3">
+        <p style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-1">
           {item.description}
         </p>
       </div>
@@ -31,11 +31,8 @@ export default function LabPage() {
   return (
     <main>
       <div className="max-w-[1100px] mx-auto px-6 py-12">
-        <p className="label-mono" style={{ marginBottom: 12 }}>Lab</p>
-        <h1 style={{ fontSize: "clamp(2rem, 4vw, 2.75rem)", lineHeight: 1.15, margin: "0 0 12px" }}>
-          Experiments &amp; Concepts
-        </h1>
-        <p style={{ fontSize: 16, color: "var(--ink-soft)", margin: "0 0 40px" }}>
+          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>Experiments &amp; Concepts</h2>
+          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 32px" }}>
           Prototypes, side projects and things built for the sake of building.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">

@@ -4,6 +4,7 @@ import IdeaAnnotation from "./IdeaAnnotation";
 import ResultsAnnotation from "./ResultsAnnotation";
 import ConfidenceAnnotation from "./ConfidenceAnnotation";
 import AttentionAnnotation from "./AttentionAnnotation";
+import LabTechStack from "@/components/LabTechStack";
 
 export const metadata: Metadata = {
   title: "Sudoku Solver | Will Booth",
@@ -24,7 +25,7 @@ const techStack = [
 export default function SudokuSolverPage() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-5xl mx-auto px-6" style={{ paddingTop: 64 }}>
+      <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
           AI · Research
@@ -155,24 +156,7 @@ export default function SudokuSolverPage() {
         </div>
 
         {/* Tech stack */}
-        <div className="mb-16">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-4 mt-0">Tech Stack</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {techStack.map(({ label, value }) => (
-              <div
-                key={label}
-                className="flex items-start gap-3 px-4 py-3 rounded-xl border border-[#EBEBEB] bg-white"
-              >
-                <span className="text-[11px] font-semibold tracking-wide text-[#AAA] uppercase w-28 flex-shrink-0 mt-px">
-                  {label}
-                </span>
-                <span className="text-[13px] text-[#444] leading-snug">
-                  {value}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <LabTechStack items={techStack} />
 
       </div>
     </div>

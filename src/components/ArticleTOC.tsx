@@ -55,9 +55,10 @@ export default function ArticleTOC({ items, backHref = "/", backLabel = "Home" }
                 {items.map(({ id, text }, i) => {
                   const on = active === id;
                   return (
-                    <button
+                    <a
                       key={id}
-                      onClick={() => scrollTo(id)}
+                      href={`#${id}`}
+                      onClick={(e) => { e.preventDefault(); scrollTo(id); }}
                       className="group flex items-center justify-between gap-2 text-left transition-colors hover:text-ink hover:bg-[var(--line)]"
                       style={{
                         padding: "8px 12px",
@@ -74,7 +75,7 @@ export default function ArticleTOC({ items, backHref = "/", backLabel = "Home" }
                         {String(i + 1).padStart(2, "0")}. {text}
                       </span>
                       <span className="transition-transform duration-200 group-hover:translate-x-1" style={{ flexShrink: 0 }}>→</span>
-                    </button>
+                    </a>
                   );
                 })}
               </nav>

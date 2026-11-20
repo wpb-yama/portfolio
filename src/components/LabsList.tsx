@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
+  { slug: "parlay-pilot", title: "Parlay Pilot", image: "/images/labs/parlay-pilot.png", summary: "Aviator-style Three.js flyer, reskinned for sportsbook." },
   { slug: "chicken-road", title: "Chicken Road", image: "/images/labs/chicken-road.png", summary: "A browser-based arcade game built with vanilla JS and a custom sprite engine." },
   { slug: "apex-legends", title: "Apex Tracker", image: "/images/labs/apex-legends.png", summary: "Live stat tracking for Apex Legends — kill stats, rank history, and legend breakdown." },
   { slug: "youtube-tool", title: "YouTube Tool", image: "/images/labs/youtube-tool.png", summary: "Download videos and pull transcripts locally. No paywall, no ads, no account." },
@@ -12,10 +13,8 @@ export default function LabsList() {
     <section style={{ padding: "3rem 0", background: "transparent" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
         <div className="mb-4">
-          <p className="label-mono" style={{ margin: "0 0 10px" }}>
-            Labs
-          </p>
-          <p style={{ fontSize: 14, color: "var(--ink-soft)", margin: 0, maxWidth: 480, lineHeight: 1.5 }}>
+          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Labs</h2>
+          <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
             Experiments, prototypes, and side projects
           </p>
         </div>
