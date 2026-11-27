@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { LabHeader, LabEyebrow, labSectionTitle } from "@/components/LabPage";
 import LabTechStack from "@/components/LabTechStack";
+import LabLaunchCard from "@/components/LabLaunchCard";
 
 export const metadata: Metadata = {
   title: "Apex Tracker | Will Booth",
@@ -61,58 +63,40 @@ export default function ApexTrackerPage() {
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
-        <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
-          Tools
-        </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
-          Apex Tracker
-        </h1>
+        <LabHeader tags={["Tools","Esports","Experiment"]} title="Apex Tracker" subtitle="A stats and esports tracker for Apex Legends" />
 
 
+
+        <LabLaunchCard href="/lab/apex-legends/app" image="/images/labs/apex-legends.png" alt="Apex Tracker preview" label="Open Apex Tracker" note="Opens in a new tab" tint="rgba(0,0,0,0.35)" accent="#CC1A1A" />
 
         {/* Intro */}
-        <div className="mb-10">
-          <p className="text-[15px] text-[#444] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow tight>Overview</LabEyebrow>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             A dark-themed stats and esports tracker for Apex Legends. Look up any player&apos;s live ranked stats, or dive into the ALGS competitive scene — tournament standings, match-by-match breakdowns, and individual player career histories across every tracked event.
           </p>
-          <p className="text-[15px] text-[#444] leading-relaxed mb-6">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-6">
             Built because I watch a lot of ALGS and wanted a single place to track players and teams across seasons. The official ALGS site covers individual events well, but doesn&apos;t aggregate player stats across the calendar — so this does.
           </p>
 
-          {/* Open Tool CTA */}
-          <a
-            href="/lab/apex-legends/app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#CC1A1A] text-white text-[0.9rem] font-semibold hover:opacity-90 transition-opacity"
-          >
-            Open Tracker
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </a>
         </div>
 
         {/* How it works */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            How it works
-          </h2>
-          <p className="text-[15px] text-[#444] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow>How it works</LabEyebrow>
+          <h2 style={labSectionTitle}>Live stats from an API, history from a scraper</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             Player stats are pulled live from the mozambiquehe.re API — the same data source used by most community trackers. ALGS tournament data is a different problem: apexlegendsstatus.com renders its overview pages client-side, so a scraper runs at build time to fetch the static HTML from individual match-day pages, parsing standings, score matrices, player stats, and game replay metadata.
           </p>
-          <p className="text-[15px] text-[#444] leading-relaxed">
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             That produces a single 36-event JSON file covering Y3 through Y6. Player career profiles are then derived client-side by aggregating across all events — cross-referencing team rosters to attach placement data to each player&apos;s stat line.
           </p>
         </div>
 
         {/* Features */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-6 mt-0">
-            Features
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow>Features</LabEyebrow>
+          <h2 style={labSectionTitle}>What you can look up</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
             {features.map(({ heading, items }) => (
               <div key={heading}>

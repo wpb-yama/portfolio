@@ -19,7 +19,7 @@ const projects = [
     tag: "Free-to-Play",
     description: "A daily free-to-play game powered by an AI agent recommendation engine.",
     accent: "#6C3483",
-    image: "/images/reveals/reveals-thumb2.png",
+    image: "/images/reveals/messi_art.jpg",
     trophy: false,
   },
   {

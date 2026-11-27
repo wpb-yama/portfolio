@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LabHeader, LabEyebrow, labSectionTitle } from "@/components/LabPage";
 import MorphingIconSolo from "./MorphingIconSolo";
 import BracketAnnotation from "./BracketAnnotation";
 import InsightParagraph from "./InsightParagraph";
@@ -19,21 +20,15 @@ export default function MorphingIconsPage() {
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
-        <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
-          AI · Craft
-        </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
-          Morphing Icons
-        </h1>
+        <LabHeader tags={["AI","Craft"]} title="Morphing Icons" subtitle="Twenty icons that morph into each other from just three lines" />
 
 
 
         {/* Overview */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Overview
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow>Overview</LabEyebrow>
+          <h2 style={labSectionTitle}>Icons that transform, not swap</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             I experiment with Claude Code more every day. As the person I am,
             I&apos;m fascinated by the subtle animations that make something feel
             premium, without the user really noticing. This is one thing I love
@@ -42,7 +37,7 @@ export default function MorphingIconsPage() {
             that becomes pause. These transitions feel considered in a way that
             static changes don&apos;t.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-6">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-6">
             I wanted to see if Claude could help me build something like this,
             but with a twist: every icon should be able to become any other icon.
             Not through any animation tricks, but through actual transformation
@@ -56,23 +51,22 @@ export default function MorphingIconsPage() {
             </BracketAnnotation>
           </div>
 
-          <p className="text-[15px] text-[#555] leading-relaxed mb-10">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-10">
             The result was 20 icons, any of which can morph into another. This
             took roughly 30 minutes to complete with Claude&apos;s assistance.
           </p>
         </div>
 
         {/* The Boundaries */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            The Boundaries
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow>The Boundaries</LabEyebrow>
+          <h2 style={labSectionTitle}>Three lines per icon</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             The first attempt was as predicted -- an icon component set with
             smooth transitions that fade in and out. This is technically correct,
             but not what I had in mind. There&apos;s no sense of transformation.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-6">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-6">
             I wanted the lines to move, not fade.
           </p>
 
@@ -80,12 +74,12 @@ export default function MorphingIconsPage() {
             <InsightParagraph />
           </div>
 
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             I gave Claude this new blueprint. Every icon, regardless of
             complexity, would be represented by exactly three lines, with unused
             lines collapsing and becoming invisible.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-8">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-8">
             Some icons mapped naturally. For example a Cross is just plus rotated
             45°. Others required more creativity, such as the checkmark that uses
             two lines and collapses the third.
@@ -95,17 +89,16 @@ export default function MorphingIconsPage() {
         </div>
 
         {/* Rotation groups */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Rotation groups
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow>Rotation groups</LabEyebrow>
+          <h2 style={labSectionTitle}>When rotating beats morphing</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             I started clicking through transitions. Most looked good. However
             there were several where something looked wrong. For example,
             arrow-right to arrow-down, which should just require a rotation of
             90°, was still transforming, given the boundaries provided to Claude.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-8">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-8">
             I described this to Claude as well as the idea of rotation groups.
             Icons in the same group that share coordinates and differ only by
             rotation, do not transform but instead rotate.
@@ -130,11 +123,10 @@ export default function MorphingIconsPage() {
         </div>
 
         {/* Cross-group morphs */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Cross-group morphs
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-8">
+        <div className="mb-16">
+          <LabEyebrow>Cross-group morphs</LabEyebrow>
+          <h2 style={labSectionTitle}>Shapes that genuinely transform</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-8">
             When transitioning between different groups, the lines interpolate
             through coordinate space. This gives certain transitions a magical
             feeling. You&apos;re watching shapes genuinely transform into other shapes.
@@ -144,11 +136,10 @@ export default function MorphingIconsPage() {
         </div>
 
         {/* Testing tool */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Testing tool
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-8">
+        <div className="mb-16">
+          <LabEyebrow>Testing tool</LabEyebrow>
+          <h2 style={labSectionTitle}>Point at what feels off</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-8">
             I asked Claude to build this tool so that transitions could be tested
             effectively. It proved to be an incredibly helpful tool for feedback.
             I could simply point to specific sequences that felt off and explain
@@ -159,15 +150,14 @@ export default function MorphingIconsPage() {
 
         {/* Reflections */}
         <div className="mb-16">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Reflections
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+          <LabEyebrow>Reflections</LabEyebrow>
+          <h2 style={labSectionTitle}>Looking right took a human</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             I&apos;m genuinely impressed with what Claude was able to build here. The
             core architecture is elegant: three lines per icon, rotation groups
             for same-shape icons, coordinate morphing for everything else.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             With that said, there were limitations. Claude couldn&apos;t tell when
             something looked wrong. The insight that arrows should rotate rather
             than morph coordinates, for example, had to come from me, even
@@ -176,7 +166,7 @@ export default function MorphingIconsPage() {
             had to watch the transitions and describe what felt off. Once I did,
             it started to understand the why.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed">
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             The underlying approach is sound though. From there, it&apos;s iteration.
             Play with the result, notice what&apos;s wrong, describe it, repeat.
           </p>

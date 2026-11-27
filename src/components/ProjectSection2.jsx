@@ -25,7 +25,7 @@ const projects = [
     date: "2026",
     description:
       "Reveals is a daily free-to-play game, powered by an AI agent recommendation engine. It is designed to retain users and increase DAU.",
-    panels: ["dots", { type: "image", src: "/images/reveals/reveals-thumb2.png" }],
+    panels: ["dots", { type: "image", src: "/images/reveals/messi_art.jpg" }],
   },
   {
     id: 3,

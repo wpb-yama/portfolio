@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { LabHeader, LabEyebrow, labSectionTitle } from "@/components/LabPage";
 import IntroParagraph from "./IntroParagraph";
 import ApproachParagraph from "./ApproachParagraph";
-import BracketAnnotation from "../morphing-icons/BracketAnnotation";
+import LabLaunchCard from "@/components/LabLaunchCard";
 
 export const metadata: Metadata = {
   title: "Netflix Casino | Will Booth",
@@ -15,50 +16,23 @@ export default function NetflixCasinoPage() {
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
-        <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
-          Entertainment · Concept
-        </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
-          Netflix Casino
-        </h1>
+        <LabHeader tags={["Entertainment","Concept"]} title="Netflix Casino" subtitle="A casino lobby redesigned to feel like Netflix" />
 
 
+
+        <LabLaunchCard href="/lab/netflix-casino/lobby.html" image="/images/labs/netflix-casino.png" alt="Netflix Casino lobby concept" label="Open the lobby" note="Concept · opens in a new tab" tint="rgba(0,0,0,0.4)" accent="#E50914" secondary={{ href: "/lab/netflix-casino/mines.html", label: "Or play the Mines game ↗" }} />
 
         {/* Intro */}
-        <div className="mb-6">
+        <div className="mb-16">
+          <LabEyebrow tight>Overview</LabEyebrow>
           <IntroParagraph />
         </div>
 
-        {/* CTAs */}
-        <div className="mb-10">
-          <BracketAnnotation label="Click me">
-            <div className="flex gap-3">
-              <a
-                href="/lab/netflix-casino/lobby.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] font-medium px-5 py-2.5 rounded-xl bg-[#1C1C1C] text-white hover:bg-[#333] transition-colors"
-              >
-                Open lobby ↗
-              </a>
-              <a
-                href="/lab/netflix-casino/mines.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] font-medium px-5 py-2.5 rounded-xl border border-[#EBEBEB] text-[#1C1C1C] hover:border-[#CCC] transition-colors"
-              >
-                Play Mines ↗
-              </a>
-            </div>
-          </BracketAnnotation>
-        </div>
-
         {/* Problem */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Problem
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed">
+        <div className="mb-16">
+          <LabEyebrow>Problem</LabEyebrow>
+          <h2 style={labSectionTitle}>Every lobby looks the same</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             Traditional online casino lobbies are visually identical: flat
             grids of game thumbnails with no hierarchy or editorial curation.
             They offer little reason to browse, no sense of personalisation, and
@@ -68,18 +42,15 @@ export default function NetflixCasinoPage() {
         </div>
 
         {/* Approach */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Approach
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow tight>Approach</LabEyebrow>
           <ApproachParagraph />
         </div>
 
         {/* Prototype embed */}
         <div className="mb-16">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-4 mt-0">
-            Prototype
-          </h2>
+          <LabEyebrow>Prototype</LabEyebrow>
+          <h2 style={labSectionTitle}>Try the lobby here</h2>
           <div className="rounded-2xl overflow-hidden border border-[#EBEBEB] shadow-sm">
             <iframe
               src="/lab/netflix-casino/lobby.html"

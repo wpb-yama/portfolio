@@ -46,7 +46,7 @@ function ThumbJobFinder({ c }: { c: string }) {
 function ThumbPostCodeEra({ c: _c }: { c: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/images/articles/post-code-era.png" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+    <img src="/images/articles/post-code-era-new.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
   );
 }
 
@@ -218,7 +218,10 @@ function ThumbCricketAI({ c }: { c: string }) {
 
 export const thumbnailMap: Record<string, (c: string) => React.ReactElement> = {
   "autodream":            (c) => <ThumbAutoDream c={c} />,
-  "claude-job-finder":    (c) => <ThumbJobFinder c={c} />,
+  "claude-job-finder":    () => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/images/articles/job-helper.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+  ),
   "post-code-era":        (c) => <ThumbPostCodeEra c={c} />,
   "acquire-churn-repeat": (c) => <ThumbAcquireChurn c={c} />,
   "outcome-led-roadmaps": (c) => <ThumbOutcomeRoadmaps c={c} />,

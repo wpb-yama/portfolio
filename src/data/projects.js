@@ -638,7 +638,7 @@ const projects = [
     duration: '3 Months',
     featured: false,
     gradient: 'linear-gradient(135deg, #f7971e 0%, #e040fb 100%)',
-    cardImage: '/images/reveals/reveals-thumb2.png',
+    cardImage: '/images/reveals/messi_art.jpg',
 
     // ── Slug page fields ─────────────────────────────────────────────────────
     tags: ['B2B', 'AI', 'Engagement', '2024'],

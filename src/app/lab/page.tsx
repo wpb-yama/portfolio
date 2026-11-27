@@ -32,7 +32,7 @@ export default function LabPage() {
     <main>
       <div className="max-w-[1100px] mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>Experiments &amp; Concepts</h2>
-          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 32px" }}>
+          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 20px" }}>
           Prototypes, side projects and things built for the sake of building.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">

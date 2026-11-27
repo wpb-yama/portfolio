@@ -30,7 +30,7 @@ export default function SudokuSolverPage() {
         <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
           AI · Research
         </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
+        <h1 className="text-2xl font-normal text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>
           Sudoku Solver
         </h1>
 

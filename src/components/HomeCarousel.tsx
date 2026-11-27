@@ -18,12 +18,13 @@ const projects = [
     slug: "reveals",
     title: "Reveals",
     tag: "Free-to-Play",
-    image: "/images/reveals/reveals-thumb2.png",
+    image: "/images/reveals/messi_art.jpg",
   },
 ];
 
 const labs = [
   { slug: null,             title: "",                tag: "",                video: "/videos/dream.mp4" },
+  { slug: "sprite-monsters", title: "Sprite Monsters", tag: "Games · Pixel Art", image: "/images/labs/sprite-monsters.png", summary: "Ten pocket-dex monsters built from voxels and sprite-stacked layers." },
   { slug: "parlay-pilot",   title: "Parlay Pilot",   tag: "Games · Sportsbook", image: "/images/labs/parlay-pilot.png", summary: "Aviator-style Three.js flyer, reskinned for sportsbook." },
   { slug: "chicken-road",   title: "Chicken Road",    tag: "Games · Casino",  image: "/images/labs/chicken-road.png",  summary: "A browser-based arcade game built with vanilla JS and a custom sprite engine." },
   { slug: "apex-legends",   title: "Apex Tracker",    tag: "Tools",           image: "/images/labs/apex-legends.png",  summary: "Live stat tracking for Apex Legends — kill stats, rank history, and legend breakdown." },

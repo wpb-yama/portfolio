@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const projects = [
+  { slug: "sprite-monsters", title: "Sprite Monsters", image: "/images/labs/sprite-monsters.png", summary: "Ten pocket-dex monsters built from voxels and sprite-stacked layers." },
   { slug: "parlay-pilot", title: "Parlay Pilot", image: "/images/labs/parlay-pilot.png", summary: "Aviator-style Three.js flyer, reskinned for sportsbook." },
 
   { slug: "chicken-road", title: "Chicken Road", image: "/images/labs/chicken-road.png", summary: "A browser-based arcade game built with vanilla JS and a custom sprite engine." },

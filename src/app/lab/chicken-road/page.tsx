@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SpritePreview from "./SpritePreview";
 import LabTechStack from "@/components/LabTechStack";
+import LabLaunchCard from "@/components/LabLaunchCard";
 
 export const metadata: Metadata = {
   title: "Chicken Road | Will Booth",
@@ -55,20 +56,14 @@ export default function ChickenRoadPage() {
                   <span key={t} className="proj-tag">{t}</span>
                 ))}
               </div>
-              <h1 style={{ fontFamily: "Roobert, Manrope, Arial, sans-serif", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 700, color: "#1C1C1C", margin: 0, letterSpacing: -1 }}>
+              <h1 className="text-2xl font-normal text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>
                 Chicken Road
               </h1>
             </div>
-            <a
-              href="/lab/chicken-road/app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ fontSize: 13, fontWeight: 500, padding: "8px 20px", borderRadius: 10, background: "#1C1C1C", color: "white", textDecoration: "none", whiteSpace: "nowrap", flexShrink: 0 }}
-            >
-              Play game ↗
-            </a>
           </div>
         </div>
+
+        <LabLaunchCard href="/lab/chicken-road/app/" image="/images/labs/chicken-road.png" alt="Chicken Road gameplay" label="Play Chicken Road" note="Free · opens in a new tab" tint="rgba(0,0,0,0.3)" accent="#e0a800" />
 
         {/* The Question */}
         <section style={{ marginBottom: 64 }}>
@@ -369,14 +364,6 @@ export default function ChickenRoadPage() {
           <p style={{ ...bodyText, marginBottom: 24 }}>
             The gap between a working game and one that feels like a game is where the real work lives.
           </p>
-          <a
-            href="/lab/chicken-road/app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ display: "inline-block", fontSize: 13, fontWeight: 500, padding: "10px 24px", borderRadius: 10, background: "#1C1C1C", color: "white", textDecoration: "none" }}
-          >
-            Play game ↗
-          </a>
         </section>
 
         {/* Tech stack */}

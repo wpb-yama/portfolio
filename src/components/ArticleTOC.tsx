@@ -37,6 +37,21 @@ export default function ArticleTOC({ items, backHref = "/", backLabel = "Home" }
       style={{ width: 303, background: "var(--surface)", borderRight: "1px solid var(--line)", padding: "40px 40px 24px" }}
     >
       <div>
+        {/* Avatar: back to homepage */}
+        <Link
+          href="/"
+          aria-label="Back to homepage"
+          className="block hover:opacity-80 transition-opacity"
+          style={{ width: 40, height: 40, borderRadius: "50%", overflow: "hidden", border: "2px solid var(--paper)", marginBottom: 22 }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/about_carousel/will2.jpg"
+            alt="Will Booth"
+            style={{ width: "120%", height: "120%", objectFit: "cover", objectPosition: "20% 65%", marginTop: "-10%", display: "block" }}
+          />
+        </Link>
+
         <Link
           href={backHref}
           className="hover:text-ink transition-colors"

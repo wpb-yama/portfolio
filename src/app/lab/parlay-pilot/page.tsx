@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LabTechStack from "@/components/LabTechStack";
+import LabLaunchCard from "@/components/LabLaunchCard";
 
 export const metadata: Metadata = {
   title: "Parlay Pilot | Will Booth",
@@ -62,11 +63,6 @@ function Items({ items, good }: { items: { title: string; body: string }[]; good
   );
 }
 
-const playBtn: React.CSSProperties = {
-  fontSize: 13, fontWeight: 500, padding: "8px 20px", borderRadius: 10,
-  background: "#1C1C1C", color: "white", textDecoration: "none", whiteSpace: "nowrap", flexShrink: 0,
-};
-
 export default function ParlayPilotPage() {
   return (
     <div className="min-h-screen bg-white">
@@ -81,14 +77,15 @@ export default function ParlayPilotPage() {
                   <span key={t} className="proj-tag">{t}</span>
                 ))}
               </div>
-              <h1 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 400, color: "var(--ink)", margin: 0 }}>
+              <h1 className="text-2xl font-normal text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>
                 Parlay Pilot
               </h1>
               <p style={{ fontSize: 15, color: "#888", margin: "8px 0 0" }}>A sportsbook-themed Three.js flyer</p>
             </div>
-            <a href="/lab/parlay-pilot/app/" target="_blank" rel="noopener noreferrer" style={playBtn}>Play game ↗</a>
           </div>
         </div>
+
+        <LabLaunchCard href="/lab/parlay-pilot/app/" image="/images/labs/parlay-pilot-hero.png" alt="Parlay Pilot gameplay" label="Play Parlay Pilot" note="Free · opens in a new tab · mouse or arrow keys" tint="rgba(0,0,0,0.3)" accent="#1f6fb2" />
 
         {/* The Question */}
         <section style={{ marginBottom: 64 }}>
@@ -149,9 +146,6 @@ export default function ParlayPilotPage() {
           <p style={{ ...bodyText, marginBottom: 24 }}>
             It has only been tested in a headless desktop browser so far, so phones are the next thing to check. It&apos;s a free-to-play prototype.
           </p>
-          <a href="/lab/parlay-pilot/app/" target="_blank" rel="noopener noreferrer" style={{ ...playBtn, display: "inline-block", padding: "10px 24px" }}>
-            Play game ↗
-          </a>
         </section>
 
         {/* Tech stack */}

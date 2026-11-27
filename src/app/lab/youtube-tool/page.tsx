@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { LabHeader, LabEyebrow, labSectionTitle } from "@/components/LabPage";
 import LabTechStack from "@/components/LabTechStack";
+import LabLaunchCard from "@/components/LabLaunchCard";
 
 export const metadata: Metadata = {
   title: "YouTube Tool | Will Booth",
@@ -44,58 +46,40 @@ export default function YouTubeToolPage() {
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
-        <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
-          Tools
-        </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
-          YouTube Tool
-        </h1>
+        <LabHeader tags={["Tools","Local","Experiment"]} title="YouTube Tool" subtitle="Download videos and pull transcripts locally" />
 
 
+
+        <LabLaunchCard href="/lab/youtube-tool/app" image="/images/labs/youtube-tool.png" alt="YouTube Tool preview" label="Open YouTube Tool" note="Opens in a new tab" tint="rgba(0,0,0,0.35)" accent="#E11D48" />
 
         {/* Intro */}
-        <div className="mb-10">
-          <p className="text-[15px] text-[#444] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow tight>Overview</LabEyebrow>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             A local browser UI for downloading YouTube videos and pulling transcripts. Inspired by sites like getyoutubetext.com but without the paywall, the ads, or the rate limits. Runs entirely on your machine.
           </p>
-          <p className="text-[15px] text-[#444] leading-relaxed mb-6">
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-6">
             Paste one or more YouTube URLs and it fetches video metadata, loads an embedded player, and pulls the transcript automatically. You can search the transcript, toggle timestamps on or off, export as plain text or RAG-ready chunks, and download the video in your chosen quality.
           </p>
 
-          {/* Open Tool CTA */}
-          <a
-            href="/lab/youtube-tool/app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#E11D48] text-white text-[0.9rem] font-semibold hover:opacity-90 transition-opacity"
-          >
-            Open Tool
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-              <polyline points="15 3 21 3 21 9" />
-              <line x1="10" y1="14" x2="21" y2="3" />
-            </svg>
-          </a>
         </div>
 
         {/* Why */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Why
-          </h2>
-          <p className="text-[15px] text-[#444] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow>Why</LabEyebrow>
+          <h2 style={labSectionTitle}>Free, local and no account</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             I watch a lot of YouTube. I also travel a lot and like downloading videos for flights. Most download tools are buried behind ads or subscription gates. Transcript tools are either slow, limited, or charge per use.
           </p>
-          <p className="text-[15px] text-[#444] leading-relaxed">
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             This does both in one place, locally, with no account required. It also produces 30s and 60s transcript chunks — useful for feeding content into a RAG pipeline or an LLM.
           </p>
         </div>
 
         {/* Features */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-6 mt-0">
-            Features
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow>Features</LabEyebrow>
+          <h2 style={labSectionTitle}>Download, search and export</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
             {features.map(({ heading, items }) => (
               <div key={heading}>

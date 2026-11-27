@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LabHeader, LabEyebrow, labSectionTitle } from "@/components/LabPage";
 import LabTechStack from "@/components/LabTechStack";
 import IntroParagraph from "./IntroParagraph";
 import ProblemParagraph from "./ProblemParagraph";
@@ -26,41 +27,32 @@ export default function SplendorRagPage() {
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
-        <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
-          AI · Tools
-        </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
-          RAG Splendor
-        </h1>
+        <LabHeader tags={["AI","Tools"]} title="RAG Splendor" subtitle="A rules chatbot for the board game Splendor" />
 
 
 
         {/* Intro */}
-        <div className="mb-10">
+        <div className="mb-16">
+          <LabEyebrow tight>Overview</LabEyebrow>
           <IntroParagraph />
         </div>
 
         {/* Problem */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Problem
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow tight>Problem</LabEyebrow>
           <ProblemParagraph />
         </div>
 
         {/* Approach */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Approach
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow tight>Approach</LabEyebrow>
           <ApproachParagraph />
         </div>
 
         {/* How it works */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-4 mt-0">
-            How it works
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow>How it works</LabEyebrow>
+          <h2 style={labSectionTitle}>From rulebook PDFs to cited answers</h2>
           <div className="rounded-2xl overflow-hidden border border-[#EBEBEB] bg-[#FAFAFA] p-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -75,10 +67,9 @@ export default function SplendorRagPage() {
         </div>
 
         {/* Live demo */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-4 mt-0">
-            Try it
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow>Try it</LabEyebrow>
+          <h2 style={labSectionTitle}>Ask it a rules question</h2>
           <IframeWrapper />
           <p className="text-[11px] text-[#AAA] mt-2 text-center">
             Ask any rules question · Sources are cited by edition

@@ -23,7 +23,7 @@ export default function ArticlesPage() {
       <main className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
         <div className="max-w-[1100px] mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>Writing &amp; Thinking</h2>
-          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 32px" }}>
+          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 20px" }}>
             Thoughts on product, technology, and building things.
           </p>
 

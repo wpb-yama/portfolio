@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LabHeader, LabEyebrow, labSectionTitle } from "@/components/LabPage";
 import LabTechStack from "@/components/LabTechStack";
 
 export const metadata: Metadata = {
@@ -23,50 +24,43 @@ export default function AdaptiveRewardEnginePage() {
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
 
         {/* Header */}
-        <p className="text-[11px] tracking-widest text-[#AAA] uppercase mb-2">
-          AI · Tools
-        </p>
-        <h1 className="text-3xl md:text-5xl text-[#1C1C1C] mb-4">
-          Adaptive Reward Engine
-        </h1>
+        <LabHeader tags={["AI","Tools"]} title="Adaptive Reward Engine" subtitle="Real-time personalised rewards using a contextual bandit" />
 
 
 
         {/* Intro */}
-        <div className="mb-10">
-          <p className="text-[15px] text-[#555] leading-relaxed">
+        <div className="mb-16">
+          <LabEyebrow tight>Overview</LabEyebrow>
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             A contextual bandit system that personalises discount rewards in real time, maximising daily active engagement and reducing churn risk across iGaming and e-commerce platforms, without over-investing in users who would have stayed anyway.
           </p>
         </div>
 
         {/* Problem */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Problem
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed">
+        <div className="mb-16">
+          <LabEyebrow>Problem</LabEyebrow>
+          <h2 style={labSectionTitle}>Flat rewards ignore how players drift</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             Customer engagement in iGaming and subscription commerce follows a predictable pattern: new users engage frequently, plateau, then gradually drift. Flat loyalty mechanics (fixed points, uniform discounts) fail to respond to this drift in time. By the time a user churns, the cost of re-acquisition far exceeds the cost of retention. The challenge is knowing when to intervene, and by how much, without wasting budget on users who would have stayed anyway.
           </p>
         </div>
 
         {/* Approach */}
-        <div className="mb-10">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Approach
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed">
+        <div className="mb-16">
+          <LabEyebrow>Approach</LabEyebrow>
+          <h2 style={labSectionTitle}>Treat every reward as a bandit decision</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             The Adaptive Reward Engine frames retention as a contextual bandit problem. Rather than segmenting users into fixed tiers and assigning static rewards, it treats every reward decision as an action with an uncertain outcome. At each eligible session the system observes the user&apos;s current context — their spend history, session frequency, login recency, and weekly active days — and selects a continuous discount value between 0–30% that maximises the probability of a return visit within 48 hours.
           </p>
-          <p className="text-[15px] text-[#555] leading-relaxed mt-4">
+          <p className="text-[15px] text-[#555] leading-[1.8] mt-4">
             The algorithm is LinUCB (Linear Upper Confidence Bound). It fits a linear model to the relationship between user features and the expected value of each reward magnitude. The upper confidence bound component ensures the system explores uncertain actions (particularly for new users or unfamiliar behavioural patterns) while exploiting what it already knows works. Over time the model converges toward personalised discount curves per user profile without requiring those profiles to be defined upfront.
           </p>
         </div>
 
         {/* Feedback loop diagram */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-4 mt-0">
-            Feedback loop
-          </h2>
+        <div className="mb-16">
+          <LabEyebrow>Feedback loop</LabEyebrow>
+          <h2 style={labSectionTitle}>A loop that keeps learning</h2>
           <div className="rounded-2xl overflow-hidden border border-[#EBEBEB] bg-[#FAFAFA] p-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -81,11 +75,10 @@ export default function AdaptiveRewardEnginePage() {
         </div>
 
         {/* User state space */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            User state space
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-4">
+        <div className="mb-16">
+          <LabEyebrow>User state space</LabEyebrow>
+          <h2 style={labSectionTitle}>Four player states</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-4">
             Each user is mapped onto a two-dimensional state space defined by their engagement score (a composite of session frequency, daily login rate, and recency) and spend score (normalised lifetime value weighted by recent activity). This positioning gives the bandit a prior on reward magnitude before it refines the decision based on individual history.
           </p>
           <div className="rounded-2xl overflow-hidden border border-[#EBEBEB] bg-[#FAFAFA] p-6">
@@ -102,11 +95,10 @@ export default function AdaptiveRewardEnginePage() {
         </div>
 
         {/* Simulated results */}
-        <div className="mb-12">
-          <h2 className="text-[1.15rem] font-bold text-[#1C1C1C] mb-3 mt-0">
-            Simulated results
-          </h2>
-          <p className="text-[15px] text-[#555] leading-relaxed mb-6">
+        <div className="mb-16">
+          <LabEyebrow>Simulated results</LabEyebrow>
+          <h2 style={labSectionTitle}>Less discount, more engagement</h2>
+          <p className="text-[15px] text-[#555] leading-[1.8] mb-6">
             Simulated over a synthetic cohort of 10,000 users across a 90-day period, benchmarked against a flat 10% discount baseline applied uniformly across all users.
           </p>
 
@@ -133,7 +125,7 @@ export default function AdaptiveRewardEnginePage() {
             </div>
           </div>
 
-          <p className="text-[15px] text-[#555] leading-relaxed">
+          <p className="text-[15px] text-[#555] leading-[1.8]">
             High-value users (top spend quartile) received an average discount of 2.1%, while high-churn-risk users averaged 18.6%. The engine correctly concentrated spend where it mattered rather than distributing it uniformly — producing better retention outcomes at a lower average cost per user.
           </p>
         </div>

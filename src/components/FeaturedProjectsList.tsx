@@ -6,7 +6,7 @@ const media: Record<string, string> = {
   "casino-rebuild": "/images/casino-rebuild/zeus_bass.jpg",
   "sportsbook-rebuild": "/images/sportsbook/messi_ronaldo.jpg",
   pickem: "/videos/pickem-1.webm",
-  reveals: "/images/reveals/reveals-thumb2.png",
+  reveals: "/images/reveals/messi_art.jpg",
 };
 
 // Short card-sized stats (full versions live on each project page)
@@ -56,9 +56,9 @@ type Project = {
   impactStats?: { value: string; label: string }[];
 };
 
-const featured = (projects as Project[]).filter(
-  (p) => media[p.slug] || p.slug === "casino-rebuild" || p.slug === "sportsbook-rebuild"
-);
+const featured = (projects as Project[])
+  .filter((p) => media[p.slug] || p.slug === "casino-rebuild" || p.slug === "sportsbook-rebuild")
+  .slice(0, 3);
 
 function Media({ src, title }: { src: string; title: string }) {
   const isVideo = src.endsWith(".webm") || src.endsWith(".mp4");
@@ -82,10 +82,8 @@ export default function FeaturedProjectsList() {
         </div>
 
         <div className="proj-grid proj-grid--3">
-          {[0, 1, 2].map((col) => (
-            <div key={col} className="proj-col">
-          {featured.map((p, i) => i % 3 === col && (
-            <Link key={p.slug} href={`/projects/${p.slug}`} className="proj-card is-link" style={{ order: i }}>
+          {featured.map((p) => (
+            <Link key={p.slug} href={`/projects/${p.slug}`} className="proj-card is-link">
               <div className="proj-media">
                 {media[p.slug] ? (
                   <Media src={media[p.slug]} title={p.title} />
@@ -134,8 +132,16 @@ export default function FeaturedProjectsList() {
               </div>
             </Link>
           ))}
-            </div>
-          ))}
+        </div>
+
+        <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
+          <Link
+            href="/projects"
+            className="label-mono"
+            style={{ border: "1px solid var(--line)", borderRadius: 9999, padding: "10px 22px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
+          >
+            Open Projects ({(projects as Project[]).length}) →
+          </Link>
         </div>
       </div>
     </section>

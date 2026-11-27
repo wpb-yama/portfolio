@@ -16,7 +16,7 @@ const projects = [
     description: "A free-to-play daily engagement product for sportsbooks, built around Gacha mechanics and an AI personalisation loop.",
     season: "2024",
     role: "Product Manager",
-    image: "/images/reveals/reveals-thumb2.png",
+    image: "/images/reveals/messi_art.jpg",
   },
   {
     slug: "predict-6",

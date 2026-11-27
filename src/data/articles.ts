@@ -32,7 +32,7 @@ const articles: Article[] = [
     excerpt:
       "This isn't a piece about AI tools being useful. It's an honest account of what it looks like when they're actually embedded in the work — connected to the systems, not sitting alongside them.",
     category: "AI & Tech",
-    date: "September 2026",
+    date: "1 September 2026",
     readTime: "5 min",
     featured: true,
     relatedSlugs: ["stop-being-helpful", "art-of-the-kill"],
@@ -66,7 +66,7 @@ const articles: Article[] = [
     excerpt:
       "The obsession with new customers is a structural flaw. When your strategy ends at the 'Buy Now' button, you aren't building a business — you're running a treadmill.",
     category: "Product Strategy",
-    date: "February 2026",
+    date: "10 February 2026",
     readTime: "5 min",
     featured: false,
     relatedSlugs: ["outcome-led-roadmaps", "art-of-the-kill"],
@@ -108,10 +108,10 @@ const articles: Article[] = [
     excerpt:
       "When the mechanical act of writing code is no longer the bottleneck, the decades-old ratios that defined software development stop making sense. We are moving from a world of code scarcity to one of architectural abundance.",
     category: "AI & Tech",
-    date: "March 2026",
+    date: "5 March 2026",
     readTime: "6 min",
     featured: true,
-    featuredImage: "/images/articles/post-code-era.png",
+    featuredImage: "/images/articles/post-code-era-new.jpg",
     thumbnailFit: "cover",
     relatedSlugs: ["cricket-odds-ai", "art-of-the-kill"],
     body: [
@@ -205,7 +205,7 @@ const articles: Article[] = [
     excerpt:
       "Instead of predicting who wins a match, I trained a TensorFlow neural network to predict what happens on every single delivery — then ran the game thousands of times.",
     category: "AI & Tech",
-    date: "January 2023",
+    date: "15 January 2023",
     readTime: "6 min",
     featured: false,
     relatedSlugs: ["post-code-era", "gacha-trap"],
@@ -254,7 +254,7 @@ const articles: Article[] = [
     excerpt:
       "Shipping features is easy. Killing them takes courage. If your primary metric is volume of features delivered, you aren't managing a product — you're managing a factory.",
     category: "Product Strategy",
-    date: "November 2025",
+    date: "12 November 2025",
     readTime: "4 min",
     featured: false,
     relatedSlugs: ["stop-being-helpful", "outcome-led-roadmaps"],
@@ -291,7 +291,7 @@ const articles: Article[] = [
     excerpt:
       "A tiny fraction of players — called Whales — generate the majority of revenue in free-to-play games. Understanding the psychology behind Gacha mechanics reveals a system engineered for addiction.",
     category: "AI & Tech",
-    date: "December 2025",
+    date: "8 December 2025",
     readTime: "6 min",
     featured: false,
     relatedSlugs: ["stop-being-helpful", "cricket-odds-ai"],
@@ -351,7 +351,7 @@ const articles: Article[] = [
     excerpt:
       "Why 'Yes-Boss' is a career dead end. The most valuable employees aren't the ones who execute their manager's vision perfectly — they're the ones who convince their managers to do things differently.",
     category: "Leadership",
-    date: "January 2026",
+    date: "20 January 2026",
     readTime: "5 min",
     featured: false,
     relatedSlugs: ["art-of-the-kill", "outcome-led-roadmaps"],
@@ -498,7 +498,7 @@ const articles: Article[] = [
   {
     slug: "claude-job-finder",
     title: "Using Claude to help my friend find a job",
-    featuredImage: "/images/articles/job-hireagent.png",
+    featuredImage: "/images/articles/job-helper.jpg",
     excerpt:
       "Job hunting is exhausting. Checking the same boards every day, filtering through irrelevant roles, losing track of what you've already seen. I built a tool with Claude that automated the whole thing. It worked.",
     category: "AI & Tech",

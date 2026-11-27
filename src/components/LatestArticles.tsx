@@ -10,8 +10,10 @@ function parseDate(dateStr: string): Date {
   return new Date(0);
 }
 
-const recent = [...articles]
-  .filter((a) => !a.hidden)
+const visibleArticles = articles.filter((a) => !a.hidden);
+const total = visibleArticles.length;
+
+const recent = [...visibleArticles]
   .sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime())
   .slice(0, 4);
 
@@ -27,20 +29,23 @@ export default function LatestArticles() {
               Thoughts on product, technology, and building things
             </p>
           </div>
-          <Link
-            href="/articles"
-            className="flex-shrink-0 inline-flex items-center font-mono uppercase tracking-[0.08em] text-[11px] text-ink-soft border border-line rounded-full px-3.5 py-1.5 hover:border-ink hover:text-ink transition-all duration-150"
-          >
-            See All
-          </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {recent.map((article) => (
             <ArticleCard key={article.slug} article={article} heroHeight={130} variant="paper" />
           ))}
         </div>
 
+        <div style={{ display: "flex", justifyContent: "center", marginTop: 28 }}>
+          <Link
+            href="/articles"
+            className="label-mono hover:bg-surface transition-colors"
+            style={{ border: "1px solid var(--line)", borderRadius: 9999, padding: "10px 22px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
+          >
+            Open Articles ({total}) →
+          </Link>
+        </div>
 
       </div>
     </section>

@@ -9,7 +9,7 @@ export default function LabTechStack({
   return (
     <section style={{ marginBottom: 80 }}>
       <div style={{ marginBottom: 24 }}>
-        <h2 style={{ margin: "0 0 10px" }}>Tech Stack</h2>
+        <p className="label-mono" style={{ margin: "0 0 10px" }}>Tech Stack</p>
         {intro && (
           <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>{intro}</p>
         )}

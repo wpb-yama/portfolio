@@ -1,5 +1,23 @@
 export const labItems = [
   {
+    slug: "lego-builder",
+    title: "Brick Builder",
+    tag: "Craft · 3D",
+    description:
+      "Photos turned into Lego builds from real single parts, assembled as you scroll.",
+    accent: "#c4281c",
+    image: "/images/labs/lego-builder.png",
+  },
+  {
+    slug: "sprite-monsters",
+    title: "Sprite Monsters",
+    tag: "Games · Pixel Art",
+    description:
+      "Ten pocket-dex monsters built from voxels and sprite-stacked layers.",
+    accent: "#d45b35",
+    image: "/images/labs/sprite-monsters.png",
+  },
+  {
     slug: "parlay-pilot",
     title: "Parlay Pilot",
     tag: "Games · Sportsbook",
