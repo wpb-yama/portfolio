@@ -3,7 +3,33 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, X } from "lucide-react";
+import { Menu, ChevronDown, X } from "lucide-react";
+import projects from "@/data/projects";
+import { labItems } from "@/data/labs";
+import articles from "@/data/articles";
+
+type MenuItem = { href: string; title: string; image?: string };
+const articleLabels: Record<string, string> = {
+  "ai-pm-2026": "Using AI as a Product Manager",
+  "acquire-churn-repeat": "Acquire. Churn. Repeat",
+  "post-code-era": "The Post-code Era",
+  "outcome-led-roadmaps": "Outcome Led Roadmaps",
+  "cricket-odds-ai": "Ball-by-ball cricket odds with AI",
+};
+const menus: Record<string, { all: string; items: MenuItem[] }> = {
+  "/projects": {
+    all: "All projects",
+    items: projects.slice(0, 5).map((p: any) => ({ href: `/projects/${p.slug}`, title: p.title, image: p.cardImage })),
+  },
+  "/lab": {
+    all: "All labs",
+    items: labItems.slice(0, 5).map((l) => ({ href: `/lab/${l.slug}`, title: l.title, image: l.image })),
+  },
+  "/articles": {
+    all: "All articles",
+    items: articles.filter((a) => !a.hidden).slice(0, 5).map((a) => ({ href: `/articles/${a.slug}`, title: articleLabels[a.slug] ?? a.title, image: a.featuredImage })),
+  },
+};
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -20,6 +46,15 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<MenuItem | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   async function copyEmail() {
     try {
@@ -34,13 +69,10 @@ export default function Navbar() {
   // Close on route change; lock page scroll while open
   useEffect(() => {
     setMobileOpen(false);
+    setMenu(null);
   }, [pathname]);
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
+
+  const current = menu ? menus[menu]?.items.find((it) => it.href === pathname) ?? null : null;
 
   if (pathname === "/welcome") return null;
 
@@ -48,136 +80,130 @@ export default function Navbar() {
     <>
       <header className="fixed top-4 left-0 right-0 z-50 flex justify-center pointer-events-none">
         {/* Desktop floating pill */}
-        <nav className={`${pathname === "/" || pathname.startsWith("/articles") || pathname.startsWith("/lab") || pathname.startsWith("/projects") || pathname === "/about" ? "hidden" : "hidden md:flex"} pointer-events-auto items-center gap-1 px-2 py-2 rounded-full bg-white/85 backdrop-blur-md border border-black/8 shadow-sm`}>
-          {navLinks.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 ${
-                pathname === href
-                  ? "bg-[#1C1C1C] text-white"
-                  : "text-[#888] hover:text-[#1C1C1C] hover:bg-black/5"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      </header>
-
-      {/* Mobile: left-edge tab */}
-      <button
-        onClick={() => setMobileOpen(true)}
-        aria-label="Open menu"
-        className="md:hidden fixed left-0 top-1/2 -translate-y-1/2 z-40 flex items-center justify-center"
-        style={{
-          width: 28,
-          height: 48,
-          background: "var(--surface)",
-          border: "1px solid var(--line)",
-          borderLeft: 0,
-          borderRadius: "0 12px 12px 0",
-          color: "var(--ink)",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
-        }}
-      >
-        <ChevronRight size={16} />
-      </button>
-
-      {/* Mobile: overlay */}
-      <div
-        onClick={() => setMobileOpen(false)}
-        className={`md:hidden fixed inset-0 z-[60] bg-black/40 transition-opacity duration-300 ${
-          mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-      />
-
-      {/* Mobile: drawer */}
-      <aside
-        aria-hidden={!mobileOpen}
-        className={`md:hidden fixed top-0 left-0 bottom-0 z-[70] overflow-y-auto flex flex-col transition-transform duration-300 ease-out ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        style={{ width: "min(85vw, 320px)", background: "var(--surface)", padding: "28px 24px", color: "var(--ink)" }}
-      >
-        <button
-          onClick={() => setMobileOpen(false)}
-          aria-label="Close menu"
-          className="absolute top-5 right-5"
-          style={{ color: "var(--ink-soft)" }}
+        <div className="hidden md:block relative pointer-events-auto" onMouseLeave={() => setMenu(null)}>
+        <nav
+          className="flex items-center gap-1 px-2 py-2 rounded-full backdrop-blur-md shadow-sm"
+          style={{ background: "color-mix(in srgb, var(--surface) 88%, transparent)", border: "1px solid var(--line)" }}
         >
-          <X size={22} />
-        </button>
-
-        <p style={{ fontFamily: "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontSize: 34, lineHeight: 1.15, margin: "40px 0 8px" }}>
-          Will Booth
-        </p>
-        <p style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", color: "var(--ink-soft)", margin: "0 0 8px" }}>
-          Senior Product Manager
-        </p>
-        <p style={{ fontSize: 16, lineHeight: "24px", color: "var(--ink-soft)", margin: "0 0 24px" }}>
-          Leading with AI. Building products people love.
-        </p>
-
-        <div style={{ background: "var(--paper)", borderRadius: 16, padding: 12 }}>
-          <p style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", margin: "4px 8px 8px" }}>Explore</p>
-          {navLinks.map(({ href, label }, i) => {
-            const active = pathname === href;
+          {navLinks.map(({ href, label }) => {
+            const hasMenu = !!menus[href];
+            const active = pathname === href || (hasMenu && pathname.startsWith(href + "/"));
             return (
               <Link
                 key={href}
                 href={href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between"
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: 10,
-                  fontSize: 16,
-                  color: active ? "var(--ink)" : "var(--ink-mute)",
-                  background: active ? "var(--line)" : "transparent",
-                }}
+                onMouseEnter={() => { setMenu(hasMenu ? href : null); setHovered(null); }}
+                className={`flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 ${
+                  active || menu === href
+                    ? "bg-[var(--ink)] text-[var(--paper)]"
+                    : "text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--line)]"
+                }`}
               >
-                <span>
-                  {String(i + 1).padStart(2, "0")}. {label}
-                </span>
-                <span>→</span>
+                {label}
+                {hasMenu && <ChevronDown size={13} style={{ transform: menu === href ? "rotate(180deg)" : undefined, transition: "transform .2s" }} />}
               </Link>
             );
           })}
+        </nav>
+        {menu && menus[menu] && (
+          <div className="absolute left-1/2 -translate-x-1/2" style={{ top: "100%", paddingTop: 8, width: 460 }}>
+          <div
+            className="flex gap-4"
+            style={{ padding: 8, borderRadius: 24, background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "0 16px 40px rgba(0,0,0,0.14)" }}
+          >
+            <div className="flex-1 min-w-0">
+              {menus[menu].items.map((it) => (
+                <Link
+                  key={it.href}
+                  href={it.href}
+                  onMouseEnter={() => setHovered(it)}
+                  className="block truncate hover:bg-[var(--line)] transition-colors"
+                  style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)", background: (hovered ?? current ?? menus[menu!].items[0])?.href === it.href ? "var(--line)" : undefined }}
+                >
+                  {it.title}
+                </Link>
+              ))}
+              <div style={{ borderTop: "1px solid var(--line)", margin: "6px 12px" }} />
+              <Link href={menu} className="block hover:bg-[var(--line)] transition-colors" style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)" }}>
+                {menus[menu].all} →
+              </Link>
+            </div>
+            {(() => {
+              const shown = hovered ?? current ?? menus[menu].items[0];
+              return shown?.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={shown.image} alt="" style={{ width: 120, height: 120, objectFit: "cover", borderRadius: 16, border: "1px solid var(--line)", flexShrink: 0, alignSelf: "flex-start" }} />
+              ) : null;
+            })()}
+          </div>
+          </div>
+        )}
         </div>
+      </header>
 
-        <div style={{ flex: 1, minHeight: 24 }} />
-
-        <button
-          onClick={copyEmail}
-          aria-label="Copy my email"
+      {/* Mobile: fixed bar at top, floating pill once scrolled */}
+      <div
+        className="md:hidden fixed left-0 right-0 z-[60] transition-all duration-300"
+        style={{ top: scrolled ? 10 : 0, padding: scrolled ? "0 12px" : 0 }}
+      >
+        <div
           style={{
-            background: "var(--ink)",
-            color: "var(--paper)",
-            borderRadius: 9999,
-            padding: "8px 16px",
-            fontSize: 12.5,
-            fontWeight: 600,
-            border: 0,
-            marginBottom: 24,
-            alignSelf: "flex-start",
+            borderRadius: scrolled ? 28 : 0,
+            background: scrolled || mobileOpen ? "color-mix(in srgb, var(--surface) 92%, transparent)" : "var(--paper)",
+            backdropFilter: scrolled ? "blur(12px)" : undefined,
+            borderTop: scrolled ? "1px solid var(--line)" : "1px solid transparent",
+            borderLeft: scrolled ? "1px solid var(--line)" : "1px solid transparent",
+            borderRight: scrolled ? "1px solid var(--line)" : "1px solid transparent",
+            borderBottom: "1px solid var(--line)",
+            boxShadow: scrolled ? "0 6px 20px rgba(0,0,0,0.12)" : "none",
+            transition: "all .3s",
           }}
         >
-          {copied ? "Copied" : "Copy my email"}
-        </button>
-
-        <div
-          className="flex items-center justify-between"
-          style={{ borderTop: "1px solid var(--line)", paddingTop: 16, fontSize: 12, color: "var(--ink-soft)" }}
-        >
-          <span>© 2026</span>
-          <a href="https://www.linkedin.com/in/wboothuk" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/linkedin.svg" alt="" width={16} height={16} />
-          </a>
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <div className="flex items-center justify-between" style={{ padding: "8px 16px", minHeight: 56 }}>
+            <Link href="/" className="flex items-center gap-3" style={{ color: "var(--ink)", textDecoration: "none" }}>
+              <span style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", border: "2px solid var(--paper)", display: "block", flexShrink: 0 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ width: "120%", height: "120%", objectFit: "cover", objectPosition: "20% 65%", marginTop: "-10%", display: "block" }} />
+              </span>
+              <span style={{ fontFamily: "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontSize: 20, lineHeight: 1, display: "block", paddingTop: 3 }}>Will Booth</span>
+            </Link>
+            <button
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              style={{ color: "var(--ink)", padding: 6 }}
+            >
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+          {mobileOpen && (
+            <div style={{ padding: "0 12px 12px" }}>
+              <nav style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                {navLinks.map(({ href, label }, i) => {
+                  const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+                  return (
+                    <Link
+                      key={href}
+                      href={href}
+                      className="flex items-center justify-between"
+                      style={{ padding: "10px 12px", borderRadius: 12, fontSize: 16, color: active ? "var(--ink)" : "var(--ink-mute)", background: active ? "var(--line)" : "transparent" }}
+                    >
+                      <span>{String(i + 1).padStart(2, "0")}. {label}</span>
+                      <span>→</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+              <button
+                onClick={copyEmail}
+                style={{ background: "var(--ink)", color: "var(--paper)", borderRadius: 9999, padding: "8px 16px", fontSize: 12.5, fontWeight: 600, border: 0, margin: "12px 12px 4px" }}
+              >
+                {copied ? "Copied" : "Copy my email"}
+              </button>
+            </div>
+          )}
         </div>
-      </aside>
+      </div>
     </>
   );
 }

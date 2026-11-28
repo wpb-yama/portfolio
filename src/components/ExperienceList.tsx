@@ -1,8 +1,8 @@
-const roles = [
-  { company: "WA Technology", title: "Senior Product Manager", years: "Present" },
-  { company: "Metric Gaming", title: "Sr Quantitative Trader", years: "2018–2021" },
-  { company: "Edwin Coe LLP", title: "Senior Tax Manager", years: "2017–2018" },
-  { company: "Root2Tax", title: "Senior Tax Manager", years: "2014–2017" },
+const roles: { company: string; title: string; years: string; logo: string }[] = [
+  { company: "WA Technology", title: "Senior Product Manager", years: "Present", logo: "/images/logos/wa-technology.jpg" },
+  { company: "Metric Gaming", title: "Sr Quantitative Trader", years: "2018–2021", logo: "/images/logos/metric-gaming.jpg" },
+  { company: "Edwin Coe LLP", title: "Senior Tax Manager", years: "2017–2018", logo: "/images/logos/edwin-coe.jpg" },
+  { company: "Root2Tax", title: "Senior Tax Manager", years: "2014–2017", logo: "/images/logos/root2tax.png" },
 ];
 
 export default function ExperienceList() {
@@ -16,10 +16,20 @@ export default function ExperienceList() {
           {roles.map((r) => (
             <div
               key={r.company}
-              className="flex items-baseline justify-between gap-4 flex-wrap"
+              className="flex items-center gap-4"
               style={{ padding: "18px 0", borderBottom: "1px solid var(--line)" }}
             >
-              <div className="flex items-baseline gap-3 flex-wrap min-w-0">
+              <div
+                style={{ width: 44, height: 44, flexShrink: 0, borderRadius: 12, overflow: "hidden", border: "1px solid var(--line)", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 600, color: "var(--ink-mute)" }}
+              >
+                {r.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={r.logo} alt={r.company} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                ) : (
+                  r.company.slice(0, 1)
+                )}
+              </div>
+              <div className="flex items-baseline gap-3 flex-wrap min-w-0 flex-1">
                 <span style={{ fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 600, color: "var(--ink)" }}>
                   {r.company}
                 </span>

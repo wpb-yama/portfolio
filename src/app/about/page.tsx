@@ -5,16 +5,14 @@ import SpeakingResearch from "@/components/SpeakingResearch";
 import ExperienceList from "@/components/ExperienceList";
 import TechStack from "@/components/TechStack";
 import Testimonials from "@/components/Testimonials";
-import Contact from "@/components/Contact";
-import Sidebar from "@/components/Sidebar";
+import LetsTalk from "@/components/LetsTalk";
 
 
 export default function AboutPage() {
   return (
     <>
-    <Sidebar />
     {/* -mt-20 pulls the paper background up under the layout's top offset */}
-    <div className="paper-shell theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
+    <div className="paper-shell theme-paper min-h-screen -mt-20 pt-6">
 
 
       {/* ── Experience ────────────────────────────────────────────────────── */}
@@ -62,7 +60,7 @@ export default function AboutPage() {
       <SpeakingResearch />
 
       {/* ── Contact ────────────────────────────────────────────────────────── */}
-      <Contact />
+      <LetsTalk />
 
     </div>
     </>

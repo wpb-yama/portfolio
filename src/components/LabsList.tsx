@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { labItems } from "@/data/labs";
 
-const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, summary: l.description }));
+const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, date: l.date, summary: l.description, tag: l.tag }));
 
 const INITIAL_COUNT = 3;
 
@@ -20,38 +19,22 @@ export default function LabsList() {
           </p>
         </div>
 
-        <div style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {visible.map((p) => (
-            <Link key={p.slug} href={`/lab/${p.slug}`} className="block hover:bg-surface transition-colors">
-              <div className="flex items-center gap-4" style={{ padding: "18px 0", borderBottom: "1px solid var(--line)" }}>
-                <div
-                  style={{
-                    width: 52,
-                    height: 52,
-                    flexShrink: 0,
-                    borderRadius: 16,
-                    border: "1px solid var(--line)",
-                    padding: 4,
-                    background: "var(--surface)",
-                  }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: 9 }}
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, color: "var(--ink)" }}>
-                    {p.title}
-                  </span>
-                  <p style={{ fontSize: 13, color: "var(--ink-soft)", margin: "2px 0 0", lineHeight: 1.4 }}>{p.summary}</p>
-                </div>
-                <span className="flex items-center gap-1 flex-shrink-0 label-mono" style={{ fontSize: 11 }}>
-                  Lab
-                  <ArrowUpRight size={13} />
-                </span>
+            <Link key={p.slug} href={`/lab/${p.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
+              <div className="proj-media" style={{ aspectRatio: "16 / 10" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.image} alt="" />
+                <span className="proj-cta">View lab</span>
+              </div>
+              <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>
+                <span className="proj-tag" style={{ alignSelf: "flex-start", marginBottom: 10, fontSize: 10 }}>{p.tag}</span>
+                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 6px" }}>
+                  {p.title}
+                </h3>
+                <p style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-1">
+                  {p.summary}
+                </p>
               </div>
             </Link>
           ))}

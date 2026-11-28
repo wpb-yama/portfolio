@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import articles from "@/data/articles";
-import ArticleCard from "@/components/ArticleCard";
+import { categoryStyles, thumbnailMap } from "@/components/ArticleCard";
 
 function parseDate(dateStr: string): Date {
   const parts = dateStr.trim().split(" ");
@@ -15,7 +15,7 @@ const total = visibleArticles.length;
 
 const recent = [...visibleArticles]
   .sort((a, b) => parseDate(b.date).getTime() - parseDate(a.date).getTime())
-  .slice(0, 4);
+  .slice(0, 3);
 
 export default function LatestArticles() {
   return (
@@ -31,10 +31,32 @@ export default function LatestArticles() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {recent.map((article) => (
-            <ArticleCard key={article.slug} article={article} heroHeight={130} variant="paper" />
-          ))}
+        <div style={{ borderTop: "1px solid var(--line)" }}>
+          {recent.map((article) => {
+            const s = categoryStyles[article.category] ?? { heroBg: "#F3F4F6", color: "#9CA3AF" };
+            const thumb = thumbnailMap[article.slug];
+            return (
+              <div key={article.slug} style={{ borderBottom: "1px solid var(--line)", padding: "6px 0" }}>
+                <Link href={`/articles/${article.slug}`} className="block">
+                  <div className="flex items-center gap-4 hover:bg-surface transition-colors" style={{ padding: "12px", borderRadius: 16 }}>
+                    <div style={{ width: 52, height: 52, flexShrink: 0, borderRadius: 16, border: "1px solid var(--line)", padding: 4, background: "var(--surface)" }}>
+                      <div style={{ width: "100%", height: "100%", borderRadius: 9, overflow: "hidden", backgroundColor: article.thumbnailBg ?? s.heroBg }}>
+                        {article.featuredImage ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={article.featuredImage} alt={article.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                        ) : thumb ? thumb(s.color) : null}
+                      </div>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <span style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, color: "var(--ink)" }}>{article.title}</span>
+                      <p style={{ fontSize: 13, color: "var(--ink-soft)", margin: "2px 0 0", lineHeight: 1.4 }} className="line-clamp-1">{article.excerpt}</p>
+                    </div>
+                    <span className="flex-shrink-0 label-mono" style={{ fontSize: 11 }}>{article.date}</span>
+                  </div>
+                </Link>
+              </div>
+            );
+          })}
         </div>
 
         <div style={{ display: "flex", justifyContent: "center", marginTop: 28 }}>

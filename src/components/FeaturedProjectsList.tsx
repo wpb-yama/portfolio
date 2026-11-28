@@ -5,7 +5,8 @@ import projects from "@/data/projects";
 const media: Record<string, string> = {
   "casino-rebuild": "/images/casino-rebuild/zeus_bass.jpg",
   "sportsbook-rebuild": "/images/sportsbook/messi_ronaldo.jpg",
-  pickem: "/videos/pickem-1.webm",
+  // Video kept for later use: "/videos/pickem-1.webm"
+  pickem: "/images/pickem/pickem-card.jpg",
   reveals: "/images/reveals/messi_art.jpg",
 };
 
@@ -14,7 +15,7 @@ const stats: Record<string, { value: string; label: string }[]> = {
   "casino-rebuild": [
     { value: "1 mo", label: "Brief to Live" },
     { value: "8", label: "New widgets" },
-    { value: "~85%", label: "First pass usable" },
+    { value: "~20%", label: "Longer session" },
   ],
   "sportsbook-rebuild": [
     { value: "1 mo", label: "Brief to Live" },
@@ -22,7 +23,7 @@ const stats: Record<string, { value: string; label: string }[]> = {
     { value: "65%", label: "Bets in-play" },
   ],
   pickem: [
-    { value: "10 mo", label: "Concept to live" },
+    { value: "10 mo", label: "Brief to live" },
     { value: "5", label: "Continents" },
     { value: "3", label: "Aggregator deals" },
   ],
@@ -36,7 +37,7 @@ const stats: Record<string, { value: string; label: string }[]> = {
 // Card-specific descriptions (project data keeps the longer versions)
 const descriptions: Record<string, string> = {
   "casino-rebuild": "A B2B casino rebuilt end to end in one month",
-  "sportsbook-rebuild": "A legacy Sportsbook rebuilt live-first for mobile",
+  "sportsbook-rebuild": "A B2B sportsbook rebuilt in one month",
   pickem: "A B2B 'More or Less' player props sportsbook",
   reveals: "AI-powered personalisation to increase DAU",
 };

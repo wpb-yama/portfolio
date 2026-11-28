@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import Sidebar from "@/components/Sidebar";
 import NextUp from "@/components/NextUp";
 import { labItems } from "@/data/labs";
 import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
@@ -41,10 +40,10 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div style={{ display: "contents", ["--accent" as string]: labItems[idx]?.accent ?? "#1B7A3E" }}>
-      {isIndex ? <Sidebar /> : <ArticleTOC key={pathname} items={items} backHref="/lab" backLabel="Lab" />}
+      {!isIndex && <ArticleTOC key={pathname} items={items} backHref="/lab" backLabel="Lab" />}
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
       <div
-        className="lab-shell theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
+        className={`lab-shell theme-paper min-h-screen -mt-20 pt-24`}>
         {children}
         {next && (
           <div className="max-w-[1100px] mx-auto px-6 pb-20">

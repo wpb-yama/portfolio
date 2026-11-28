@@ -11,7 +11,7 @@ const projects = [
     slug: "pickem",
     title: "Pick'em",
     tag: "Sportsbook",
-    image: "/videos/pickem-1.webm",
+    image: "/images/pickem/pickem-card.jpg",
     award: "Winner 2025 · Sportsbook Innovation (Supplier)",
   },
   {

@@ -27,7 +27,7 @@ const articles: Article[] = [
   {
     slug: "ai-pm-2026",
     title: "How I Use AI as a Product Manager in 2026",
-    featuredImage: "/images/articles/post-code-era.png",
+    featuredImage: "/images/articles/ai-pm-2026.jpg",
     thumbnailFit: "cover",
     excerpt:
       "This isn't a piece about AI tools being useful. It's an honest account of what it looks like when they're actually embedded in the work — connected to the systems, not sitting alongside them.",
@@ -61,7 +61,7 @@ const articles: Article[] = [
   {
     slug: "acquire-churn-repeat",
     title: "Acquire. Churn. Repeat. The cycle that breaks businesses.",
-    featuredImage: "/images/articles/acquire-churn-repeat.png",
+    featuredImage: "/images/articles/acquire-churn-repeat.jpg",
     thumbnailFit: "cover",
     excerpt:
       "The obsession with new customers is a structural flaw. When your strategy ends at the 'Buy Now' button, you aren't building a business — you're running a treadmill.",
@@ -162,7 +162,7 @@ const articles: Article[] = [
   {
     slug: "outcome-led-roadmaps",
     title: "Why Outcome-Led Roadmaps Beat Feature Lists Every Time",
-    featuredImage: "/images/articles/outcome-led-roadmaps.png",
+    featuredImage: "/images/articles/outcome-led-roadmaps.jpg",
     thumbnailFit: "cover",
     excerpt:
       "Most roadmaps are just a backlog in disguise. Here's how shifting to outcomes changed how my team builds, prioritises, and ships.",
@@ -200,7 +200,7 @@ const articles: Article[] = [
   {
     slug: "cricket-odds-ai",
     title: "Predicting Ball-by-Ball Cricket Odds with AI",
-    featuredImage: "/images/articles/cricket-odds-ai.png",
+    featuredImage: "/images/articles/cricket-odds-ai.jpg",
     thumbnailFit: "cover",
     excerpt:
       "Instead of predicting who wins a match, I trained a TensorFlow neural network to predict what happens on every single delivery — then ran the game thousands of times.",
@@ -249,7 +249,7 @@ const articles: Article[] = [
   {
     slug: "art-of-the-kill",
     title: "The Art of the Kill: Why Great PMs Are Defined by What They Don't Ship",
-    featuredImage: "/images/articles/art-of-the-kill.png",
+    featuredImage: "/images/articles/art-of-the-kill.jpg",
     thumbnailFit: "cover",
     excerpt:
       "Shipping features is easy. Killing them takes courage. If your primary metric is volume of features delivered, you aren't managing a product — you're managing a factory.",
@@ -286,7 +286,7 @@ const articles: Article[] = [
   {
     slug: "gacha-trap",
     title: "The Gacha Trap: Why We Spend Thousands on Free Games",
-    featuredImage: "/images/articles/gacha-trap.png",
+    featuredImage: "/images/articles/gacha-trap.jpg",
     thumbnailFit: "cover",
     excerpt:
       "A tiny fraction of players — called Whales — generate the majority of revenue in free-to-play games. Understanding the psychology behind Gacha mechanics reveals a system engineered for addiction.",
@@ -346,7 +346,7 @@ const articles: Article[] = [
   {
     slug: "stop-being-helpful",
     title: "Stop Being Helpful and Start Being Valuable",
-    featuredImage: "/images/articles/being-valuable.png",
+    featuredImage: "/images/articles/being-valuable.jpg",
     thumbnailFit: "cover",
     excerpt:
       "Why 'Yes-Boss' is a career dead end. The most valuable employees aren't the ones who execute their manager's vision perfectly — they're the ones who convince their managers to do things differently.",

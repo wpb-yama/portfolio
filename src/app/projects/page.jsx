@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import projects from '@/data/projects';
-import Sidebar from '@/components/Sidebar';
 
 function ProjectCard({ project }) {
   const displayCategory = project.category.find((c) => c !== 'B2B') ?? project.category[0];
@@ -33,9 +32,8 @@ function ProjectCard({ project }) {
 export default function ProjectsPage() {
   return (
     <>
-      <Sidebar />
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
-      <main className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
+      <main className="theme-paper min-h-screen -mt-20 pt-6">
         <div className="max-w-[1100px] mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>Projects</h2>
           <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 20px" }}>

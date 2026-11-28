@@ -1,6 +1,7 @@
 export const labItems = [
   {
     slug: "lego-builder",
+    date: "November 2026",
     title: "Brick Builder",
     tag: "Craft · 3D",
     description:
@@ -10,6 +11,7 @@ export const labItems = [
   },
   {
     slug: "sprite-monsters",
+    date: "November 2026",
     title: "Sprite Monsters",
     tag: "Games · Pixel Art",
     description:
@@ -19,6 +21,7 @@ export const labItems = [
   },
   {
     slug: "parlay-pilot",
+    date: "November 2026",
     title: "Parlay Pilot",
     tag: "Games · Sportsbook",
     description:
@@ -28,6 +31,7 @@ export const labItems = [
   },
   {
     slug: "chicken-road",
+    date: "April 2026",
     title: "Chicken Road",
     tag: "Games · Casino",
     description:
@@ -37,6 +41,7 @@ export const labItems = [
   },
   {
     slug: "apex-legends",
+    date: "April 2026",
     title: "Apex Tracker",
     tag: "Tools",
     description:
@@ -46,6 +51,7 @@ export const labItems = [
   },
   {
     slug: "youtube-tool",
+    date: "April 2026",
     title: "YouTube Tool",
     tag: "Tools",
     description:
@@ -55,6 +61,7 @@ export const labItems = [
   },
   {
     slug: "morphing-icons",
+    date: "March 2026",
     title: "Morphing Icons",
     tag: "AI · Craft",
     description:
@@ -64,6 +71,7 @@ export const labItems = [
   },
   {
     slug: "netflix-casino",
+    date: "March 2026",
     title: "Netflix Casino",
     tag: "Entertainment",
     description:
@@ -73,6 +81,7 @@ export const labItems = [
   },
   {
     slug: "splendor-rag",
+    date: "March 2026",
     title: "Boardgame RAG",
     tag: "AI · Tools",
     description:
@@ -82,6 +91,7 @@ export const labItems = [
   },
   {
     slug: "adaptive-reward-engine",
+    date: "March 2026",
     title: "Adaptive Reward Engine",
     tag: "AI · Tools",
     description:

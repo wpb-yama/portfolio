@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import articles, { type BodyBlock } from "@/data/articles";
-import summaries from "@/data/summaries.json";
-import TLDRWidget from "@/components/TLDRWidget";
 import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
 import NextUp from "@/components/NextUp";
+import Link from "next/link";
+import CopyLinkButton from "@/components/CopyLinkButton";
 
 // ── Static params ──────────────────────────────────────────────────────────────
 
@@ -108,9 +108,6 @@ export default async function ArticlePage({
   const article = articles.find((a) => a.slug === slug);
   if (!article || article.hidden) notFound();
 
-  const bullets: string[] =
-    (summaries as Record<string, string[]>)[slug] ?? [];
-
   const visible = articles.filter((a) => !a.hidden);
   const nextUp =
     visible.find((a) => article.relatedSlugs?.includes(a.slug)) ??
@@ -125,27 +122,41 @@ export default async function ArticlePage({
     <>
       <ArticleTOC items={toc} backHref="/articles" backLabel="Articles" />
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
-      <div className="theme-paper min-h-screen -mt-20 pt-6 md:pl-[303px]">
-      <div className="max-w-[1100px] mx-auto px-6 py-10">
+      <div className="theme-paper min-h-screen -mt-20 pt-24">
+      <div className="max-w-[720px] mx-auto px-6 py-10">
 
         {/* ── Article header ────────────────────────────────────────────────── */}
-        <div style={{ marginBottom: 40 }}>
+        <div style={{ marginBottom: 32 }}>
+          <Link href="/articles" className="label-mono inline-block" style={{ margin: "0 0 20px", textDecoration: "none" }}>
+            ← Articles
+          </Link>
           <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: 16 }}>
             <span className="proj-tag">{article.category}</span>
-            <span className="proj-tag">{article.date}</span>
-            <span className="proj-tag">{article.readTime}</span>
           </div>
-          <h1 className="text-2xl font-normal text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>
+          <h1 className="text-ink" style={{ fontFamily: "var(--font-serif)", fontSize: 40, fontWeight: 400, lineHeight: 1.15, letterSpacing: "-0.02em", margin: "0 0 16px" }}>
             {article.title}
           </h1>
-          <p style={{ fontSize: 15, color: "var(--ink-mute)", lineHeight: 1.6, margin: "8px 0 0", maxWidth: 720 }}>
+          <p style={{ fontSize: 18, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 28px" }}>
             {article.excerpt}
           </p>
+          <div className="flex items-center justify-between" style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)", padding: "14px 0" }}>
+            <div className="flex items-center gap-3">
+              <span style={{ width: 40, height: 40, borderRadius: "50%", overflow: "hidden", display: "block", flexShrink: 0 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </span>
+              <div>
+                <p className="text-ink" style={{ fontSize: 14, fontWeight: 500, margin: 0 }}>Will Booth</p>
+                <p style={{ fontSize: 12, color: "var(--ink-mute)", margin: "2px 0 0" }}>{article.readTime}{/read/i.test(article.readTime) ? "" : " read"} · {article.date}</p>
+              </div>
+            </div>
+            <CopyLinkButton />
+          </div>
         </div>
 
         {/* ── Hero image ────────────────────────────────────────────────────── */}
         {article.featuredImage && (
-          <div style={{ maxWidth: 760, margin: "0 0 48px" }}>
+          <div style={{ margin: "0 0 48px" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={article.featuredImage}
@@ -156,8 +167,7 @@ export default async function ArticlePage({
         )}
 
         {/* ── Content ───────────────────────────────────────────────────────── */}
-        <div className="max-w-[720px]">
-          {bullets.length > 0 && <TLDRWidget bullets={bullets} />}
+        <div>
           {article.body.map((block, i) => renderBlock(block, i, block.type === "h2" ? ++sectionCount : undefined))}
           <div className="mt-12 pt-6" style={{ borderTop: "1px solid var(--line)" }}>
             <p className="label-mono" style={{ margin: "0 0 10px" }}>Thanks for reading</p>
@@ -168,7 +178,7 @@ export default async function ArticlePage({
         {/* ── Next up ──────────────────────────────────────────────────────── */}
         {nextUp && (
           <div className="mt-16">
-            <NextUp href={`/articles/${nextUp.slug}`} title={nextUp.title} description={nextUp.excerpt} />
+            <NextUp href={`/articles/${nextUp.slug}`} title={nextUp.title} />
           </div>
         )}
 

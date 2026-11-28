@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import SitePet from "@/components/SitePet";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function RootLayout({
         <div className="pt-20">
           {children}
         </div>
+        <SitePet />
         <Analytics />
       </body>
     </html>
