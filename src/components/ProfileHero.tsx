@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const ROLES = ["Product Leader", "Strategist", "AI Builder", "Growth Obsessive"];
+const ROLES = ["Product Leader", "Strategist", "AI Builder", "Growth Lead"];
 
 /** Profile-style hero: banner, overlapping avatar, availability pill, rotating role line. */
 export default function ProfileHero() {
@@ -64,7 +64,7 @@ export default function ProfileHero() {
         .ph-banner { height: clamp(130px, 22vw, 240px); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 24px -12px rgba(0,0,0,.35); }
         .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
         .ph-row { display: flex; align-items: flex-start; justify-content: space-between; margin-top: calc(clamp(34px, 5vw, 52px) * -1); padding: 0 .5rem 0 clamp(14px, 3vw, 44px); }
-        .ph-avatar { width: clamp(80px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%; border: 5px solid #fff; background: #e6e4df; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.18); position: relative; z-index: 2; }
+        .ph-avatar { width: clamp(80px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; background: #e6e4df; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.18); position: relative; z-index: 2; }
         .ph-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 52%; transform: scale(2.3); transform-origin: 30% 52%; display: block; }
         .ph-pill { margin-top: clamp(52px, 8vw, 74px); display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(0,0,0,.25); background: rgba(255,255,255,.6); border-radius: 9999px; padding: 8px 16px; font-weight: 600; font-size: 14px; }
         .ph-pill i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16,185,129,.6); animation: ph-pulse 2s infinite; }
@@ -81,7 +81,7 @@ export default function ProfileHero() {
         .ph-c.tl { top: -4px; left: -4px; } .ph-c.tr { top: -4px; right: -4px; }
         .ph-c.bl { bottom: -4px; left: -4px; } .ph-c.br { bottom: -4px; right: -4px; }
         @media (max-width: 480px) { .ph-role { font-size: 16px; } .ph-chip { padding: 2px 5px; } }
-        .ph-swap { display: inline-block; animation: ph-in .45s ease-out; }
+        .ph-swap { display: inline-block; white-space: nowrap; animation: ph-in .45s ease-out; }
         @keyframes ph-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .ph-tag { margin: 0; font-size: 16px; color: #333; }
         @media (prefers-reduced-motion: reduce) { .ph-swap { animation: none; } }

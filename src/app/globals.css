@@ -151,6 +151,7 @@ h1, h2, h3, h4, h5, h6 {
 .proj-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
 .proj-more > div { overflow: hidden; min-height: 0; }
 .proj-card.is-link:hover .proj-more, .proj-card.is-link:focus-visible .proj-more { grid-template-rows: 1fr; opacity: 1; }
+@media (max-width: 767px) { .proj-more, p.lab-sub { display: none !important; } }
 .proj-meta { border-top: 1px dashed var(--ink-mute); margin: 16px 0 0; padding-top: 12px; display: grid; grid-template-columns: 90px 1fr; row-gap: 8px; font-size: 14px; color: var(--ink-soft); }
 .proj-meta dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); padding-top: 2px; }
 .proj-meta dd { margin: 0; }

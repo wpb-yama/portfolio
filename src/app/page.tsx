@@ -5,7 +5,6 @@ import FeaturedProjectsList from "@/components/FeaturedProjectsList";
 import LabsList from "@/components/LabsList";
 import LatestArticles from "@/components/LatestArticles";
 import LetsTalk from "@/components/LetsTalk";
-import HomeCarousel from "@/components/HomeCarousel";
 
 export default function Home() {
   return (
@@ -16,18 +15,9 @@ export default function Home() {
         {/* <SakuraHero /> */}
         <ProfileHero />
         {/* <Hero /> */}
-        {/* Desktop: stacked sections */}
-        <div className="hidden md:block">
-          <FeaturedProjectsList />
-          <LabsList />
-          <LatestArticles />
-        </div>
-        {/* Mobile: lists, then the articles carousel */}
-        <div className="md:hidden">
-          <FeaturedProjectsList />
-          <LabsList />
-          <HomeCarousel />
-        </div>
+        <FeaturedProjectsList />
+        <LabsList />
+        <LatestArticles />
         <LetsTalk />
       </main>
     </>

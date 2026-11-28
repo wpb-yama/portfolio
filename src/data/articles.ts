@@ -30,7 +30,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/ai-pm-2026.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "This isn't a piece about AI tools being useful. It's an honest account of what it looks like when they're actually embedded in the work — connected to the systems, not sitting alongside them.",
+      "What AI looks like when it's embedded in the work.",
     category: "AI & Tech",
     date: "1 September 2026",
     readTime: "5 min",
@@ -64,7 +64,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/acquire-churn-repeat.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "The obsession with new customers is a structural flaw. When your strategy ends at the 'Buy Now' button, you aren't building a business — you're running a treadmill.",
+      "Chasing new customers is a treadmill, not a strategy.",
     category: "Product Strategy",
     date: "10 February 2026",
     readTime: "5 min",
@@ -106,7 +106,7 @@ const articles: Article[] = [
     slug: "post-code-era",
     title: "The Post-Code Era: How AI is Dismantling the Traditional Software Team",
     excerpt:
-      "When the mechanical act of writing code is no longer the bottleneck, the decades-old ratios that defined software development stop making sense. We are moving from a world of code scarcity to one of architectural abundance.",
+      "When writing code stops being the bottleneck, teams change.",
     category: "AI & Tech",
     date: "5 March 2026",
     readTime: "6 min",
@@ -165,7 +165,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/outcome-led-roadmaps.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "Most roadmaps are just a backlog in disguise. Here's how shifting to outcomes changed how my team builds, prioritises, and ships.",
+      "Most roadmaps are a backlog in disguise.",
     category: "Product Strategy",
     date: "12 May 2025",
     readTime: "5 min read",
@@ -203,7 +203,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/cricket-odds-ai.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "Instead of predicting who wins a match, I trained a TensorFlow neural network to predict what happens on every single delivery — then ran the game thousands of times.",
+      "A neural network that predicts every delivery, not just the winner.",
     category: "AI & Tech",
     date: "15 January 2023",
     readTime: "6 min",
@@ -252,7 +252,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/art-of-the-kill.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "Shipping features is easy. Killing them takes courage. If your primary metric is volume of features delivered, you aren't managing a product — you're managing a factory.",
+      "Shipping is easy. Killing features takes courage.",
     category: "Product Strategy",
     date: "12 November 2025",
     readTime: "4 min",
@@ -289,7 +289,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/gacha-trap.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "A tiny fraction of players — called Whales — generate the majority of revenue in free-to-play games. Understanding the psychology behind Gacha mechanics reveals a system engineered for addiction.",
+      "Inside the psychology of gacha games and their whales.",
     category: "AI & Tech",
     date: "8 December 2025",
     readTime: "6 min",
@@ -349,7 +349,7 @@ const articles: Article[] = [
     featuredImage: "/images/articles/being-valuable.jpg",
     thumbnailFit: "cover",
     excerpt:
-      "Why 'Yes-Boss' is a career dead end. The most valuable employees aren't the ones who execute their manager's vision perfectly — they're the ones who convince their managers to do things differently.",
+      "Why 'Yes-Boss' is a career dead end.",
     category: "Leadership",
     date: "20 January 2026",
     readTime: "5 min",
@@ -500,7 +500,7 @@ const articles: Article[] = [
     title: "Using Claude to help my friend find a job",
     featuredImage: "/images/articles/job-helper.jpg",
     excerpt:
-      "Job hunting is exhausting. Checking the same boards every day, filtering through irrelevant roles, losing track of what you've already seen. I built a tool with Claude that automated the whole thing. It worked.",
+      "I built a tool with Claude to automate the job hunt.",
     category: "AI & Tech",
     date: "24 March 2026",
     readTime: "5 min",

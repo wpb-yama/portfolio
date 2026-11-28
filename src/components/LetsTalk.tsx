@@ -17,7 +17,7 @@ export default function LetsTalk() {
           className="grid md:grid-cols-2"
           style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 28, overflow: "hidden" }}
         >
-          <div style={{ padding: 28, borderRight: "1px solid var(--line)" }}>
+          <div className="md:border-r" style={{ padding: 28, borderRightColor: "var(--line)" }}>
             <div style={{ width: 76, height: 76, borderRadius: "50%", overflow: "hidden", position: "relative", border: "2px solid var(--paper)", marginBottom: 16 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ position: "absolute", width: "250%", maxWidth: "none", left: "-72%", top: "-179%", display: "block" }} />
@@ -42,7 +42,7 @@ export default function LetsTalk() {
               United Kingdom · {EMAIL} · © 2026
             </p>
           </div>
-          <div style={{ padding: 28 }}>
+          <div className="hidden md:block" style={{ padding: 28 }}>
             <p style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--ink-soft)", margin: "0 0 10px" }}>
               Explore
             </p>
