@@ -22,13 +22,20 @@ export default function LatestArticles() {
     <section style={{ padding: "3rem 0", background: "transparent" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
 
-        <div className="flex items-start justify-between mb-5">
+        <div className="flex items-start justify-between gap-3 mb-5">
           <div>
             <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Articles</h2>
             <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
               Thoughts on product, technology, and building things
             </p>
           </div>
+          <Link
+            href="/articles"
+            className="label-mono hover:bg-surface transition-colors"
+            style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
+          >
+            Open Articles ({total}) →
+          </Link>
         </div>
 
         <div style={{ borderTop: "1px solid var(--line)" }}>
@@ -57,16 +64,6 @@ export default function LatestArticles() {
               </div>
             );
           })}
-        </div>
-
-        <div style={{ display: "flex", justifyContent: "center", marginTop: 28 }}>
-          <Link
-            href="/articles"
-            className="label-mono hover:bg-surface transition-colors"
-            style={{ border: "1px solid var(--line)", borderRadius: 9999, padding: "10px 22px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
-          >
-            Open Articles ({total}) →
-          </Link>
         </div>
 
       </div>

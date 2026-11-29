@@ -30,7 +30,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
         // Prefer the small section label above the heading ("The Question") over the heading itself
         const prev = h.previousElementSibling;
         const label = prev?.matches("p.label-mono, p[style*=\"Roobert\"]") ? prev.textContent?.trim() : "";
-        return { id, text: label || (h.textContent ?? ""), level: 2 as const };
+        return { id, text: h.dataset.toc || label || (h.textContent ?? ""), level: 2 as const };
       })
     );
   }, [pathname, isIndex]);
@@ -39,14 +39,14 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
   const next = idx >= 0 ? labItems[(idx + 1) % labItems.length] : null;
 
   return (
-    <div style={{ display: "contents", ["--accent" as string]: labItems[idx]?.accent ?? "#1B7A3E" }}>
+    <div style={{ display: "contents", ["--accent" as string]: labItems[idx]?.accent ?? "#C2410C" }}>
       {!isIndex && <ArticleTOC key={pathname} items={items} backHref="/lab" backLabel="Lab" />}
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
       <div
         className={`lab-shell theme-paper min-h-screen -mt-20 pt-24`}>
         {children}
         {next && (
-          <div className="max-w-[1100px] mx-auto px-6 pb-20">
+          <div className="lab-next max-w-[1100px] mx-auto px-6 pb-20">
             <NextUp href={`/lab/${next.slug}`} title={next.title} description={next.description} cta="View lab" />
           </div>
         )}

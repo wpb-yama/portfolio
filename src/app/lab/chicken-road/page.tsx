@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import CaseStudyLayout from "@/components/CaseStudyLayout";
 import SpritePreview from "./SpritePreview";
-import LabTechStack from "@/components/LabTechStack";
-import LabLaunchCard from "@/components/LabLaunchCard";
 
 export const metadata: Metadata = {
   title: "Chicken Road | Will Booth",
@@ -9,367 +8,129 @@ export const metadata: Metadata = {
     "An experiment: could Claude one-shot a casino game? The logic: yes. Everything else needed work.",
 };
 
+const prompt =
+  "Build me a browser-based casino game called Chicken Road using React and PixiJS. A chicken starts at the bottom of the screen and must cross 8 lanes of moving traffic. Each lane the chicken survives increases a multiplier. The player can cash out at any point or lose everything if a car hits them. The chicken should be animated with idle, walk, and death states using a spritesheet. Cars should spawn from the top of the screen at varying speeds. Include a bet input, a cash out button, a difficulty selector (Easy / Medium / Hard), and a total win display. Style it like a polished casino game: dark background, neon accents, clear UI hierarchy.";
 
-const techStack = [
-  { label: "Frontend", value: "React + Vite" },
-  { label: "Renderer", value: "PixiJS (WebGL)" },
-  { label: "Game Logic", value: "Custom hooks + pure JS" },
-  { label: "Sprites", value: "Spritesheet animation (192px frames)" },
-  { label: "Physics", value: "Tween-based movement, no engine" },
-  { label: "Styling", value: "CSS BEM" },
-];
-
-
-const sectionLabel: React.CSSProperties = {
-  fontFamily: "Roobert, Manrope, Arial, sans-serif",
-  fontSize: 16, fontWeight: 400, color: "#AAA",
-  marginBottom: 16, marginTop: 0,
-};
-
-
-const sectionTitle: React.CSSProperties = {
-  fontSize: 22, fontWeight: 700, fontFamily: "Roobert, Manrope, Arial, sans-serif",
-  color: "#1C1C1C", marginBottom: 16, marginTop: 0, letterSpacing: -0.5,
-};
-
-const bodyText: React.CSSProperties = {
-  fontSize: 15, color: "#555", lineHeight: 1.8, marginBottom: 16,
-};
-
-const issueTag: React.CSSProperties = {
-  fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
-  color: "#b03030", background: "#FFF0F0", borderRadius: 4, padding: "2px 6px",
-  flexShrink: 0, marginTop: 2,
+// Rendered by the shared case-study layout; LabShell supplies the contents rail and Next up.
+const lab = {
+  title: "Chicken Road",
+  heroTitle: "Chicken Road: could Claude one-shot a casino game?",
+  // Darker than the card's #f0c040 so accent text stays readable on paper
+  accent: "#B7791F",
+  category: ["Games", "Casino", "Experiment"],
+  season: "April 2026",
+  heroCover: "/images/labs/chicken-road.png",
+  launch: {
+    href: "/lab/chicken-road/app/",
+    label: "Play Chicken Road",
+    note: "Free · opens in a new tab",
+    alt: "Chicken Road artwork",
+  },
+  heroDescription:
+    "Could Claude build a casino game in one shot? The logic, yes. Everything you judge by eye needed work.",
+  articleSections: [
+    {
+      id: "the-question",
+      eyebrow: "The question",
+      heading: "How far can AI take you building a casino game?",
+      blocks: [
+        { type: "p", text: "I picked Chicken Road because it has a clear ruleset, clear visual requirements, and has exploded in popularity over the last year." },
+        { type: "p", text: "It's a crash-style game. You place a bet and guide a chicken across lanes of oncoming traffic. Every lane crossed raises the multiplier; cash out any time, or lose the bet if a car hits you. The risk is immediate and the decision constant, a loop borrowed straight from Frogger." },
+        { type: "gallery", height: 220, gap: 14, radius: 16, images: ["/images/labs/chicken-road1.png", "/images/labs/chicken-road4.webp", "/images/labs/chicken-road3.jpg", "/images/labs/chicken-road5.webp"] },
+      ],
+    },
+    {
+      id: "first-attempt",
+      eyebrow: "The first attempt",
+      heading: "Chicken Road v1.0.",
+      blocks: [
+        { type: "prompt", text: prompt },
+        { type: "h3", text: "What worked" },
+        { type: "points", items: [
+          { title: "Game logic", text: "Rules, board generation, multiplier progression and cash-out were all correct first time." },
+          { title: "State management", text: "The game-state hook and overall loop were scaffolded cleanly in a single pass." },
+        ] },
+        { type: "h3", text: "What didn't" },
+        { type: "points", items: [
+          { title: "A poor chicken", text: "A basic SVG with no spritesheet, no animation states and poor visual quality." },
+          { title: "No cars", text: "Collisions were faked with a text message saying \"hit by a car\". Nothing was drawn." },
+          { title: "The wrong mechanic", text: "Instead of free movement, the chicken advanced by picking one of three squares, each with a hidden crash chance. Closer to a slot than a crossing game." },
+        ] },
+        { type: "video", src: "/videos/croad.mp4", height: 440, alt: "Chicken Road version 1.0" },
+        { type: "caption", text: "Version 1.0." },
+      ],
+    },
+    {
+      id: "fixing-the-chicken",
+      eyebrow: "Iterating",
+      tocLabel: "The chicken",
+      heading: "Fixing the chicken took two attempts.",
+      blocks: [
+        { type: "h3", text: "Attempt 1: a chain of AI tools" },
+        { type: "p", text: "A character drawn in Gemini went into Grok Imagine to make short animations for each state the game needed: idle, walk and death. Spritely then sliced each video into a spritesheet." },
+        {
+          type: "flow",
+          steps: [
+            { title: "Gemini", text: "Character art" },
+            { title: "Grok Imagine", text: "Animations" },
+            { title: "Spritely", text: "Slices frames" },
+            { title: "Spritesheet", text: "Idle, walk, death", highlight: true },
+          ],
+        },
+        { type: "video", src: "/videos/chicken-road-grok.mp4", height: 360, alt: "The Grok Imagine chicken animation" },
+        { type: "p", text: "Below is the spritesheet made from the walk video. Hover the preview to animate it." },
+        {
+          type: "node",
+          node: (
+            <div style={{ display: "flex", gap: 20, alignItems: "center", justifyContent: "center", flexWrap: "wrap" }}>
+              <SpritePreview />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/labs/chicken-spritesheet.png" alt="The chicken walk spritesheet" style={{ width: 300, maxWidth: "100%", borderRadius: 12, border: "1px solid var(--line)", display: "block" }} />
+            </div>
+          ),
+        },
+        { type: "points", items: [
+          { title: "Frames too small", text: "The source resolution left each frame too low quality to use at game scale." },
+          { title: "No seamless loop", text: "The first and last frames didn't match, so the animation visibly snapped as it cycled." },
+        ] },
+        { type: "h3", text: "Attempt 2: built in Unity" },
+        { type: "p", text: "The second attempt skipped image generation. Claude walked me through building the sprite in Unity, a tool I had never opened. The idle state is below." },
+        { type: "video", src: "/videos/chicken-road-sprite.mp4", height: 360, alt: "The Unity-built chicken in its idle state" },
+        { type: "points", items: [
+          { title: "Much higher quality", text: "Sharper frames, better proportions and better overall fidelity than anything from Grok or Gemini." },
+          { title: "Proper animation states", text: "Idle, walk and death each had a distinct, legible pose, which was the core requirement." },
+          { title: "No Unity experience needed", text: "Claude walked through the whole setup from scratch: a practical example of how much friction AI removes from unfamiliar tools." },
+        ] },
+      ],
+    },
+    {
+      id: "fixing-the-cars",
+      eyebrow: "The cars",
+      heading: "Static images, new problems.",
+      blocks: [
+        { type: "p", text: "Cars have no animation states, so I expected them to be easier. The same quality issues came back, plus a new kind of problem: how the model understands space." },
+        { type: "gallery", height: 120, gap: 16, radius: 16, images: ["/images/labs/car1.png", "/images/labs/car2.png", "/images/labs/car3.png"] },
+        { type: "points", items: [
+          { title: "Poor image quality", text: "Flat, generic assets with inconsistent lighting, and the same resolution issues as the early chicken." },
+          { title: "Style mismatch", text: "The cars and the chicken were visibly from different sources. Getting two AI tools to share an art style is harder than it looks." },
+          { title: "Wrong orientation", text: "No idea which way a car in a lane should face, which took repeated corrections." },
+          { title: "Cars spawning over cars", text: "New cars drove straight over stopped ones. Spawning was built without tracking what was already in the lane." },
+        ] },
+        { type: "p", text: "Better prompts could have prevented some of this. But you only learn how to write them after seeing how the model fails. It has no shared picture of what the game looks like, and each instruction is handled in isolation." },
+      ],
+    },
+    {
+      id: "verdict",
+      eyebrow: "Verdict",
+      heading: "The logic is the easy part.",
+      blocks: [
+        { type: "p", text: "Claude got the game working in one pass: state, multipliers and cash-out, all correct first time. The trouble started when the output had to be judged by feel: sprite orientation, animation states and a consistent art style. You only learn how to describe those after seeing the model get them wrong." },
+        { type: "statement", text: "The gap between a working game and one that feels like a game is where the real work lives." },
+      ],
+    },
+  ],
 };
 
 export default function ChickenRoadPage() {
-  return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: 64 }}>
-
-        {/* Header */}
-        <div style={{ marginBottom: 40 }}>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 12 }}>
-            <div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}>
-                {["Games", "Casino", "Experiment"].map((t) => (
-                  <span key={t} className="proj-tag">{t}</span>
-                ))}
-              </div>
-              <h1 className="text-2xl font-normal text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>
-                Chicken Road
-              </h1>
-            </div>
-          </div>
-        </div>
-
-        <LabLaunchCard href="/lab/chicken-road/app/" image="/images/labs/chicken-road.png" alt="Chicken Road gameplay" label="Play Chicken Road" note="Free · opens in a new tab" tint="rgba(0,0,0,0.3)" accent="#e0a800" />
-
-        {/* The Question */}
-        <section style={{ marginBottom: 64 }}>
-          <p style={sectionLabel}>The Question</p>
-          <h2 style={{ ...sectionTitle, marginBottom: 20 }}>Could Claude one-shot a casino game?</h2>
-          <p style={{ ...bodyText, marginBottom: 0 }}>
-            The question I wanted to answer is: how far can AI take you when building a casino game. Chicken Road was the casino game chosen because it has a well-defined ruleset, clear visual requirements, and has exploded in popularity over the last year.
-          </p>
-        </section>
-
-        {/* Casino Game */}
-        <section style={{ marginBottom: 64 }}>
-          <p style={sectionLabel}>Casino Game</p>
-          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 48, alignItems: "start" }}>
-            <div>
-              <h2 style={{ ...sectionTitle, marginBottom: 20 }}>What is Chicken Road?</h2>
-              <p style={bodyText}>
-                Chicken Road is a crash-style casino game that has grown rapidly in popularity across online operators. The player places a bet, then guides a chicken across a series of lanes -- each one occupied by oncoming traffic. Every lane crossed increases the multiplier. The player can cash out at any point, or lose the bet if a car makes contact.
-              </p>
-              <p style={{ ...bodyText, marginBottom: 0 }}>
-                The format works because the risk is immediate and the decision is constant. There is no complexity to hide behind -- and the core loop borrows directly from the early video game Frogger.
-              </p>
-            </div>
-            <div style={{ position: "relative", height: 400 }}>
-              {[
-                { src: "/images/labs/chicken-road1.png", top: 0,   left: "32%", rotate: 1.5,  zIndex: 4, width: 120 },
-                { src: "/images/labs/chicken-road4.webp",top: 20,  left: "60%", rotate: 2,    zIndex: 3, width: 115 },
-                { src: "/images/labs/chicken-road3.jpg", top: 190, left: "36%", rotate: 1,    zIndex: 2, width: 120 },
-                { src: "/images/labs/chicken-road5.webp",top: 170, left: "4%",  rotate: -1.5, zIndex: 1, width: 125 },
-              ].map((img, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={img.src} alt="" style={{
-                  position: "absolute",
-                  top: img.top,
-                  left: img.left,
-                  width: img.width,
-                  objectFit: "cover",
-                  borderRadius: 16,
-                  transform: `rotate(${img.rotate}deg)`,
-                  zIndex: img.zIndex,
-                  filter: "drop-shadow(0 4px 16px rgba(0,0,0,0.14))",
-                  display: "block",
-                }} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Initial attempt */}
-        <section style={{ marginBottom: 64 }}>
-          <p style={sectionLabel}>The Initial Prompt</p>
-          <h2 style={{ ...sectionTitle, marginBottom: 20 }}>Chicken Road v1.0</h2>
-          <p style={bodyText}>The Claude prompt used is below:</p>
-          <div style={{ background: "#FAFAF8", border: "1px solid #EBEBEB", borderRadius: 12, padding: "16px 20px", marginBottom: 24 }}>
-            <p style={{ fontSize: 14, color: "#1C1C1C", lineHeight: 1.65, margin: 0, fontStyle: "italic" }}>
-              Build me a browser-based casino game called Chicken Road using React and PixiJS. A chicken starts at the bottom of the screen and must cross 8 lanes of moving traffic. Each lane the chicken survives increases a multiplier. The player can cash out at any point or lose everything if a car hits them. The chicken should be animated with idle, walk, and death states using a spritesheet. Cars should spawn from the top of the screen at varying speeds. Include a bet input, a cash out button, a difficulty selector (Easy / Medium / Hard), and a total win display. Style it like a polished casino game: dark background, neon accents, clear UI hierarchy.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 40, alignItems: "start", marginBottom: 24 }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-              {/* Positives */}
-              <div>
-                <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#1a7a4a", marginBottom: 10, marginTop: 0 }}>Positive</p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  {[
-                    { title: "Game logic", body: "Rules, board generation, multiplier progression, and cashout mechanics were all correct first time." },
-                    { title: "State management", body: "The useGameState hook and overall game loop were scaffolded cleanly in a single pass." },
-                  ].map((item, i) => (
-                    <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                      <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#EDFAF4", border: "1px solid #A7F3D0" }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#1a7a4a" }}>{i + 1}</span>
-                      </div>
-                      <div>
-                        <p style={{ fontSize: 14, fontWeight: 600, color: "#1C1C1C", margin: "0 0 2px 0", lineHeight: 1.4 }}>{item.title}</p>
-                        <p style={{ fontSize: 13, color: "#888", lineHeight: 1.6, margin: 0 }}>{item.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Negatives */}
-              <div>
-                <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#b03030", marginBottom: 10, marginTop: 0 }}>Negative</p>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  {[
-                    { title: "Poor chicken quality", body: "The chicken was a basic SVG with no spritesheet, no animation states, and poor visual quality." },
-                    { title: "No cars", body: `Collision was simulated with a text message saying "hit by a car". Nothing visual was rendered.` },
-                    { title: "Select-a-square mechanic", body: "Instead of free movement, the chicken advanced lane by lane by selecting one of three squares, each with a hidden crash probability. Closer to a slot mechanic than a crossing game." },
-                  ].map((item, i) => (
-                    <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                      <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF0F0", border: "1px solid #FECACA" }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#b03030" }}>{i + 1}</span>
-                      </div>
-                      <div>
-                        <p style={{ fontSize: 14, fontWeight: 600, color: "#1C1C1C", margin: "0 0 2px 0", lineHeight: 1.4 }}>{item.title}</p>
-                        <p style={{ fontSize: 13, color: "#888", lineHeight: 1.6, margin: 0 }}>{item.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
-              <div style={{ width: "60%" }}>
-                <video src="/videos/croad.mp4" controls playsInline style={{ width: "100%", borderRadius: 12, border: "1px solid #EBEBEB", display: "block" }} />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Sprite pipeline */}
-        <section style={{ marginBottom: 64 }}>
-          <p style={sectionLabel}>Iterating</p>
-          <h2 style={{ ...sectionTitle, marginBottom: 20 }}>Attempt 1: Fixing the chicken</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 40, alignItems: "start", marginBottom: 24 }}>
-            <div>
-              <p style={bodyText}>
-                I was unhappy with the chicken sprite delivered by Claude. I therefore attempted to generate a proper chicken sprite using a chain of AI tools.
-              </p>
-              <p style={{ ...bodyText, marginBottom: 20 }}>
-                A character image generated in Gemini was fed into Grok Imagine to produce short reference animations for each state the game required: idle, walk, and death. Spritely then sliced each video into a spritesheet.
-              </p>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                {["Gemini", "Grok Imagine", "Spritely", "Spritesheet"].map((stage, i, arr) => (
-                  <div key={stage} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <div style={{ background: "#FEFCE8", border: "1px solid #F5E6A3", borderRadius: 999, padding: "5px 14px" }}>
-                      <span style={{ fontSize: 12, fontWeight: 500, color: "#8B6914" }}>{stage}</span>
-                    </div>
-                    {i < arr.length - 1 && (
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#CCC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{ display: "flex", justifyContent: "center" }}>
-              <div style={{ width: "50%" }}>
-                <video src="/videos/chicken-road-grok.mp4" controls playsInline style={{ width: "100%", borderRadius: 12, border: "1px solid #EBEBEB", display: "block" }} />
-              </div>
-            </div>
-          </div>
-          <p style={bodyText}>Below you will find the spritesheet created from the walk video. Hover the preview to animate.</p>
-
-          <div style={{ display: "flex", gap: 20, alignItems: "flex-start", flexWrap: "wrap" }}>
-            <SpritePreview />
-            <div style={{ width: "34%", borderRadius: 12, overflow: "hidden", border: "1px solid #EBEBEB" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/labs/chicken-spritesheet.png" alt="Chicken spritesheet" style={{ width: "100%", display: "block" }} />
-            </div>
-            <div style={{ flex: 1, minWidth: 180 }}>
-              <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#b03030", marginBottom: 10, marginTop: 0 }}>Negative</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {[
-                  { title: "Frames too small", body: "The source image resolution meant individual frames were too low quality to use at game scale." },
-                  { title: "No seamless loop", body: "The first and last frames did not match, so the animation visibly snapped when it cycled." },
-                ].map((item, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                    <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF0F0", border: "1px solid #FECACA" }}>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "#b03030" }}>{i + 1}</span>
-                    </div>
-                    <div>
-                      <p style={{ fontSize: 14, fontWeight: 600, color: "#1C1C1C", margin: "0 0 2px 0", lineHeight: 1.4 }}>{item.title}</p>
-                      <p style={{ fontSize: 13, color: "#888", lineHeight: 1.6, margin: 0 }}>{item.body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Attempt 2 */}
-        <section style={{ marginBottom: 64 }}>
-          <h2 style={{ ...sectionTitle, marginBottom: 20 }}>Attempt 2: Fixing the chicken</h2>
-          <p style={{ ...bodyText, marginBottom: 24 }}>
-            The second attempt bypassed image generation entirely. Claude guided the process of building the sprite directly inside Unity -- a tool I had never opened. The output was a markedly higher quality character with distinct, usable animation states. The idle state is below.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 40, alignItems: "start" }}>
-            <div>
-              <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#1a7a4a", marginBottom: 10, marginTop: 0 }}>Positive</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {[
-                  { title: "Significantly higher visual quality", body: "The Unity-generated sprite was markedly better than anything produced through Grok or Gemini. Frame clarity, proportions, and overall fidelity were all improved." },
-                  { title: "Proper animation states", body: "Idle, walk, and death states were all produced with distinct, legible poses. The character read clearly in each state, which was the core requirement." },
-                  { title: "No Unity experience required", body: "Claude walked through the entire setup from scratch. Getting a working animated sprite out of a tool I had never opened was a practical demonstration of how much friction AI can remove from unfamiliar tooling." },
-                ].map((item, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                    <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#EDFAF4", border: "1px solid #A7F3D0" }}>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "#1a7a4a" }}>{i + 1}</span>
-                    </div>
-                    <div>
-                      <p style={{ fontSize: 14, fontWeight: 600, color: "#1C1C1C", margin: "0 0 2px 0", lineHeight: 1.4 }}>{item.title}</p>
-                      <p style={{ fontSize: 13, color: "#888", lineHeight: 1.6, margin: 0 }}>{item.body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{ display: "flex", justifyContent: "center" }}>
-              <div style={{ width: "60%" }}>
-                <video src="/videos/chicken-road-sprite.mp4" controls playsInline style={{ width: "100%", borderRadius: 12, border: "1px solid #EBEBEB", display: "block" }} />
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* Adding the cars */}
-        <section style={{ marginBottom: 64 }}>
-          <h2 style={{ ...sectionTitle, marginBottom: 20 }}>Fixing the cars</h2>
-          <p style={bodyText}>
-            Unlike the chicken, cars are static images -- no animation states, no spritesheet pipeline. I was initially optimistic that this would be more straightforward. The same quality issues reappeared, and a new category of problem emerged: one specific to how AI models understand spatial context.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2" style={{ gap: 40, marginBottom: 32, alignItems: "start" }}>
-            <div>
-              <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#b03030", marginBottom: 10, marginTop: 0 }}>Negative</p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {[
-                  {
-                    title: "Poor image quality",
-                    body: "Flat, generic assets with inconsistent lighting. The same resolution issues as the early chicken sprites.",
-                  },
-                  {
-                    title: "Style mismatch",
-                    body: "Cars and chicken were visibly from different sources. Getting two AI tools to produce a coherent art style is harder than it looks.",
-                  },
-                  {
-                    title: "Wrong orientation",
-                    body: "No concept of which direction a lane-travelling car should face. Required repeated corrections that should not have been necessary.",
-                  },
-                  {
-                    title: "Spawning over stopped cars",
-                    body: "New cars spawned into cleared lanes, driving directly over stopped vehicles. The AI implemented spawning without modelling lane state.",
-                  },
-                ].map((item, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                    <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, marginTop: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF0F0", border: "1px solid #FECACA" }}>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "#b03030" }}>{i + 1}</span>
-                    </div>
-                    <div>
-                      <p style={{ fontSize: 14, fontWeight: 600, color: "#1C1C1C", margin: "0 0 2px 0", lineHeight: 1.4 }}>{item.title}</p>
-                      <p style={{ fontSize: 13, color: "#888", lineHeight: 1.6, margin: 0 }}>{item.body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="car-stack-container" style={{ position: "relative", height: 280 }}>
-              {[
-                { src: "/images/labs/car1.png", top: 0,   left: "28%", rotate: 2,   zIndex: 3, width: 100 },
-                { src: "/images/labs/car2.png", top: 90,  left: "2%",  rotate: -2,  zIndex: 2, width: 110 },
-                { src: "/images/labs/car3.png", top: 170, left: "40%", rotate: 1.5, zIndex: 1, width: 100 },
-              ].map((img, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={img.src} alt="" style={{
-                  position: "absolute",
-                  top: img.top,
-                  left: img.left,
-                  width: img.width,
-                  objectFit: "cover",
-                  borderRadius: 16,
-                  transform: `rotate(${img.rotate}deg)`,
-                  zIndex: img.zIndex,
-                  filter: "drop-shadow(0 4px 16px rgba(0,0,0,0.14))",
-                  display: "block",
-                }} />
-              ))}
-            </div>
-            <style>{`
-              @media (max-width: 768px) {
-                .car-stack-container {
-                  left: 50%;
-                  transform: translateX(-50%);
-                  width: 280px;
-                  margin-bottom: 16px;
-                }
-              }
-            `}</style>
-          </div>
-
-          <p style={bodyText}>
-            Better prompts could have prevented some of this. But that is the insight the exercise produces: you only know how to write those prompts after you have already seen how the model fails. It has no spatial awareness, no shared mental model of what the game looks like. Each instruction is processed in isolation. That gap is invisible until you are inside it.
-          </p>
-        </section>
-
-        {/* Verdict */}
-        <section style={{ marginBottom: 64 }}>
-          <p style={sectionLabel}>Verdict</p>
-          <h2 style={{ ...sectionTitle, marginBottom: 20 }}>The logic is the easy part</h2>
-          <p style={bodyText}>
-            Claude got the game working in a single pass. State management, multipliers, cashout logic -- all correct first time. The problems started the moment the output needed to be judged by feel rather than correctness. Sprite orientation, animation states, art style coherence -- these are not things you can fully specify in a prompt. You only know how to describe them after you have already seen how the model gets them wrong.
-          </p>
-          <p style={{ ...bodyText, marginBottom: 24 }}>
-            The gap between a working game and one that feels like a game is where the real work lives.
-          </p>
-        </section>
-
-        {/* Tech stack */}
-        <LabTechStack items={techStack} />
-
-      </div>
-    </div>
-  );
+  return <CaseStudyLayout project={lab} embedded />;
 }

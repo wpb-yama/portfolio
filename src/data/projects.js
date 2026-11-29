@@ -65,12 +65,72 @@ const projects = [
         heading: 'With AI doing the building, the spec became the product.',
         blocks: [
           { type: 'p', text: 'Claude Code builds what it is told, so the quality of the brief set the quality of the build. We defined the work in three layers before any code was written.' },
-          { type: 'p', text: '**Design first.** The designer produced the lobby and each widget in Figma. I reviewed every screen with them before it went anywhere near the developer.' },
-          { type: 'p', text: '**Behaviour second.** For each widget I wrote what it shows, where the data comes from, what the empty and error states are, and what an operator can configure in the CMS.' },
-          { type: 'p', text: '**Contracts last.** The front end and CMS meet at the API, so each endpoint was defined up front: inputs, outputs and who owns it.' },
-          { type: 'pair', items: [
-            { asset: 'Figma screen for one widget', caption: 'The design' },
-            { asset: 'The written behaviour spec for the same widget', caption: 'The behaviour' },
+          { type: 'points', items: [
+            { title: 'Design first', text: 'The designer produced the lobby and each widget in Figma. I reviewed every screen with them before it went anywhere near the developer.' },
+            { title: 'Behaviour second', text: 'For each widget I wrote what it shows, where the data comes from, what the empty and error states are, and what an operator can configure in the CMS.' },
+            { title: 'Contracts last', text: 'The front end and CMS meet at the API, so each endpoint was defined up front: inputs, outputs and who owns it.' },
+          ] },
+          { type: 'pair', stack: true, items: [
+            { asset: 'Video Spotlight widget design', src: '/images/casino-rebuild/video-spotlight.png', caption: 'The design: Video Spotlight widget in Figma' },
+            { asset: 'Video Spotlight behaviour spec', spec: { title: 'The behaviour: the two tickets behind the widget', entries: [
+              { tag: 'Ticket 1 · Design', title: 'Casino Lobby – Video Spotlight Widget', summary: 'What the designer had to deliver: layouts, tile states, progress bar, background and failure states.', sections: [
+                { heading: 'Statement', items: [
+                  'As a casino player, I want to see a featured gameplay video next to a short list of spotlighted games, so that I can see each game in action and pick one to play straight away.',
+                  'As an operator, I want a branded, eye-catching widget whose background I can change, so that I can promote key games and fit the widget to each brand and campaign.',
+                ] },
+                { heading: 'Acceptance criteria', items: [
+                  'Desktop, tablet and mobile designs are provided.',
+                  'The header shows the title ("Video Spotlight") and previous/next arrow controls.',
+                  'Video player on the left, game list on the right (desktop). The list supports 1 to 4 games, with layouts for 3 and 4 items.',
+                  'Each tile shows the game thumbnail, game name and provider name.',
+                  'A progress bar state for the active tile shows the 30-second countdown before the video switches to the next game.',
+                  'Active, inactive, hover and pressed tile states are defined.',
+                  'A custom background fills the widget behind the video and tiles, with a fallback default. Tiles stay readable on any background.',
+                  'Loading, buffering and video-failed states are designed per game, for example a thumbnail fallback.',
+                  'The mobile layout is defined: the list stacks below the video or becomes a horizontal scroll.',
+                  'All styles use belloa-default tokens so they can be themed per tenant.',
+                ] },
+                { heading: 'Behaviour', items: [
+                  'On load, the first game is active, its own clip plays (muted, looping) and its progress bar starts filling.',
+                  'When the bar fills (30 secs), the next game becomes active and its clip replaces the previous one.',
+                  'When the last game completes, the widget returns to the first game and its clip.',
+                  'Hovering a tile shows a hover state. Pressing next/previous changes the game and clip and restarts the bar. Clicking a tile opens that game.',
+                ] },
+                { heading: 'Hints for designers', items: [
+                  'Each tile has its own clip, so design the transition between videos (cut vs. cross-fade).',
+                  'Treat the progress bar as part of the active tile rather than a separate bar.',
+                  'Consider how a long game or provider name truncates.',
+                ] },
+              ] },
+              { tag: 'Ticket 2 · Dev', title: 'Casino Lobby – Video Spotlight Widget (FE + Back Office)', summary: 'What the developer had to build: the Back Office setup, the frontend rotation and the performance rules.', sections: [
+                { heading: 'Statement', items: [
+                  'As an operator, I want to upload a clip per game, set a background and choose and order up to 4 games in the Back Office, so that I can promote games with video without needing a developer.',
+                  'As a player, I want the spotlight to cycle through games and their clips on its own and let me launch any of them.',
+                ] },
+                { heading: 'Back Office', items: [
+                  'Create and edit a Video Spotlight widget; add games from the Game Catalogue, up to a maximum of 4. A 5th is blocked with a "Maximum of 4 games" message.',
+                  'Upload one clip per game (not shared). Suggested limits: MP4 or WebM, max 30 seconds, max 20MB, 16:9 landscape, no audio needed.',
+                  'Reject files over the limits with a clear error, and flag any game with no clip.',
+                  'Upload or set a background image; set the widget title (defaults to "Video Spotlight").',
+                  'Drag and drop to reorder, remove games (and their clip), preview each clip before publishing. Saved per brand (multi-tenant).',
+                ] },
+                { heading: 'Frontend', items: [
+                  'Renders per the approved designs on desktop, tablet and mobile, in the order set in the Back Office.',
+                  'The active clip autoplays muted and loops, inline on mobile. The progress bar fills over 30 seconds, then the next game and clip take over; after the last, it loops to the first.',
+                  'Arrows move to the previous or next game and reset the 30s timer. Clicking a tile launches that game (logged out: login prompt or demo mode).',
+                  'If a clip fails, that game\'s thumbnail or the background shows for its turn and rotation continues. No background set: default themed background.',
+                  'Disabled or removed games are hidden. Styled with belloa-default tokens.',
+                  'When the widget is scrolled out of view or the tab is inactive, the timer and clip pause, and resume when visible again.',
+                ] },
+                { heading: 'Hints for devs', items: [
+                  'Use an IntersectionObserver to pause and resume when off-screen.',
+                  'Preload the next game\'s clip shortly before its turn to avoid a loading flash.',
+                  'Lazy-load clips and serve compressed/streamed formats through the CDN; four clips is heavier than one shared video.',
+                  'Reuse the existing game-launch handler from the lobby tiles.',
+                  'Accessibility: prefers-reduced-motion disables autoplay and auto-advance; arrows and tiles need keyboard focus and aria labels.',
+                ] },
+              ] },
+            ] } },
           ] },
           { type: 'p', text: 'Normally we would have chosen what to build first and what to drop. Here one developer held the full context within Claude throughout, so connecting a widget to its data was straightforward and no widget had to wait for another.' },
         ],
@@ -80,22 +140,40 @@ const projects = [
         eyebrow: 'The build',
         heading: 'Three parts, built in parallel by one small team.',
         blocks: [
-          { type: 'p', text: '**Front end.** A React lobby with the new widgets, and a redesigned shell so search, categories and favourites live in one consistent place.' },
-          { type: 'p', text: '**CMS.** The tool operators use to control what the front end shows: widget ordering, game control, metadata display, favouriting, scheduling and content. We built it with Claude so an AI agent can manage it too.' },
-          { type: 'p', text: '**APIs.** The contracts between the front end, the CMS and the data behind them, defined before the build so each side could work in parallel.' },
+          { type: 'p', text: 'The APIs were agreed first, so the front end and the CMS could be built side by side against them.' },
+          { type: 'parts', items: [
+            { icon: 'screen', title: 'Front end', lead: 'A React lobby with the new widgets and a redesigned shell.', chips: ['New widgets', 'Search', 'Categories', 'Favourites'] },
+            { icon: 'braces', title: 'APIs', tag: 'Defined first', lead: 'The contracts between the front end, the CMS and the data behind them.', chips: ['Inputs', 'Outputs', 'Ownership'] },
+            { icon: 'sliders', title: 'CMS', lead: 'The tool operators use to control what the front end shows.', chips: ['Widget ordering', 'Game control', 'Metadata', 'Favouriting', 'Scheduling', 'Content'], note: 'Built with Claude so an AI agent can manage it too.' },
+          ] },
           {
             type: 'flow',
             title: 'Every build passed a human check before QA',
             steps: [
-              { title: 'Design', text: 'Designer, Figma screens' },
-              { title: 'Review', text: 'Product owner and designer' },
-              { title: 'Build', text: 'Developer with Claude Code', highlight: true },
-              { title: 'Live review', text: 'Functionality via tunnel' },
-              { title: 'Review and QA', text: 'Before launch' },
+              { who: 'Human', title: 'Design', text: 'Designer, Figma screens' },
+              { who: 'Human', title: 'Review', text: 'Product owner and designer' },
+              { who: 'Claude Code', title: 'Build', text: 'Developer with Claude Code', highlight: true },
+              { who: 'Human', title: 'Live review', text: 'Functionality via tunnel' },
+              { who: 'Human', title: 'Review and QA', text: 'Before launch' },
             ],
           },
-          { type: 'caption', text: 'Humans checked the design before the build and the behaviour after it. Claude Code is the highlighted step.' },
-          { type: 'placeholder', text: 'CMS screenshot: widget ordering and scheduling', height: 300 },
+          { type: 'caption', text: 'Humans checked the design before the build and the behaviour after it.' },
+          {
+            type: 'cms',
+            alt: 'Illustration of the lobby CMS: an ordered list of widgets, each with a status and schedule',
+            title: 'Lobby layout',
+            brand: 'Brand A',
+            nav: ['Lobby layout', 'Widgets', 'Games', 'Schedule', 'Media'],
+            drag: 1,
+            rows: [
+              { name: 'Video Spotlight', type: 'Featured video', status: 'Live', when: 'Always on' },
+              { name: 'Trending now', type: 'Game row', status: 'Live', when: 'Always on' },
+              { name: 'Recent big wins', type: 'Live feed', status: 'Live', when: 'Always on' },
+              { name: 'Christmas collection', type: 'Themed collection', status: 'Scheduled', when: '1–31 Dec' },
+              { name: 'New releases', type: 'Game row', status: 'Draft', when: 'Not scheduled' },
+            ],
+          },
+          { type: 'caption', text: 'Illustration: operators reorder, schedule and switch widgets on and off without a developer.' },
         ],
       },
       {
@@ -112,14 +190,37 @@ const projects = [
         eyebrow: 'Issues',
         heading: 'The hard problems were not in the code.',
         blocks: [
-          { type: 'h3', text: '1. Waiting 1.5 months on environments' },
-          { type: 'p', text: '**The blocker.** We could not start building until the development environments were ready, and an external team owned them.' },
-          { type: 'p', text: '**The call.** Build against mocked data hosted locally, escalate, and meet the team fortnightly so the blocker stayed visible.' },
-          { type: 'p', text: '**The result.** Everything was built and reviewed before the environments arrived. When they did, we deployed.' },
-          { type: 'h3', text: '2. Features held up by other teams' },
-          { type: 'p', text: '**The blocker.** Parts of the casino relied on APIs, data feeds and game content owned elsewhere. Game metadata, which runs through much of the front end, was waiting on feed extensions.' },
-          { type: 'p', text: '**The call.** Mock the pending data from the API structure we had already defined, rather than wait.' },
-          { type: 'p', text: '**The result.** We validated what we had built and gathered feedback early, and swapping in the real APIs later was painless.' },
+          { type: 'issue', number: 1, title: 'Waiting 1.5 months on environments',
+            visual: {
+              type: 'timeline',
+              alt: 'Timeline: the external team took 1.5 months to set up environments, with fortnightly check-ins. Our build and review on local mocks finished inside that window, and we deployed when the environments arrived.',
+              unit: 'month', max: 1.9, ticks: [0, 0.5, 1, 1.5],
+              markerLabel: 'Fortnightly check-in with the environments team',
+              lanes: [
+                { label: 'External team', bars: [{ from: 0, to: 1.5, text: 'Setting up environments', tone: 'wait' }], markers: [0.5, 1, 1.5] },
+                { label: 'Our team', bars: [{ from: 0, to: 1, text: 'Build on local mocks', tone: 'accent' }, { from: 1.5, to: 1.9, text: 'Deploy', tone: 'ink' }] },
+              ],
+            },
+            rows: [
+            { label: 'Blocker', text: 'We could not start building until the development environments were ready, and an external team owned them.' },
+            { label: 'The call', text: 'Build against mocked data hosted locally, escalate, and meet the team fortnightly so the blocker stayed visible.' },
+            { label: 'Result', text: 'Everything was built and reviewed before the environments arrived. When they did, we deployed.' },
+          ] },
+          { type: 'issue', number: 2, title: 'Features held up by other teams',
+            visual: {
+              type: 'swap',
+              alt: 'During the build the front end read mocked data through the agreed API structure; once the feeds were ready, real feeds replaced the mocks behind the same structure.',
+              rows: [
+                { label: 'During the build', chain: [{ text: 'Front end', tone: 'plain' }, { text: 'Agreed API structure', tone: 'accent' }, { text: 'Mocked data', tone: 'wait', dashed: true }] },
+                { label: 'Feeds ready', chain: [{ text: 'Front end', tone: 'plain' }, { text: 'Agreed API structure', tone: 'accent' }, { text: 'Real feeds', tone: 'ink' }] },
+              ],
+              note: 'Same structure both times. Only the data source changed.',
+            },
+            rows: [
+            { label: 'Blocker', text: 'Parts of the casino relied on APIs, data feeds and game content owned elsewhere. Game metadata, which runs through much of the front end, was waiting on feed extensions.' },
+            { label: 'The call', text: 'Mock the pending data from the API structure we had already defined, rather than wait.' },
+            { label: 'Result', text: 'We validated what we had built and gathered feedback early, and swapping in the real APIs later was painless.' },
+          ] },
         ],
       },
       {
@@ -128,7 +229,7 @@ const projects = [
         heading: 'Small brands first, then the busy ones.',
         blocks: [
           { type: 'p', text: 'The rollout starts with smaller brands already on production, before a wider rollout to brands with significantly more traffic.' },
-          { type: 'p', text: 'Baselines are still being captured, so the numbers at the top are targets, not results. I will replace them with measured before-and-after figures from the old and new lobby over matched periods.' },
+          { type: 'p', text: 'Baselines are still being captured. I will add measured before-and-after figures from the old and new lobby over matched periods.' },
         ],
       },
       {
@@ -136,12 +237,11 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'h3', text: 'The spec is the product' },
-          { type: 'p', text: 'When AI builds quickly, ambiguity in the brief shows up as rework. The time we spent on design review and written behaviour paid back.' },
-          { type: 'h3', text: 'Review loops beat big handovers' },
-          { type: 'p', text: 'Designer sign-off, then build, then a live review through a secure tunnel before QA. Each step caught problems while they were cheap to fix.' },
-          { type: 'h3', text: 'The constraint is rarely the code' },
-          { type: 'p', text: "The slowest parts were environments and other teams' dependencies. With building this fast, I would raise them earlier." },
+          { type: 'points', items: [
+            { title: 'The spec is the product', text: 'When AI builds quickly, ambiguity in the brief shows up as rework. The time we spent on design review and written behaviour paid back.' },
+            { title: 'Review loops beat big handovers', text: 'Designer sign-off, then build, then a live review through a secure tunnel before QA. Each step caught problems while they were cheap to fix.' },
+            { title: 'The constraint is rarely the code', text: "The slowest parts were environments and other teams' dependencies. With building this fast, I would raise them earlier." },
+          ] },
         ],
       },
     ],
@@ -194,10 +294,10 @@ const projects = [
         eyebrow: 'Context',
         heading: 'A Sportsbook we could not sell.',
         blocks: [
-          { type: 'p', text: 'I was the Senior Product Owner on a platform that had a Sportsbook, but not one we could confidently put in front of a prospective operator.' },
-          { type: 'p', text: 'The front end sat on the older PHP stack, so every change was slow and needed a developer. The Casino was moving to the design system and a React front end while the Sportsbook sat outside it, so a player moving between verticals changed product.' },
-          { type: 'p', text: 'Betting happens in-play, but the old pages were not built around live events, scoreboards or fast odds updates. Basic navigation was missing too, such as quick sport and league access, so finding a bet took too many steps.' },
-          { type: 'p', text: 'The commercial cost was simple. Without a modern Sportsbook, we could not offer sportsbook and casino together, which is what operators ask for.' },
+          { type: 'p', text: 'I was the Senior Product Owner on a platform with a Sportsbook we could not confidently show a prospective operator.' },
+          { type: 'p', text: 'It ran on the older PHP stack, so every change was slow and needed a developer. The Casino was moving to React and the design system, so switching verticals felt like switching products.' },
+          { type: 'p', text: 'Most betting happens in-play, but the pages were not built around live events, scoreboards or fast odds. Basic navigation was missing too, so finding a bet took too many steps.' },
+          { type: 'p', text: 'The commercial cost: without a modern Sportsbook, we could not offer sportsbook and casino together, which is what operators ask for.' },
           { type: 'placeholder', text: 'Screenshot of the legacy Sportsbook, annotated with the pain points', height: 320 },
         ],
       },
@@ -206,7 +306,7 @@ const projects = [
         eyebrow: 'The problem',
         heading: 'Design for how Turkish players actually bet.',
         blocks: [
-          { type: 'p', text: 'The goal was to have a Sportsbook available to sell. That meant rebuilding the core journey on a modern React front end in one month, on the same team shape as the Casino rebuild: a designer, a developer working with Claude Code, and me.' },
+          { type: 'p', text: 'The goal was a Sportsbook we could sell. That meant rebuilding the core journey in React in one month, with the same team as the Casino rebuild: a designer, a developer working with Claude Code, and me.' },
           { type: 'statement', text: 'How might we give Turkish players a fast, live-first Sportsbook they trust, on the device they actually use?' },
         ],
       },
@@ -216,12 +316,13 @@ const projects = [
         heading: 'Four findings shaped everything that followed.',
         blocks: [
           { type: 'p', text: 'Before the brief, we used our Turkish player research to decide who the Sportsbook was for.' },
-          { type: 'p', text: '**Mobile-first.** 80%+ of sessions are on mobile, so every screen was designed for one thumb first and desktop second.' },
-          { type: 'p', text: '**Live-first.** 65% of betting is in-play and 35% is pre-match, so the In-Play page and live state are core, not a tab.' },
-          { type: 'p', text: '**Football-led.** Football dominates audience interest, with basketball, tennis and MMA secondary. Football and the big leagues get one-tap access, and other sports stay visible.' },
-          { type: 'p', text: '**Anxious players.** The grey market is about $11B against a legal market of about $0.95B, and 233K+ sites were blocked in 2024. Reliability and trust signals matter more than promotions.' },
-          { type: 'p', text: 'Players also spend 1 to 2 hours a day in-app, mostly aged 21 to 35. That is habitual use, not binge use, so the product should feel fast and familiar every time.' },
-          { type: 'placeholder', text: 'Research summary visual: the four findings and their data points', height: 280 },
+          { type: 'points', columns: true, cols: 2, items: [
+            { stat: '80%+', title: 'Mobile-first', text: 'Of sessions are on mobile. Every screen was designed for one thumb first, desktop second.' },
+            { stat: '65%', title: 'Live-first', text: 'Of betting is in-play, against 35% pre-match. In-Play is a core page, not a tab.' },
+            { stat: '#1', title: 'Football-led', text: 'Football leads interest, with basketball, tennis and MMA behind. The big leagues get one-tap access.' },
+            { stat: '$11B', title: 'Anxious players', text: 'Grey market, against a legal market of about $0.95B, with 233K+ sites blocked in 2024. Trust beats promotions.' },
+          ] },
+          { type: 'p', text: 'Players spend 1 to 2 hours a day in-app, mostly aged 21 to 35. That is habitual use, so the product has to feel fast and familiar every time.' },
         ],
       },
       {
@@ -229,10 +330,24 @@ const projects = [
         eyebrow: 'The brief',
         heading: 'Rebuild the whole journey, long tail included.',
         blocks: [
-          { type: 'p', text: 'The scope was the full core Sportsbook journey on the new component library and design system: homepage, In-Play page, betslip, My Bets, search, event page and navigation. The In-Play page was built on our existing live event APIs.' },
-          { type: 'p', text: 'The workflow matched the Casino rebuild. The designer produced the screens, and I checked them against the brief with the designer. The developer then built with Claude Code, and we reviewed each working feature through a Cloudflare tunnel before it went to review and QA.' },
-          { type: 'p', text: '**Scoping against the APIs.** The legacy Sportsbook APIs were the starting point, and a lot of the data we wanted was missing or unavailable. So much of the product work was deciding what we could build against what we wanted, then scoping what to build now, what to defer and what new API work was needed.' },
-          { type: 'p', text: '**Rebuilt end to end.** We reworked the whole Sportsbook, not only the high-traffic pages. Low-volume areas such as outrights pages and placing Singles through the betslip were rebuilt too, so players never drop back into a legacy experience part-way through a journey.' },
+          { type: 'p', text: 'The scope was the full core journey on the new design system: homepage, In-Play, betslip, My Bets, search, event page and navigation. In-Play was built on our existing live event APIs.' },
+          {
+            type: 'flow',
+            title: 'The same workflow as the Casino rebuild',
+            steps: [
+              { who: 'Human', title: 'Design', text: 'Designer, Figma screens' },
+              { who: 'Human', title: 'Review', text: 'Checked against the brief' },
+              { who: 'Claude Code', title: 'Build', text: 'Developer with Claude Code', highlight: true },
+              { who: 'Human', title: 'Live review', text: 'Via Cloudflare tunnel' },
+              { who: 'Human', title: 'Review and QA', text: 'Before launch' },
+            ],
+          },
+          { type: 'caption', text: 'Humans checked the design before the build and the working feature after it.' },
+          { type: 'p', text: 'Two choices shaped the scope:' },
+          { type: 'points', items: [
+            { title: 'Scope against the APIs', text: 'The legacy APIs were missing much of the data we wanted. A lot of the product work was deciding what to build now, what to defer and what new API work to request.' },
+            { title: 'Rebuild end to end', text: 'Low-volume areas such as outrights and Singles in the betslip were rebuilt too, so players never drop back into a legacy page mid-journey.' },
+          ] },
           { type: 'pair', items: [
             { asset: 'Legacy Sportsbook page', caption: 'Before' },
             { asset: 'Rebuilt Sportsbook page', caption: 'After' },
@@ -245,17 +360,41 @@ const projects = [
         heading: 'Four decisions, each traced to a research finding.',
         tocLabel: 'Product decisions',
         blocks: [
-          { type: 'h3', text: '1. Live-first: In-Play is a core page, not a tab' },
-          { type: 'p', text: 'Players bet and then watch, not the reverse. So we built a dedicated In-Play page with sport-specific live score trackers and time formats, such as elapsed minutes in football and "Q1 4:22" in basketball. Empty placeholder scoreboards destroy credibility, so each card shows real state: period, elapsed time and score.' },
-          { type: 'p', text: 'Odds behaviour is part of the same decision. Selecting an odd, or an odds increase or decrease, triggers a short visual change on the button. A locked odd shows a lock icon and cannot be selected, and an odd with no price shows blank. The research treats these as trust signals, not decoration.' },
-          { type: 'placeholder', text: 'In-Play card: live score tracker and odds states (selected, up, down, locked)', height: 300 },
-          { type: 'h3', text: '2. Mobile one-thumb patterns' },
-          { type: 'p', text: 'We designed mobile-first: a sport filter strip at the top for one-tap access, a mobile-only back icon, a sticky competition header while scrolling, and long competition names that wrap to two rows instead of breaking the layout. The brief called for 44pt minimum tap targets and no full-page reload on betslip selection, and the betslip build followed it.' },
+          { type: 'issue', number: 1, title: 'Live-first: In-Play is a page, not a tab', rows: [
+            { label: 'Finding', text: 'Players bet, then watch. Empty placeholder scoreboards destroy credibility.' },
+            { label: 'Decision', accent: true, text: 'A dedicated In-Play page with sport-specific trackers, such as elapsed minutes in football and "Q1 4:22" in basketball. Every card shows real period, time and score.' },
+            { label: 'Odds', accent: false, text: 'Selected, rising and falling odds change briefly on the button. Locked odds show a lock and cannot be selected; odds with no price show blank. These are trust signals, not decoration.' },
+          ] },
+          {
+            type: 'inplay',
+            alt: 'Illustration of two live event cards: a football match at 67 minutes and a basketball game at Q1 4:22, with odds buttons in selected, rising, falling, locked and blank states.',
+            events: [
+              { league: 'Süper Lig', clock: "67'", teams: [['Galatasaray', '2'], ['Fenerbahçe', '1']], market: 'Match result', odds: [
+                { label: '1', price: '1.45', state: 'selected' },
+                { label: 'X', price: '4.20', state: 'up' },
+                { label: '2', price: '7.50', state: 'down' },
+              ] },
+              { league: 'Basketball Süper Ligi', clock: 'Q1 4:22', teams: [['Anadolu Efes', '18'], ['Fenerbahçe Beko', '14']], market: 'Winner', odds: [
+                { label: '1', state: 'locked' },
+                { label: '2', state: 'blank' },
+              ] },
+            ],
+            legend: [['selected', 'Selected'], ['up', 'Odds up'], ['down', 'Odds down'], ['locked', 'Locked'], ['blank', 'No price']],
+          },
+          { type: 'caption', text: 'Illustration: live cards with real match state, and each odds state.' },
+          { type: 'issue', number: 2, title: 'Mobile one-thumb patterns', rows: [
+            { label: 'Finding', text: '80%+ of sessions are on mobile.' },
+            { label: 'Decision', text: 'A sport filter strip for one-tap access, a mobile back icon, a sticky competition header, and long names that wrap instead of breaking. 44pt minimum tap targets and no page reload on betslip selection.' },
+          ] },
           { type: 'placeholder', text: 'Mobile screens: filter strip, sticky header, betslip', height: 300 },
-          { type: 'h3', text: '3. Persistent league chips and Featured Matches' },
-          { type: 'p', text: 'Turkish bettors follow a small set of competitions closely (Süper Lig, Champions League, World Cup 2026) and have a strong multi-acca culture. The big leagues got persistent chips in navigation, and Featured Matches with quick-select lets a player build an accumulator from the homepage without hunting through the event list.' },
-          { type: 'h3', text: '4. Trust and reliability over promotions' },
-          { type: 'p', text: 'Players arrive stressed by site blocking and payment risk, so every extra tap or delayed load adds to existing anxiety. Performance and clear states (locked, loading, unavailable) were treated as product requirements, not polish.' },
+          { type: 'issue', number: 3, title: 'League chips and Featured Matches', rows: [
+            { label: 'Finding', text: 'Turkish bettors follow a few competitions closely (Süper Lig, Champions League, World Cup 2026) and have a strong multi-acca culture.' },
+            { label: 'Decision', text: 'Persistent chips for the big leagues, and Featured Matches with quick-select so players can build an accumulator from the homepage.' },
+          ] },
+          { type: 'issue', number: 4, title: 'Trust and reliability over promotions', rows: [
+            { label: 'Finding', text: 'Players arrive stressed by site blocking and payment risk. Every extra tap or slow load adds to it.' },
+            { label: 'Decision', text: 'Performance and clear states (locked, loading, unavailable) were product requirements, not polish.' },
+          ] },
         ],
       },
       {
@@ -263,10 +402,12 @@ const projects = [
         eyebrow: 'What shipped',
         heading: 'Four things that did not exist before.',
         blocks: [
-          { type: 'p', text: '**Boosts.** Boosted odds on the homepage, which give players a reason to bet now and operators a promotional lever.' },
-          { type: 'p', text: '**Popular Bets.** The most-backed selections, as social proof and a faster route to a bet for players who follow the crowd.' },
-          { type: 'p', text: '**Live Score Trackers.** Sport-specific scoreboards and time formats on live cards. Real match state builds credibility, and live is where most betting happens.' },
-          { type: 'p', text: '**Featured Matches quick-select.** Key fixtures with one-tap selection, which fits multi-acca culture and shortens the path to a betslip.' },
+          { type: 'points', columns: true, cols: 2, items: [
+            { title: 'Boosts', text: 'Boosted odds on the homepage: a reason for players to bet now, and a promotional lever for operators.' },
+            { title: 'Popular Bets', text: 'The most-backed selections: social proof, and a faster route to a bet.' },
+            { title: 'Live Score Trackers', text: 'Sport-specific scoreboards on live cards, where most betting happens.' },
+            { title: 'Featured Matches quick-select', text: 'Key fixtures with one-tap selection, built for multi-acca culture.' },
+          ] },
           { type: 'placeholder', text: 'Homepage with Boosts, Popular Bets and Featured Matches in place', height: 340 },
         ],
       },
@@ -275,9 +416,20 @@ const projects = [
         eyebrow: 'Issues',
         heading: 'The risk was not the build, it was what the build depended on.',
         blocks: [
-          { type: 'h3', text: '1. APIs from an external team' },
-          { type: 'p', text: '**The blocker.** I scoped the APIs we needed and an external team delivered them. The front end could be built quickly, but features waited on the APIs, and at times the delivered APIs did not meet the stated requirements.' },
-          { type: 'p', text: '**The call.** Mock the API data so we were not blocked, then connect the front end components to the real backend APIs as they were delivered.' },
+          { type: 'issue', number: 1, title: 'APIs from an external team',
+            visual: {
+              type: 'swap',
+              alt: 'During the build the front end read mocked data shaped by the API scope; as the external team delivered each API, it replaced the mock behind the same scope.',
+              rows: [
+                { label: 'During the build', chain: [{ text: 'Front end', tone: 'plain' }, { text: 'API scope', tone: 'accent' }, { text: 'Mocked data', tone: 'wait', dashed: true }] },
+                { label: 'API delivered', chain: [{ text: 'Front end', tone: 'plain' }, { text: 'API scope', tone: 'accent' }, { text: 'External APIs', tone: 'ink' }] },
+              ],
+              note: 'Each component switched to the real API as it landed.',
+            },
+            rows: [
+              { label: 'Blocker', text: 'I scoped the APIs and an external team delivered them. The front end was quick to build, but features waited on APIs, and some arrived short of the requirements.' },
+              { label: 'The call', text: 'Mock the API data so we were never blocked, then connect each component to the real API as it was delivered.' },
+            ] },
         ],
       },
       {
@@ -285,8 +437,14 @@ const projects = [
         eyebrow: 'Results',
         heading: 'No numbers yet, and a plan to get them.',
         blocks: [
-          { type: 'p', text: 'There are no results yet, because the aim of this release was to have a Sportsbook available to sell. Tracking is already in place, so data will build from launch.' },
-          { type: 'p', text: 'The four headline metrics are mobile Largest Contentful Paint, time to first live odds on the In-Play page, betslip completion rate, and time for a player to place a first bet. Each ties back to a research finding, so we can test whether the decisions worked. In-Play share of bets, taps from homepage to betslip and widget click-through will follow.' },
+          { type: 'p', text: 'This release was about having a Sportsbook to sell, so there are no results yet. Tracking was live from launch, so the data is building.' },
+          { type: 'points', columns: true, cols: 2, items: [
+            { title: 'Mobile load time (LCP)', text: 'How fast the main content appears on a phone.' },
+            { title: 'Time to first live odds', text: 'How quickly the In-Play page shows prices.' },
+            { title: 'Betslip completion rate', text: 'How many started betslips become placed bets.' },
+            { title: 'Time to first bet', text: 'How long a player takes to place their first bet.' },
+          ] },
+          { type: 'p', text: 'Each metric ties back to a research finding, so we can test whether the decisions worked. In-Play share of bets, taps from homepage to betslip and widget click-through follow.' },
         ],
       },
       {
@@ -294,14 +452,12 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'h3', text: 'Research turns a rebuild into decisions' },
-          { type: 'p', text: 'Knowing that 65% of betting is in-play made hard scope calls easy: live got its own page.' },
-          { type: 'h3', text: 'Trust is a feature' },
-          { type: 'p', text: 'For an anxious, mobile-first audience, locked odds, real scoreboards and fast loads are product requirements.' },
-          { type: 'h3', text: 'The spec is the product work' },
-          { type: 'p', text: 'With AI building, detailed user stories covering edge cases are where a product owner adds the most value.' },
-          { type: 'h3', text: 'Measure from day one' },
-          { type: 'p', text: 'Tracking was in place at launch, so the first job is to read the numbers and set baselines.' },
+          { type: 'points', items: [
+            { title: 'Research turns a rebuild into decisions', text: 'Knowing that 65% of betting is in-play made hard scope calls easy: live got its own page.' },
+            { title: 'Trust is a feature', text: 'For an anxious, mobile-first audience, locked odds, real scoreboards and fast loads are product requirements.' },
+            { title: 'The spec is the product work', text: 'With AI building, detailed user stories covering edge cases are where a product owner adds the most value.' },
+            { title: 'Measure from day one', text: 'Tracking was in place at launch, so the first job is to read the numbers and set baselines.' },
+          ] },
         ],
       },
     ],
@@ -328,11 +484,12 @@ const projects = [
     cardImage: '/images/pickem/pickem-card.jpg',
     heroBadges: [],
     heroAward: { year: '2025', title: 'Winner', category: 'Sportsbook Innovation (Supplier)' },
-    heroDescription: "Pick'em is the first white-label 'More or Less' player props sportsbook built for B2B iGaming, a product category that didn't exist. Built from scratch, shipped via casino aggregator and live in under 12 months.",
+    heroDescription: "The first white-label 'More or Less' player props sportsbook for B2B iGaming, a category that did not exist. Built from scratch, shipped through a casino aggregator and live in under 12 months.",
     impactStats: [
       { value: '10 Months', label: 'Concept to first live operator' },
       { value: '5', label: 'Continents' },
       { value: '3', label: 'New aggregator deals' },
+      { value: 'Winner', label: 'Sportsbook Innovation (Supplier) 2025' },
     ],
 
     // ── Slug page fields ─────────────────────────────────────────────────────
@@ -391,8 +548,8 @@ const projects = [
     timeline: [
       { phase: 'Research & Concept', date: 'Q1 2024', description: 'Competitive analysis, data feed evaluation, multiplier logic modelling, and product vision defined.', isLive: false },
       { phase: 'Build', date: 'Q2–Q3 2024', description: 'Core product built across microservices architecture. Aggregator integration and settlement engine delivered.', isLive: false },
-      { phase: 'First Operator', date: 'Q4 2024', description: 'First operator live. 3-tier commercial model finalised. Integration complexity absorbed.', isLive: false },
-      { phase: 'Global Expansion', date: '2025', description: '5 operators live across 5 continents. Market coverage expanded based on operator feedback.', isLive: true },
+      { phase: 'First Operator', date: 'Q4 2025', description: 'First operator live. 3-tier commercial model finalised. Integration complexity absorbed.', isLive: false },
+      { phase: 'Global Expansion', date: '2026', description: '5 operators live across 5 continents. Market coverage expanded based on operator feedback.', isLive: true },
     ],
 
     tools: ['Figma', 'Linear', 'Notion', 'Excel', 'OpticOdds', 'Miro', 'Confluence'],
@@ -534,6 +691,133 @@ const projects = [
       },
     ],
 
+    // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
+    articleSections: [
+      {
+        id: 'context',
+        eyebrow: 'Context',
+        heading: 'Sportsbooks were built for a different era.',
+        blocks: [
+          { type: 'p', text: 'Most sportsbooks were designed for desktop, for experienced bettors and for markets measured in fractional odds. The younger fan who follows LeBron or Messi, rather than a team, was largely ignored.' },
+          { type: 'p', text: 'B2C disruptors like Underdog Fantasy and PrizePicks had proven the fix: reduce the bet to a single "More or Less" choice and a new audience shows up. No B2B equivalent existed.' },
+          { type: 'gallery', height: 72, radius: 16, framed: true, images: ['/images/pickem/underdog.png', '/images/pickem/prizepicks.png', '/images/pickem/pick6.png', '/images/pickem/dabble.jpg'], alts: ['Underdog', 'PrizePicks', 'Pick6', 'Dabble'] },
+          { type: 'caption', text: 'The B2C Pick\'em products that proved the model: Underdog, PrizePicks, Pick6 and Dabble.' },
+          { type: 'statement', text: 'How might we build a white-label Pick\'em engine that any operator can plug in and own?' },
+        ],
+      },
+      {
+        id: 'core-ideas',
+        eyebrow: 'Core ideas',
+        heading: 'Simplify the bet, amplify the player.',
+        blocks: [
+          { type: 'p', text: 'Every core decision traced back to one question: does this make it easier to care about the outcome?' },
+          { type: 'points', items: [
+            { title: 'One question, not a market', text: 'Sportsbooks ask players to navigate hundreds of markets, odds formats and bet types. Pick\'em asks one thing: more or less? Removing that load is what unlocked a new audience.' },
+            { title: 'Follow the player, not the scoreline', text: 'Modern fans identify with athletes far more than with teams or results, so predictions are built on player stats.' },
+            { title: 'The multiplier is the mechanic', text: 'The payout multiplier is what makes a pick feel meaningful, and it is central to risk management. I modelled it from scratch to protect operator margins while keeping rewards fair and transparent.' },
+          ] },
+          { type: 'video', src: '/videos/cut_footballselect.mp4', height: 480, alt: 'Picking More or Less on a football player stat' },
+          { type: 'caption', text: 'One decision per pick: more or less on a player stat.' },
+          { type: 'igcards', cards: [
+            { handle: 'vinijr', name: 'Vinicius Jr.', followers: '60M', image: '/images/pickem/vini_ig.png' },
+            { handle: 'judebellingham', name: 'Jude Bellingham', followers: '41.3M', image: '/images/pickem/bellingham_ig.png' },
+            { handle: 'bukayosaka87', name: 'Bukayo Saka', followers: '7.7M', image: '/images/pickem/saka_ig.png' },
+            { handle: 'leomessi', name: 'Leo Messi', followers: '512M', image: '/images/pickem/messi_ig.png' },
+            { handle: 'cristiano', name: 'Cristiano Ronaldo', followers: '673M', image: '/images/pickem/ronaldo_ig.png' },
+          ] },
+          { type: 'caption', text: 'Fans follow players: Ronaldo has 673M Instagram followers, Messi 512M.' },
+        ],
+      },
+      {
+        id: 'product-decisions',
+        eyebrow: 'Decisions',
+        heading: 'Four decisions that defined the product.',
+        tocLabel: 'Product decisions',
+        blocks: [
+          { type: 'points', columns: true, cols: 2, items: [
+            { title: 'Binary mechanic over flexibility', text: 'Removing odds, markets and bet types was a decision about who we were building for, and which friction was worth keeping.' },
+            { title: 'Integrate through the aggregator', text: 'Routing through a casino aggregator added complexity, but gave operators a faster path to go-live. A conscious trade-off for commercial reach.' },
+            { title: 'Player-first data model', text: 'Building predictions on player stats, not match outcomes, decided which data feeds we needed and which markets we could support.' },
+            { title: 'Own the multiplier model', text: 'Competitor models gave a baseline. We rebuilt the payout formula from scratch to protect operator margins and keep rewards fair.' },
+          ] },
+          { type: 'video', srcs: ['/videos/cut_basketballselect.mp4', '/videos/cut_betoption.mp4'], height: 440, alt: 'Selecting a basketball player prop and choosing a bet option' },
+        ],
+      },
+      {
+        id: 'integration',
+        eyebrow: 'Integration',
+        heading: 'Three layers of dependency, one product to deliver.',
+        blocks: [
+          { type: 'p', text: 'Every operator integration ran through three layers. Each moved at a different speed, with different technical standards and stakeholders, so misalignment in one layer delayed the others.' },
+          { type: 'parts', items: [
+            { icon: 'braces', title: 'Pick\'em', lead: 'Our product: a microservice architecture built to absorb differences between operator environments.' },
+            { icon: 'sliders', title: 'Casino aggregator', tag: 'Faster go-live', lead: 'The distribution layer: more complexity, but a quicker route to live for each operator.' },
+            { icon: 'screen', title: 'Operator', lead: 'The operator\'s own platform, fan base and technical standards.' },
+          ] },
+          { type: 'p', text: 'The complexity was known. We managed it as a deliberate product constraint, with constant stakeholder alignment to keep all three parties moving together.' },
+        ],
+      },
+      {
+        id: 'user-experience',
+        eyebrow: 'User experience',
+        heading: 'Designed to feel like a game, not a bet.',
+        blocks: [
+          { type: 'p', text: 'The goal was a product that felt immediately intuitive to someone who had never placed a sports bet.' },
+          { type: 'points', items: [
+            { title: 'Card-based player selection', text: 'Players appear as cards, not rows in a table. Each leads with the athlete\'s image and stat line, so the choice feels personal rather than analytical.' },
+            { title: 'A slip for every type of player', text: 'Flex Play gives risk-averse players a safety net; Power Play is for those chasing bigger returns. The slip adapts to how bold the player wants to be.' },
+            { title: 'Outcome moments', text: 'A won leg feels different to a lost one. These micro-moments were designed individually, because they are what players remember and come back for.' },
+          ] },
+          { type: 'gallery', scroll: true, height: 250, gap: 12, images: ['/images/pickem/palmer.png', '/images/pickem/never.png', '/images/pickem/mitoma.png', '/images/pickem/estevao.png', '/images/pickem/haal.png', '/images/pickem/bruno.png', '/images/pickem/hulk.png', '/images/pickem/saka.png'] },
+          { type: 'caption', text: 'Player cards lead with the athlete, not the odds. Scroll for more.' },
+          { type: 'video', src: '/videos/cut_bet_placed.mp4', height: 480, alt: 'Placing a Pick\'em slip' },
+          { type: 'caption', text: 'Placing a slip.' },
+        ],
+      },
+      {
+        id: 'free-to-play',
+        eyebrow: 'Acquisition',
+        heading: 'A free-to-play acquisition layer.',
+        blocks: [
+          { type: 'p', text: 'In free-to-play mode, Pick\'em gave operators a zero-friction way to onboard users not ready to deposit. The prediction mechanic builds familiarity and habit before converting them into real-money players.' },
+          { type: 'gallery', height: 480, gap: 16, radius: 20, images: ['/images/pickem/main1.png', '/images/pickem/main3.png'], alts: ['Pick\'em free-to-play lobby', 'Pick\'em free-to-play slip'] },
+        ],
+      },
+      {
+        id: 'launch',
+        eyebrow: 'Launch',
+        heading: 'From zero to five continents in under a year.',
+        blocks: [
+          {
+            type: 'flow',
+            steps: [
+              { title: 'Research and concept', text: 'Competitors, data feeds, multiplier model' },
+              { title: 'Build', text: 'Microservices, aggregator, settlement' },
+              { title: 'First operator', text: 'Q4 2025 · 3-tier commercial model' },
+              { title: 'Global expansion', text: '2026 · 5 operators, 5 continents', highlight: true },
+            ],
+          },
+          { type: 'p', text: 'Pick\'em went live with its first operator in Q4 2025, less than 12 months after the initial concept. That first integration absorbed the full complexity of the three layers and proved the model end to end.' },
+          { type: 'p', text: 'By Q1 2026, five operators are scheduled to be live across South America, Asia, Europe and North America.' },
+          { type: 'img', src: '/images/pickem/pickem-ice.png', alt: 'Pick\'em at the ICE conference', maxWidth: 520 },
+          { type: 'caption', text: 'Pick\'em at the ICE conference.' },
+        ],
+      },
+      {
+        id: 'learnings',
+        eyebrow: 'Reflection',
+        heading: 'What I would carry into the next build.',
+        blocks: [
+          { type: 'points', items: [
+            { title: 'Integration complexity compounds', text: 'Three layers sound manageable until each moves at a different speed. Earlier reconciliation checkpoints would have saved weeks.' },
+            { title: 'Multiplier logic is a product decision', text: 'Getting the maths wrong erodes player trust and squeezes operator margins. Owning the model end to end was the right call.' },
+            { title: 'Operators are not interchangeable', text: 'Each brought different fans, sports and technical standards. Assuming one integration pattern would scale cost time on every launch.' },
+            { title: 'Speed to first live beats speed to perfect', text: 'The first operator taught us more than six months of internal testing could.' },
+          ] },
+        ],
+      },
+    ],
+
     prevProject: { slug: 'sportsbook-rebuild', title: 'Sportsbook Rebuild' },
     nextProject: { slug: 'reveals', title: 'Reveals' },
   },
@@ -566,10 +850,10 @@ const projects = [
     images: [],
     beforeAfterImages: [],
 
-    heroDescription: "Reveals is a daily free-to-play pack-opening game built to increase login frequency. Using Gacha mechanics borrowed from mobile gaming and an AI-powered personalisation loop, it rewards users at the moment they are most likely to churn, building loyalty and increasing daily logins.",
+    heroDescription: "A daily free-to-play pack-opening game that brings Gacha mechanics from mobile gaming to sport. An AI personalisation loop rewards users when they are most likely to churn, building loyalty and daily logins.",
     impactStats: [
       { value: '30%+', label: 'Daily logins' },
-      { value: 'AI-Powered', label: 'Personalisation layer' },
+      { value: 'AI', label: 'Personalisation layer' },
       { value: '3 Months', label: 'Idea to delivered product' },
     ],
 
@@ -703,6 +987,114 @@ const projects = [
 
     tools: ['Gemini', 'Figma', 'Linear', 'Notion', 'Miro', 'Python'],
 
+    // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
+    articleSections: [
+      {
+        id: 'opportunity',
+        eyebrow: 'Opportunity',
+        heading: 'iGaming had acquisition but not retention.',
+        blocks: [
+          { type: 'p', text: 'In iGaming, acquisition is expensive and loyalty is fragile. Most operators retain users with free bets and free spins, which attracts bonus hunters rather than fans: acquisition costs go up and lifetime value does not.' },
+          { type: 'offers', items: [
+            { brand: 'BETFRED', brandStyle: { background: '#E30613', color: '#fff', fontWeight: 800, fontSize: 11, padding: '2px 7px', borderRadius: 3, letterSpacing: '0.04em' }, bg: 'linear-gradient(135deg, #003087 0%, #001a4d 100%)', offer: '£50 in Free Bets', sub: 'when you bet £10' },
+            { brand: 'sky bet', brandStyle: { background: '#0070CC', color: '#fff', fontWeight: 700, fontSize: 11, padding: '2px 8px', borderRadius: 4 }, bg: 'linear-gradient(135deg, #0052CC 0%, #00338a 100%)', offer: 'Get £50 in Free Bets', sub: 'New Customer Offers' },
+            { brand: 'bet365', brandStyle: { background: '#027B5B', color: '#FFD700', fontWeight: 800, fontSize: 11, padding: '2px 7px', borderRadius: 3, letterSpacing: '0.02em' }, bg: 'linear-gradient(135deg, #1a3d2b 0%, #0a1f16 100%)', offer: 'Bet £10 Get £50', sub: 'in Bonus Bets' },
+            { brand: 'Livescore', brandStyle: { background: 'transparent', color: '#FF6900', fontWeight: 800, fontSize: 12, padding: '0', borderRadius: 0, letterSpacing: '0.02em' }, bg: 'linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%)', offer: 'Bet £10 Get £30', sub: 'Free Bet for New Customers' },
+          ] },
+          { type: 'caption', text: 'The default retention tool: money-back offers that attract bonus hunters.' },
+          { type: 'quote', text: 'Up to 40% of users disappear after their first session, long before any real value is captured.', source: 'InData Labs, Sports Betting Churn Study' },
+          { type: 'p', text: 'Mobile gaming had spent years perfecting daily engagement. Clash of Clans, TCG Pocket and FIFA Ultimate Team cracked habit formation through variable rewards, scarcity and personalisation. Almost none of it had crossed into sports betting.' },
+          { type: 'img', src: '/images/reveals/lootbox.jpg', alt: 'Lootboxes in free-to-play games', maxWidth: 640 },
+          { type: 'caption', text: 'Lootboxes: a core mechanic behind free-to-play games.' },
+          { type: 'statement', text: 'How might we bring mobile gaming\'s daily habit loop to sports, without paying users to come back?' },
+        ],
+      },
+      {
+        id: 'the-product',
+        eyebrow: 'The product',
+        heading: 'A pack-opening game built around live sport.',
+        blocks: [
+          { type: 'p', text: 'Every weekday a new player card is hidden in a Reveal. Open it, and if your player hits their stat at the weekend, you win.' },
+          {
+            type: 'flow',
+            steps: [
+              { who: 'Monday to Friday', title: 'A new Reveal every day', text: 'Gone after 24 hours' },
+              { who: 'Open it', title: 'A hidden player', text: 'Haaland is rare, Tarkowski common' },
+              { who: 'The weekend', title: 'Your player plays', text: 'Hit the stat, win a reward', highlight: true },
+              { who: 'Monday', title: 'Collect and repeat', text: 'Rewards land, new Reveals open' },
+            ],
+          },
+          { type: 'gallery', height: 460, gap: 16, radius: 20, images: ['/images/reveals/reveal_1.png', '/images/reveals/reveal_2.png'], alts: ['Opening a Reveal', 'A revealed player card'] },
+          { type: 'h3', text: 'The AI feedback loop' },
+          { type: 'p', text: 'The Reveal is the hook. Underneath, an AI layer makes the product commercially intelligent.' },
+          { type: 'parts', items: [
+            { icon: 'screen', title: 'User profiling', lead: 'A predictive model spots high-value or bonus-abusive behaviour early in a user\'s lifecycle.' },
+            { icon: 'braces', title: 'Dynamic player selection', tag: 'AI agent', lead: 'Adjusts which players a user can reveal, balancing engagement against operator KPI targets and financial caps.' },
+            { icon: 'sliders', title: 'Continuous optimisation', lead: 'Re-tunes week on week, closing the gap between actual and target outcomes.' },
+          ] },
+        ],
+      },
+      {
+        id: 'why-it-works',
+        eyebrow: 'Why it works',
+        heading: 'Built around how habits actually form.',
+        blocks: [
+          { type: 'p', text: 'Reveals uses the psychological triggers behind every habit-forming product. Nir Eyal documents them in Hooked; his framework is evidence for why they work, not the source of them.' },
+          { type: 'quote', text: 'A habit is when not doing an action causes a bit of pain.', source: 'Nir Eyal, Hooked', url: 'https://www.amazon.co.uk/Hooked-How-Build-Habit-Forming-Products/dp/1591847788' },
+          { type: 'points', items: [
+            { label: 'Trigger', title: 'External becomes internal', text: 'A new pick drops at the same time every weekday. A push notification starts it; over time the habit is checking Reveals at 17:00, not answering a reminder.' },
+            { label: 'Action', title: 'Zero barrier to entry', text: 'Free to play, no deposit, no odds to understand. One tap to reveal.' },
+            { label: 'Variable reward', title: 'You don\'t know who you\'re getting', text: 'A rare player feels like winning the lottery. That unpredictability drives re-engagement in every habit-forming product.' },
+            { label: 'Scarcity', title: 'Miss it and it is gone', text: 'Each Reveal lasts 24 hours. Users return not just out of habit, but because not returning has a cost.' },
+            { label: 'Investment', title: 'Anticipation compounds across the week', text: 'Users build a squad over five days. The more picks they hold, the more they care about the weekend, and the surer they are to return on Monday.' },
+          ] },
+        ],
+      },
+      {
+        id: 'user-experience',
+        eyebrow: 'User experience',
+        heading: 'Designed to feel like a game, not a betting product.',
+        blocks: [
+          { type: 'p', text: 'From the reveal animation to the card design and the reward moments after a weekend result, the aim was something instantly familiar to anyone who has opened a pack in a mobile game, while staying native to sport.' },
+          { type: 'p', text: 'The reveal is built to feel like unpacking a collectible. For anyone who grew up opening FIFA Ultimate Team packs, the mental model is instant: anticipation, and not knowing what you will get.' },
+          { type: 'video', src: '/videos/reveals.webm', height: 480, crop: { frameW: 1280, x: 486, y: 64, w: 308, h: 648, radius: 52 }, alt: 'The Reveals pack-opening animation' },
+          { type: 'caption', text: 'The reveal animation.' },
+          { type: 'img', src: '/images/reveals/reveals_3.png', alt: 'Reveals card designs', maxWidth: 640, zoom: false },
+        ],
+      },
+      {
+        id: 'launch',
+        eyebrow: 'Launch',
+        heading: 'Early signals and a World Cup window.',
+        blocks: [
+          {
+            type: 'flow',
+            steps: [
+              { title: 'Research and concept', text: 'Q4 2025 · Mobile gaming mechanics' },
+              { title: 'Mechanics and design', text: 'Q4 2025 · Rewards, daily cadence' },
+              { title: 'AI layer and build', text: 'Q4 2025–Q1 2026 · Gemini Pro loop' },
+              { title: 'First operator', text: 'Q1 2026 · Live', highlight: true },
+            ],
+          },
+          { type: 'p', text: 'With the first operator live, early results are promising. The clearest signal is activity spiking just before each weekday\'s Reveal drops: the anticipation the habit loop was designed to create. Daily logins are trending upward.' },
+          { type: 'p', text: 'Two more operators go live for the FIFA World Cup, the highest-traffic window in the sports calendar. We will keep tuning the habit loop and the AI model to each operator\'s KPI targets as volume grows.' },
+        ],
+      },
+      {
+        id: 'learnings',
+        eyebrow: 'Reflection',
+        heading: 'What I would carry into the next build.',
+        blocks: [
+          { type: 'points', items: [
+            { title: 'Prototype earlier', text: 'Internal buy-in was harder than the build. Pack-opening for football predictions is easier to show than describe; something visual sooner would have shortened approval.' },
+            { title: 'Cross-industry research compounds', text: 'The idea came from mobile gaming, TCG mechanics and Hooked. The biggest insights were borrowed, not invented.' },
+            { title: 'Commercial intelligence from day one', text: 'Building the AI loop as a core layer put the commercial model in the design from the start. Early KPI guardrails cost far less than retrofitting them.' },
+            { title: 'Speed to something real', text: 'Idea to delivered product in under three months. The first operator taught more than months of internal review would have.' },
+          ] },
+        ],
+      },
+    ],
+
     prevProject: { slug: 'pickem', title: "Pick'em" },
     nextProject: { slug: 'predict-6', title: 'Predict 6' },
   },
@@ -716,6 +1108,7 @@ const projects = [
     hideFloatingTOC: true,
     sectionGap: 100,
     title: 'Predict 6',
+    heroTitle: 'Predict 6: a free-to-play weekly jackpot for any operator',
     description: "Driving mass-market acquisition through the 'Dream Outcome' and zero-friction weekly score prediction.",
     category: ['B2B', 'Zero-to-One'],
     season: 'Q1 2026',
@@ -723,6 +1116,7 @@ const projects = [
     featured: false,
     gradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
     cardImage: '/images/predict6/predict6-thumb3.png',
+    heroCover: '/images/predict6/predict6-thumb2.png',
 
     // ── Slug page fields ─────────────────────────────────────────────────────
     tags: ['B2B', 'Acquisition', '2025'],
@@ -738,11 +1132,13 @@ const projects = [
 
     tldrBullets: [],
 
-    heroDescription: "A free-to-play weekly score predictor built to acquire users by offering a £250,000+ jackpot. Driving mass-market acquisition through the 'Dream Outcome' and zero-friction weekly score prediction.",
+    heroDescription: "A free-to-play weekly score predictor with a £250,000+ jackpot, built to drive mass-market acquisition through the 'Dream Outcome' and zero-friction play.",
 
     impactStats: [
-      { value: '?', label: 'Weekly Active User increase' },
+      { value: '£250K+', label: 'Weekly jackpot' },
       { value: '2 Months', label: 'Concept to delivered' },
+      { value: '3', label: 'Operators lined up' },
+      { value: '<1 min', label: 'To play' },
     ],
 
     opportunitySection: {
@@ -822,6 +1218,81 @@ const projects = [
 
     tools: ['Figma', 'Linear', 'Notion', 'Miro'],
 
+    // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
+    articleSections: [
+      {
+        id: 'opportunity',
+        eyebrow: 'Opportunity',
+        heading: 'The biggest sportsbooks had free-to-play. Everyone else didn\'t.',
+        blocks: [
+          { type: 'p', text: 'Sportsbooks lose potential users at registration. Deposit bonuses only work on people already willing to pay, so the hesitant majority never get past the deposit screen. Operators spend heavily to acquire curious users, then lose them before capturing any value.' },
+          { type: 'p', text: 'Large operators had already proven the fix: a free-to-play jackpot game builds big, loyal weekly audiences. Our operators had no way to offer one without depending on a third party.' },
+          { type: 'gallery', height: 150, gap: 12, radius: 14, framed: true, images: ['/images/predict6/sky6.jpg', '/images/predict6/livescore6.png', '/images/predict6/uel_6.jpg', '/images/predict6/goal_6.jpg'], alts: ['Sky Super 6', 'LiveScore 6', 'UEFA Europa League predictor', 'A 6 Goals predictor'] },
+          { type: 'caption', text: 'Free-to-play score predictors from large B2C operators.' },
+          { type: 'statement', text: 'How might we give every operator a free-to-play jackpot game they own, without a third party?' },
+        ],
+      },
+      {
+        id: 'the-product',
+        eyebrow: 'The product',
+        heading: 'Simple enough to complete in under a minute.',
+        blocks: [
+          { type: 'p', text: 'Remove every reason not to play. No odds, no deposit, no expertise. One question: what will the score be?' },
+          {
+            type: 'flow',
+            steps: [
+              { who: 'Each week', title: 'Six matches', text: 'Premier League fixtures' },
+              { who: 'Before kick-off', title: 'Predict the scores', text: 'Exact score for each' },
+              { who: 'After submitting', title: 'Personal offers', text: 'Recommended games and offers' },
+              { who: 'Full time', title: 'Six correct wins', text: '£250,000 jackpot', highlight: true },
+            ],
+          },
+          { type: 'gallery', height: 460, gap: 16, radius: 20, images: ['/images/predict6/p6_1.png', '/images/predict6/p6_2.png'], alts: ['Predict 6: choosing scores', 'Predict 6: submitted predictions'] },
+          { type: 'points', items: [
+            { title: 'A fixed weekly cycle', text: 'Six Premier League matches, exact scores, submitted before kick-off. The £250,000 jackpot is designed to be newsworthy and shareable. The simplicity is the product.' },
+            { title: 'The upsell is an enhancement, not a gate', text: 'Recommended casino games and offers appear after submission, based on the user\'s profile. Earn trust first, convert second.' },
+            { title: 'Built to be owned', text: 'A white-label B2B product. Operators get a proven acquisition mechanic they can brand, configure and launch without building it or relying on a third party.' },
+          ] },
+        ],
+      },
+      {
+        id: 'launch',
+        eyebrow: 'Launch',
+        heading: 'Three operators lined up for the new season.',
+        blocks: [
+          {
+            type: 'flow',
+            steps: [
+              { title: 'Research', text: 'Sky Super 6, BetVictor 6 Goals' },
+              { title: 'Design', text: 'Mechanic, rewards, upsell funnel' },
+              { title: 'Build', text: 'Product, jackpot underwriting, tiers' },
+              { title: 'Launch', text: 'Three operators, new season', highlight: true },
+            ],
+          },
+          { type: 'p', text: 'Predict 6 goes live with three operators at the start of the Premier League season, the natural moment for a game built on weekly fixtures. The season gives a sustained window to see how it performs with real audiences.' },
+          { type: 'p', text: 'Tracking is in place from day one:' },
+          { type: 'points', columns: true, cols: 4, items: [
+            { title: 'Weekly active users', text: 'Is the audience growing?' },
+            { title: 'Submission rate', text: 'Do visitors complete a slip?' },
+            { title: 'Upsell conversion', text: 'Do players take an offer?' },
+            { title: 'Season retention', text: 'Do they come back each week?' },
+          ] },
+        ],
+      },
+      {
+        id: 'learnings',
+        eyebrow: 'Reflection',
+        heading: 'What I would carry into the next build.',
+        blocks: [
+          { type: 'points', items: [
+            { title: 'Simplicity is the hardest design problem', text: 'Every extra step is a reason not to play. Getting to under a minute meant removing things that felt useful but added friction.' },
+            { title: 'Sequence the upsell', text: 'A deposit prompt before players had tried the game would have killed conversion. After submission, with skin in the game, it felt natural. The order matters as much as the offer.' },
+            { title: 'Borrow what B2C has proven', text: 'Sky and BetVictor had already shown what works. Packaging proven B2C mechanics for B2B is a repeatable product strategy.' },
+          ] },
+        ],
+      },
+    ],
+
     prevProject: { slug: 'reveals', title: 'Reveals' },
     nextProject: { slug: 'sigap-reporting', title: 'SIGAP Reporting' },
   },
@@ -833,6 +1304,7 @@ const projects = [
     hideHeroBanner: true,
     hideFloatingTOC: true,
     title: 'SIGAP Reporting',
+    heroTitle: "SIGAP Reporting: automated compliance for Brazil's betting deadline",
     description: 'Automated regulatory reporting bridge for Brazil\'s 2025 betting compliance deadline.',
     category: ['B2B', 'Compliance'],
     season: 'Q4 2024',
@@ -852,11 +1324,12 @@ const projects = [
 
     tldrBullets: [],
 
-    heroDescription: "An automated 24/7 regulatory reporting bridge built to achieve 100% daily submission acceptance for Brazil's 2025 betting compliance deadline.",
+    heroDescription: "An automated 24/7 regulatory reporting bridge that achieved 100% daily submission acceptance for Brazil's 2025 betting compliance deadline.",
 
     impactStats: [
       { value: '0', label: 'Compliance failures' },
       { value: '4 Months', label: 'Concept to live' },
+      { value: '100%', label: 'Daily submissions accepted' },
     ],
 
     opportunitySection: {
@@ -938,6 +1411,82 @@ const projects = [
     ],
 
     tools: ['Python', 'Linear', 'Notion', 'Confluence', 'JSON/XML', 'SIGAP API'],
+
+    // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
+    articleSections: [
+      {
+        id: 'scope',
+        eyebrow: 'Scope',
+        heading: 'Brazil\'s market had scale but no compliance infrastructure.',
+        blocks: [
+          { type: 'p', text: 'Before 2025, Brazil\'s betting market operated in a legal grey area. Billions in tax revenue went to offshore operators, problem gamblers moved freely between platforms, and there was no standard way to detect financial crime.' },
+          { type: 'p', text: 'The 2025 regulatory deadline forced the issue. Operators who could not show full compliance with the SPA risked losing their licence. I led product and technical delivery of the SIGAP integration: an automated reporting pipeline that made compliance routine rather than a recurring burden.' },
+          { type: 'statement', text: 'How do you guarantee first-attempt acceptance by the SIGAP validator, at scale, every day, without manual intervention?' },
+        ],
+      },
+      {
+        id: 'the-solution',
+        eyebrow: 'The solution',
+        heading: 'A fully automated compliance pipeline.',
+        blocks: [
+          { type: 'p', text: 'Nothing leaves the operator\'s server until it has been reconciled, and every submission is watched until SIGAP accepts it.' },
+          {
+            type: 'flow',
+            steps: [
+              { title: 'Operator data', text: 'Balances, bets, payouts' },
+              { title: 'Reconciliation', text: 'Audited before sending', highlight: true },
+              { title: 'Transmission', text: 'Secure JSON/XML, 24/7' },
+              { title: 'SIGAP validator', text: 'Data Transmission Engine' },
+              { title: 'Monitoring', text: 'Instant alert on rejection' },
+            ],
+          },
+          { type: 'points', columns: true, cols: 2, items: [
+            { title: 'Pre-submission reconciliation', text: 'Every player balance, bet and payout is audited before a file is sent. Nothing transmits until the data is clean.' },
+            { title: '24/7 reporting cycle', text: 'Secure transmission into SIGAP, with a real-time loop that tracks acceptance and alerts on any rejection.' },
+            { title: 'Built for Brazilian scale', text: 'Stress tested at simulated daily record volumes, so the engine would not throttle once the deadline hit.' },
+            { title: 'Full PIX audit trail', text: 'Every transaction is traced against the PIX audit trail regulators require, from wager to payout.' },
+          ] },
+        ],
+      },
+      {
+        id: 'delivery',
+        eyebrow: 'Delivery',
+        heading: 'Four months against a fixed government deadline.',
+        blocks: [
+          {
+            type: 'flow',
+            steps: [
+              { title: 'Scoping', text: 'Jul–Aug 2024 · SPA schema, compliance mapping' },
+              { title: 'Build', text: 'Sep 2024 · Scheduling, reconciliation, API' },
+              { title: 'Stress testing', text: 'Oct 2024 · Full-volume simulation' },
+              { title: 'Live', text: 'Ahead of the deadline', highlight: true },
+            ],
+          },
+          { type: 'p', text: 'Compliance specialists and data engineers worked from the same spec. Schema variants were validated against SIGAP in staging before anything went live.' },
+        ],
+      },
+      {
+        id: 'outcome',
+        eyebrow: 'The outcome',
+        heading: 'Zero compliance incidents.',
+        blocks: [
+          { type: 'p', text: 'The pipeline went live ahead of the regulatory deadline. Daily submissions have been consistently accepted, keeping the operator\'s .bet.br licence in Brazil\'s newly regulated market.' },
+          { type: 'p', text: 'Every transaction has full PIX audit coverage, contributing to Brazil\'s R$9 billion tax revenue pool. Grey-area reporting was replaced by an automated, reconciled service that protects the business long term.' },
+        ],
+      },
+      {
+        id: 'learnings',
+        eyebrow: 'Reflection',
+        heading: 'What I would carry into the next build.',
+        blocks: [
+          { type: 'points', items: [
+            { title: 'Compliance as product', text: 'Treating the deadline as a launch, with a spec, a build and a go-live, was the right model. Compliance fails when it is an afterthought.' },
+            { title: 'Reconcile before you transmit', text: 'First-attempt acceptance depends on the quality of the data going in, not on recovering from errors afterwards.' },
+            { title: 'Cross-discipline ownership', text: 'A PM who can read a schema and understand a legal obligation closes the gap between data engineers and compliance specialists faster.' },
+          ] },
+        ],
+      },
+    ],
 
     prevProject: { slug: 'predict-6', title: 'Predict 6' },
     nextProject: null,

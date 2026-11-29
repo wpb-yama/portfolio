@@ -74,16 +74,23 @@ export default function Navbar() {
 
   const current = menu ? menus[menu]?.items.find((it) => it.href === pathname) ?? null : null;
 
-  if (pathname === "/welcome") return null;
+  // /splendor-bot is embedded in an iframe on the RAG Splendor lab page
+  if (pathname === "/welcome" || pathname === "/splendor-bot") return null;
 
   return (
     <>
+      {/* Desktop: fade band behind the floating pill so scrolled text doesn't show around it */}
+      <div
+        aria-hidden
+        className="hidden md:block fixed top-0 left-0 right-0 h-24 z-40 pointer-events-none transition-opacity duration-300"
+        style={{ background: "linear-gradient(to bottom, var(--paper) 45%, color-mix(in srgb, var(--paper) 0%, transparent))", opacity: scrolled ? 1 : 0 }}
+      />
       <header className="fixed top-4 left-0 right-0 z-50 flex justify-center pointer-events-none">
         {/* Desktop floating pill */}
         <div className="hidden md:block relative pointer-events-auto" onMouseLeave={() => setMenu(null)}>
         <nav
-          className="flex items-center gap-1 px-2 py-2 rounded-full backdrop-blur-md shadow-sm"
-          style={{ background: "color-mix(in srgb, var(--surface) 88%, transparent)", border: "1px solid var(--line)" }}
+          className="flex items-center gap-1 px-2 py-2 rounded-full backdrop-blur-xl shadow-sm"
+          style={{ background: "color-mix(in srgb, var(--surface) 95%, transparent)", border: "1px solid var(--line)" }}
         >
           {navLinks.map(({ href, label }) => {
             const hasMenu = !!menus[href];

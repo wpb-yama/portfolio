@@ -37,11 +37,13 @@ export default function SplendorBotPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll only the message list: scrollIntoView would also scroll the page embedding this iframe
+    const list = listRef.current;
+    list?.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
   async function send(question: string) {
@@ -85,7 +87,8 @@ export default function SplendorBotPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#0f0f0f", color: "#e8e8e8" }}>
+    // -mt-20 cancels the layout's navbar padding (no navbar here; this page is embedded in an iframe)
+    <div className="min-h-screen flex flex-col -mt-20" style={{ background: "#0f0f0f", color: "#e8e8e8" }}>
 
       {/* Header */}
       <header className="flex items-center gap-3 px-6 py-4 border-b border-[#1e1e1e] flex-shrink-0">
@@ -102,7 +105,7 @@ export default function SplendorBotPage() {
       </header>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-5">
+      <div ref={listRef} className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-5">
         {messages.length === 0 && (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center py-20">
             <p className="text-[14px] text-[#444]">Ask a rules question about Splendor</p>
@@ -148,7 +151,6 @@ export default function SplendorBotPage() {
             )}
           </div>
         ))}
-        <div ref={bottomRef} />
       </div>
 
       {/* Input */}

@@ -6,21 +6,28 @@ const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.i
 const INITIAL_COUNT = 3;
 
 export default function LabsList() {
-  const visible = projects.slice(0, INITIAL_COUNT);
-  const hiddenCount = projects.length - INITIAL_COUNT;
 
   return (
     <section style={{ padding: "0.5rem 0 3rem", background: "transparent" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
-        <div className="mb-4">
-          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Labs</h2>
-          <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
-            Experiments, prototypes, and side projects
-          </p>
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Labs</h2>
+            <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
+              Experiments, prototypes, and side projects
+            </p>
+          </div>
+          <Link
+            href="/lab"
+            className="label-mono hover:bg-surface transition-colors"
+            style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, background: "transparent", color: "var(--ink-soft)", textDecoration: "none" }}
+          >
+            Open Labs ({projects.length}) →
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visible.map((p) => (
+        <div className="labs-carousel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {projects.slice(0, INITIAL_COUNT).map((p) => (
             <Link key={p.slug} href={`/lab/${p.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
               <div className="proj-media" style={{ aspectRatio: "16 / 10", ...(p.video ? { background: "#f4f1ea" } : {}) }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,17 +51,6 @@ export default function LabsList() {
           ))}
         </div>
 
-        {hiddenCount > 0 && (
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 20 }}>
-            <Link
-              href="/lab"
-              className="label-mono hover:bg-surface transition-colors"
-              style={{ border: "1px solid var(--line)", borderRadius: 9999, padding: "10px 22px", background: "transparent", color: "var(--ink-soft)", textDecoration: "none" }}
-            >
-              Open Labs ({projects.length}) →
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   );

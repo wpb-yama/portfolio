@@ -32,7 +32,7 @@
   --ink: #242424;
   --ink-soft: #666666;
   --ink-mute: #8A8A8A;
-  --accent: #1B7A3E;
+  --accent: #C2410C;
   --radius-card: 20px;
 }
 
@@ -261,3 +261,23 @@ html[data-welcome-cursor-active], html[data-welcome-cursor-active] * { cursor: n
 .shooting-star__trail { position: absolute; right: 0; top: -1px; width: clamp(110px, 16vw, 220px); height: 2px; background: linear-gradient(to right, transparent, #ffffffd9); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
 .shooting-star__head { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
 
+
+/* Homepage Labs: horizontal swipe carousel on mobile */
+@media (max-width: 639px) {
+  .labs-carousel {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem 8px;
+    scroll-padding-left: 1.5rem;
+    scrollbar-width: none;
+  }
+  .labs-carousel::-webkit-scrollbar { display: none; }
+  .labs-carousel > .proj-card {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    height: auto !important;
+  }
+}

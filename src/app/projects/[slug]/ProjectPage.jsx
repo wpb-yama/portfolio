@@ -525,7 +525,8 @@ export default function ProjectPage() {
   if (!project) { notFound(); return null; }
 
   const isMobile = useIsMobile();
-  if (project.slug === 'casino-rebuild' || project.slug === 'sportsbook-rebuild') return <CaseStudyLayout project={project} />;
+  // Projects written in the case-study format (articleSections) use the shared layout.
+  if (project.articleSections?.length) return <CaseStudyLayout project={project} />;
 
   const tldrBullets = project.tldrBullets ?? [];
 
@@ -555,7 +556,7 @@ export default function ProjectPage() {
   const sLabel = { fontFamily: 'var(--font-mono)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-mute)' };
 
   return (
-    <div className="paper-shell theme-paper min-h-screen -mt-20 pt-24" style={{ overflowX: 'hidden', '--accent': project.accent ?? '#1B7A3E' }}>
+    <div className="paper-shell theme-paper min-h-screen -mt-20 pt-24" style={{ overflowX: 'hidden', '--accent': project.accent ?? '#C2410C' }}>
       <ArticleTOC items={tocItems} backHref="/projects" backLabel="Projects" />
 
       {/* ── Hero + header ─────────────────────────────────────────────────── */}

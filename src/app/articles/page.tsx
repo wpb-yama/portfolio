@@ -33,7 +33,7 @@ export default function ArticlesPage() {
                 className="block"
                 style={{ padding: "28px 0", borderBottom: "1px solid var(--rule, rgba(128,128,128,0.25))" }}
               >
-                <div className="flex items-center gap-2 label-mono" style={{ fontSize: 10, marginBottom: 12 }}>
+                <div className="flex items-center gap-2" style={{ fontSize: 13, color: "var(--ink-mute)", marginBottom: 12 }}>
                   <span style={{ width: 22, height: 22, borderRadius: "50%", overflow: "hidden", display: "inline-block", flexShrink: 0 }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ width: "100%", height: "100%", objectFit: "cover" }} />

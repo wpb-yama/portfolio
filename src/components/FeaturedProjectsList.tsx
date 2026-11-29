@@ -75,11 +75,20 @@ export default function FeaturedProjectsList() {
   return (
     <section style={{ padding: "3rem 0" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
-        <div className="mb-5">
-          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Featured Projects</h2>
-          <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
-            A selection of product work
-          </p>
+        <div className="mb-5 flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Featured Projects</h2>
+            <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
+              A selection of product work
+            </p>
+          </div>
+          <Link
+            href="/projects"
+            className="label-mono"
+            style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
+          >
+            Open Projects ({(projects as Project[]).length}) →
+          </Link>
         </div>
 
         <div className="proj-grid proj-grid--3">
@@ -135,15 +144,6 @@ export default function FeaturedProjectsList() {
           ))}
         </div>
 
-        <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
-          <Link
-            href="/projects"
-            className="label-mono"
-            style={{ border: "1px solid var(--line)", borderRadius: 9999, padding: "10px 22px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
-          >
-            Open Projects ({(projects as Project[]).length}) →
-          </Link>
-        </div>
       </div>
     </section>
   );
