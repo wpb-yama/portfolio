@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { labItems } from "@/data/labs";
 
-const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, date: l.date, summary: l.description, tag: l.tag }));
+const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, video: (l as { video?: string }).video, date: l.date, summary: l.description, tag: l.tag }));
 
 const INITIAL_COUNT = 3;
 
@@ -22,9 +22,13 @@ export default function LabsList() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {visible.map((p) => (
             <Link key={p.slug} href={`/lab/${p.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
-              <div className="proj-media" style={{ aspectRatio: "16 / 10" }}>
+              <div className="proj-media" style={{ aspectRatio: "16 / 10", ...(p.video ? { background: "#f4f1ea" } : {}) }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.image} alt="" />
+                {p.video ? (
+                  <video src={p.video} poster={p.image} autoPlay loop muted playsInline preload="auto" className="lab-vid" />
+                ) : (
+                  <img src={p.image} alt="" />
+                )}
                 <span className="proj-cta">View lab</span>
               </div>
               <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>

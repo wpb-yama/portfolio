@@ -90,7 +90,8 @@ export default function SitePet() {
       const target = surfaceAt(x + W / 2);
       if (y > target + 1) {
         // hop up onto a card that has scrolled up into him
-        y += (target - y) * Math.min(1, dt * 9);
+        // snap so he never sinks into the card as it scrolls up
+        y = target;
         vy = 0;
       } else if (y < target - 1) {
         vy += 1800 * dt; // fall

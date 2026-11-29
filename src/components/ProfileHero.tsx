@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ROLES = ["Product Leader", "Strategist", "AI Builder", "Growth Lead"];
 
@@ -8,6 +8,17 @@ const ROLES = ["Product Leader", "Strategist", "AI Builder", "Growth Lead"];
 export default function ProfileHero() {
   const [i, setI] = useState(0);
   const [cartoon, setCartoon] = useState(false);
+  const [zap, setZap] = useState(0); // bumps on every toggle to replay the burst
+  const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (swapTimer.current) clearTimeout(swapTimer.current); }, []);
+  const toggle = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { setCartoon((c) => !c); return; }
+    setZap((z) => z + 1);
+    if (swapTimer.current) clearTimeout(swapTimer.current);
+    // swap the picture while the avatar is edge-on mid-flip
+    swapTimer.current = setTimeout(() => setCartoon((c) => !c), 290);
+  };
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
     return () => clearInterval(t);
@@ -22,20 +33,32 @@ export default function ProfileHero() {
         </div>
 
         <div className="ph-row">
-          <div className="ph-avatar">
+          <div className="ph-av">
+          <div className={"ph-avatar" + (zap ? " ph-zapped" : "")} key={"a" + zap}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {cartoon ? (
-              <img src="/sticker-will.png" alt="Will Booth cartoon avatar" style={{ transform: "none", objectPosition: "center", objectFit: "contain", padding: "10%" }} />
-            ) : (
-              <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ position: "absolute", width: "250%", maxWidth: "none", height: "auto", left: "-72%", top: "-179%", objectFit: "initial", objectPosition: "initial", transform: "none" }} />
-            )}
+            <img src="/sticker-will.png" alt="Will Booth cartoon avatar" loading="eager" style={{ position: "absolute", inset: 0, transform: "none", objectPosition: "center", objectFit: "contain", padding: "10%", boxSizing: "border-box", visibility: cartoon ? "visible" : "hidden" }} />
+            <img src="/images/about_carousel/will2.jpg" alt="Will Booth" loading="eager" style={{ position: "absolute", width: "250%", maxWidth: "none", height: "auto", left: "-72%", top: "-179%", objectFit: "initial", objectPosition: "initial", transform: "none", visibility: cartoon ? "hidden" : "visible" }} />
+          </div>
+          {zap > 0 && (
+            <div className="ph-burst" key={"b" + zap} aria-hidden="true">
+              <i className="ph-ring" /><i className="ph-ring r2" />
+              {Array.from({ length: 8 }).map((_, k) => (
+                <svg key={k} className="ph-bolt" viewBox="0 0 24 24" style={{ ["--a" as string]: `${k * 45}deg`, animationDelay: `${(k % 2) * 40}ms` }}>
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7z" fill={k % 2 ? "#ffd23f" : "#ff8a3d"} stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+                </svg>
+              ))}
+              {Array.from({ length: 10 }).map((_, k) => (
+                <b key={k} className="ph-spark" style={{ ["--a" as string]: `${k * 36 + 18}deg`, animationDelay: `${60 + (k % 3) * 45}ms` }} />
+              ))}
+            </div>
+          )}
           </div>
           <button
             type="button"
             className="ph-btn"
             aria-pressed={cartoon}
             aria-label="Toggle cartoon avatar"
-            onClick={() => setCartoon((c) => !c)}
+            onClick={toggle}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
               <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
@@ -61,11 +84,38 @@ export default function ProfileHero() {
       </div>
 
       <style>{`
+        @media (min-width: 768px) { .ph-banner { height: clamp(240px, 29vw, 320px) !important; } }
         .ph-banner { height: clamp(130px, 22vw, 240px); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 24px -12px rgba(0,0,0,.35); }
         .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
         .ph-row { display: flex; align-items: flex-start; justify-content: space-between; margin-top: calc(clamp(34px, 5vw, 52px) * -1); padding: 0 .5rem 0 clamp(14px, 3vw, 44px); }
         .ph-avatar { width: clamp(80px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; background: #e6e4df; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.18); position: relative; z-index: 2; }
         .ph-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 52%; transform: scale(2.3); transform-origin: 30% 52%; display: block; }
+        .ph-av { position: relative; width: clamp(80px, 12vw, 120px); --av: clamp(80px, 12vw, 120px); flex: none; }
+        .ph-av .ph-avatar { width: 100%; }
+        .ph-zapped { animation: ph-flip .66s cubic-bezier(.3,.7,.3,1); }
+        @keyframes ph-flip {
+          0%   { transform: perspective(520px) rotateY(0) scale(1); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+          44%  { transform: perspective(520px) rotateY(90deg) scale(1.12); box-shadow: 0 0 0 6px rgba(255,210,63,.55), 0 0 34px 10px rgba(255,170,40,.75); }
+          46%  { transform: perspective(520px) rotateY(-90deg) scale(1.12); }
+          72%  { transform: perspective(520px) rotateY(-12deg) scale(1.06); box-shadow: 0 0 0 4px rgba(255,210,63,.35), 0 0 22px 6px rgba(255,170,40,.45); }
+          100% { transform: perspective(520px) rotateY(0) scale(1); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+        }
+        .ph-burst { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+        .ph-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ffd23f; opacity: 0; animation: ph-ring .7s ease-out forwards; animation-delay: .24s; }
+        .ph-ring.r2 { border-color: #ff8a3d; border-width: 2px; animation-delay: .34s; }
+        @keyframes ph-ring { 0% { transform: scale(.95); opacity: .95; } 100% { transform: scale(1.9); opacity: 0; } }
+        .ph-bolt { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; opacity: 0; filter: drop-shadow(0 0 4px rgba(255,190,40,.9)); animation: ph-bolt .6s cubic-bezier(.2,.8,.3,1) forwards; animation-delay: .22s; }
+        @keyframes ph-bolt {
+          0%   { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--av) * -.5)) rotate(calc(var(--a) * -1)) scale(.2); }
+          25%  { opacity: 1; }
+          100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--av) * -.98)) rotate(calc(var(--a) * -1 + 40deg)) scale(1.15); }
+        }
+        .ph-spark { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff3b0; box-shadow: 0 0 8px 2px rgba(255,200,60,.9); opacity: 0; animation: ph-spark .65s ease-out forwards; animation-delay: .24s; }
+        @keyframes ph-spark {
+          0%   { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--av) * -.52)) scale(1); }
+          100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--av) * -1.25)) scale(.2); }
+        }
+        @media (prefers-reduced-motion: reduce) { .ph-zapped, .ph-ring, .ph-bolt, .ph-spark { animation: none; } }
         .ph-pill { margin-top: clamp(52px, 8vw, 74px); display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(0,0,0,.25); background: rgba(255,255,255,.6); border-radius: 9999px; padding: 8px 16px; font-weight: 600; font-size: 14px; }
         .ph-pill i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16,185,129,.6); animation: ph-pulse 2s infinite; }
         @keyframes ph-pulse { 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
@@ -75,7 +125,10 @@ export default function ProfileHero() {
         .ph-chip { display: inline-block; margin: 0 .15rem; padding: 2px 6px; border: 1px solid #3b82f6; color: #1a1a1a; }
         .ph-row { justify-content: flex-start; gap: 16px; }
         .ph-btn { margin-top: clamp(40px, 6vw, 62px); width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: transparent; display: grid; place-items: center; cursor: pointer; color: #222; transition: background .2s, color .2s; }
-        .ph-btn:hover, .ph-btn[aria-pressed="true"] { background: #222; color: #fff; }
+        .ph-btn { -webkit-tap-highlight-color: transparent; }
+        .ph-btn[aria-pressed="true"] { background: #222; color: #fff; }
+        @media (hover: hover) { .ph-btn:hover { background: #222; color: #fff; } }
+        .ph-btn:focus:not(:focus-visible) { outline: none; }
         .ph-chip { position: relative; }
         .ph-c { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid #3b82f6; }
         .ph-c.tl { top: -4px; left: -4px; } .ph-c.tr { top: -4px; right: -4px; }

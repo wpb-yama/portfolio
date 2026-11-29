@@ -143,7 +143,7 @@ export default function Navbar() {
 
       {/* Mobile: fixed bar at top, floating pill once scrolled */}
       <div
-        className="md:hidden fixed left-0 right-0 z-[60] transition-all duration-300"
+        className="md:hidden fixed left-0 right-0 z-[80] transition-all duration-300"
         style={{ top: scrolled ? 10 : 0, padding: scrolled ? "0 12px" : 0 }}
       >
         <div

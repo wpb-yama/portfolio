@@ -7,11 +7,16 @@ import { labItems } from "@/data/labs";
 type LabItem = (typeof labItems)[number];
 
 function LabCard({ item }: { item: LabItem }) {
+  const video = (item as { video?: string }).video;
   return (
     <Link href={`/lab/${item.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
       <div className="proj-media" style={{ aspectRatio: "16 / 10" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={item.image} alt="" />
+        {video ? (
+          <video src={video} poster={item.image} autoPlay loop muted playsInline preload="auto" className="lab-vid" />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={item.image} alt="" />
+        )}
         <span className="proj-cta">View lab</span>
       </div>
       <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>

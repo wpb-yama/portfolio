@@ -51,7 +51,7 @@ export default function LatestArticles() {
                       <span style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, color: "var(--ink)" }}>{article.title}</span>
                       <p style={{ fontSize: 13, color: "var(--ink-soft)", margin: "2px 0 0", lineHeight: 1.4 }} className="line-clamp-1">{article.excerpt}</p>
                     </div>
-                    <span className="flex-shrink-0 label-mono" style={{ fontSize: 11 }}>{article.date}</span>
+                    <span className="flex-shrink-0 label-mono hidden md:inline" style={{ fontSize: 11 }}>{article.date}</span>
                   </div>
                 </Link>
               </div>

@@ -8,6 +8,7 @@ export const labItems = [
       "Photos turned into Lego builds from real single parts, assembled as you scroll.",
     accent: "#c4281c",
     image: "/images/labs/lego-builder.png",
+    video: "/videos/brick-builder-duck.mp4",
   },
   {
     slug: "sprite-monsters",
@@ -18,6 +19,7 @@ export const labItems = [
       "Ten pocket-dex monsters built from voxels and sprite-stacked layers.",
     accent: "#d45b35",
     image: "/images/labs/sprite-monsters.png",
+    video: "/videos/sprite-monsters-cogsy.mp4",
   },
   {
     slug: "parlay-pilot",
@@ -28,6 +30,7 @@ export const labItems = [
       "Aviator-style Three.js flyer, reskinned for sportsbook.",
     accent: "#1f6fb2",
     image: "/images/labs/parlay-pilot.png",
+    video: "/videos/parlay-pilot-plane.mp4",
   },
   {
     slug: "chicken-road",
