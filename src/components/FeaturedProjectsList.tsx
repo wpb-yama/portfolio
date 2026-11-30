@@ -1,8 +1,10 @@
 import Link from "next/link";
 import projects from "@/data/projects";
+import Arrow from "@/components/Arrow";
 
 // Card media (video/image) per project slug
 const media: Record<string, string> = {
+  "social-proofing-the-casino": "/images/social-proofing/hero.jpg",
   "casino-rebuild": "/images/casino-rebuild/zeus_bass.jpg",
   "sportsbook-rebuild": "/images/sportsbook/messi_ronaldo.jpg",
   // Video kept for later use: "/videos/pickem-1.webm"
@@ -12,6 +14,11 @@ const media: Record<string, string> = {
 
 // Short card-sized stats (full versions live on each project page)
 const stats: Record<string, { value: string; label: string }[]> = {
+  "social-proofing-the-casino": [
+    { value: "2", label: "New widgets" },
+    { value: "1 tap", label: "Win to game" },
+    { value: "GTM", label: "Tracking live" },
+  ],
   "casino-rebuild": [
     { value: "1 mo", label: "Brief to Live" },
     { value: "8", label: "New widgets" },
@@ -36,6 +43,7 @@ const stats: Record<string, { value: string; label: string }[]> = {
 
 // Card-specific descriptions (project data keeps the longer versions)
 const descriptions: Record<string, string> = {
+  "social-proofing-the-casino": "Live and biggest wins that drive players into play",
   "casino-rebuild": "A B2B casino rebuilt end to end in one month",
   "sportsbook-rebuild": "A B2B sportsbook rebuilt in one month",
   pickem: "A B2B 'More or Less' player props sportsbook",
@@ -87,7 +95,7 @@ export default function FeaturedProjectsList() {
             className="label-mono"
             style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
           >
-            Open Projects ({(projects as Project[]).length}) →
+            Projects ({(projects as Project[]).length}) <Arrow />
           </Link>
         </div>
 
@@ -107,7 +115,6 @@ export default function FeaturedProjectsList() {
                 <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 400, lineHeight: 1.1, margin: 0 }}>
                   {p.title}
                 </h3>
-                <span className="proj-tag">{p.category?.[0] ?? "Project"}</span>
               </div>
               <p className="proj-desc" style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-soft)", margin: "8px 0 0" }}>
                 {descriptions[p.slug] ?? p.description}
@@ -127,8 +134,6 @@ export default function FeaturedProjectsList() {
                   <dl className="proj-meta">
                     <dt>Role</dt>
                     <dd>{p.role ?? "Product Manager"}</dd>
-                    <dt>Focus</dt>
-                    <dd>{(p.category ?? []).join(", ")}</dd>
                     <dt>Timeframe</dt>
                     <dd>{[p.season ?? p.dateRange, p.duration].filter(Boolean).join(" · ")}</dd>
                     {p.heroAward && (

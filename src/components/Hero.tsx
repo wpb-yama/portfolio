@@ -1,3 +1,4 @@
+import Arrow from "@/components/Arrow";
 "use client";
 
 export default function Hero() {
@@ -131,7 +132,7 @@ export default function Hero() {
                   whiteSpace: "nowrap",
                 }}
               >
-                Get in touch <span style={{ fontSize: 13 }}>→</span>
+                Get in touch <Arrow />
               </a>
             </div>
           </div>

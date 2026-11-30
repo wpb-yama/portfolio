@@ -1,5 +1,16 @@
 export const labItems = [
   {
+    slug: "shinkansen",
+    date: "November 2026",
+    title: "Shinkansen",
+    tag: "Film · Papercraft",
+    description:
+      "A paper bullet train from Tokyo to Hakata, with landmarks folding up as it passes.",
+    accent: "#1d4e9e",
+    image: "/images/labs/shinkansen.jpg",
+    video: "/videos/shinkansen-card.mp4",
+  },
+  {
     slug: "lego-builder",
     date: "November 2026",
     title: "Brick Builder",

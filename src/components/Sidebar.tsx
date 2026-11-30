@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Arrow from "@/components/Arrow";
 
 const EMAIL = "wpb665@gmail.com";
 
@@ -112,7 +113,7 @@ export default function Sidebar() {
                   <span>
                     {String(i + 1).padStart(2, "0")}. {label}
                   </span>
-                  <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               );
             })}

@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Chars, HeroBuildLayer, useHeroBuild } from "@/components/HeroBuild";
 
 const ROLES = ["Product Leader", "Strategist", "AI Builder", "Growth Lead"];
+const TAGLINE = "Leading with AI. Building products people love.";
 
 /** Profile-style hero: banner, overlapping avatar, availability pill, rotating role line. */
 export default function ProfileHero() {
@@ -19,21 +21,33 @@ export default function ProfileHero() {
     // swap the picture while the avatar is edge-on mid-flip
     swapTimer.current = setTimeout(() => setCartoon((c) => !c), 290);
   };
+  // The intro animation (HeroBuild) assembles the hero on load; roles start rotating when it "adds rotation".
+  const sectionRef = useRef<HTMLElement>(null);
+  const [rolesOn, setRolesOn] = useState(false);
+  useHeroBuild(sectionRef, () => setRolesOn(true));
   useEffect(() => {
+    if (!rolesOn) return;
     const t = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
     return () => clearInterval(t);
-  }, []);
+  }, [rolesOn]);
 
   return (
-    <section style={{ padding: "1rem 0 0" }}>
+    <section ref={sectionRef} style={{ padding: "1rem 0 0", position: "relative" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
-        <div className="ph-banner">
+        <div className="ph-banner" data-hb="banner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/hero-banner.jpg" alt="" />
+          {/* Empty image frame the intro cursor drops the banner into (only shown during the intro) */}
+          <div className="hb-ph" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="M21 15l-3.1-3.1a2 2 0 00-2.8 0L6 21" />
+            </svg>
+            <span>Drop image here</span>
+          </div>
         </div>
 
         <div className="ph-row">
-          <div className="ph-av">
+          <div className="ph-av" data-hb="av">
           <div className={"ph-avatar" + (zap ? " ph-zapped" : "")} key={"a" + zap}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/sticker-will.png" alt="Will Booth cartoon avatar" loading="eager" style={{ position: "absolute", inset: 0, transform: "none", objectPosition: "center", objectFit: "contain", padding: "10%", boxSizing: "border-box", visibility: cartoon ? "visible" : "hidden" }} />
@@ -56,6 +70,7 @@ export default function ProfileHero() {
           <button
             type="button"
             className="ph-btn"
+            data-hb="btn"
             aria-pressed={cartoon}
             aria-label="Toggle cartoon avatar"
             onClick={toggle}
@@ -66,22 +81,31 @@ export default function ProfileHero() {
           </button>
         </div>
 
-        <h1 className="ph-name">
-          Will Booth
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-label="Verified">
+        <h1 className="ph-name" data-hb="name">
+          <span><Chars text="Will Booth" /></span>
+          <svg data-hb="badge" width="22" height="22" viewBox="0 0 24 24" aria-label="Verified">
             <path fill="#1d9bf0" d="M12 1l2.6 2 3.3-.2 1.2 3 3 1.2-.2 3.3L23 12l-2.1 2.6.2 3.3-3 1.2-1.2 3-3.3-.2L12 23l-2.6-2.1-3.3.2-1.2-3-3-1.2.2-3.3L1 12l2.1-2.6-.2-3.3 3-1.2 1.2-3 3.3.2z" />
             <path fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" d="M7.5 12.3l3 3 6-6.3" />
           </svg>
         </h1>
-        <p className="ph-role">
-          I&apos;m a <span className="ph-chip">
-            Senior Product Manager
+        <p className="ph-role" data-hb="role">
+          <Chars text="I'm a " />
+          <span className="ph-chip" data-hb="chip">
+            <Chars text="Senior Product Manager" />
             <i className="ph-c tl" /><i className="ph-c tr" /><i className="ph-c bl" /><i className="ph-c br" />
           </span>
-          &amp; <b key={i} className="ph-swap">{ROLES[i]}</b>
+          <Chars text="& " />
+          {/* split into letters only until the intro hands over to the rotation */}
+          <b key={i} className="ph-swap" data-hb="spin">{rolesOn ? ROLES[i] : <Chars text={ROLES[0]} />}</b>
         </p>
-        <p className="ph-tag">Leading with AI. Building products people love.</p>
+        <p className="ph-tag" data-hb="tag">
+          {TAGLINE.split(" ").map((w, k) => (
+            <Fragment key={k}>{k > 0 && " "}<span className="hb-w">{w}</span></Fragment>
+          ))}
+        </p>
       </div>
+
+      <HeroBuildLayer />
 
       <style>{`
         @media (min-width: 768px) { .ph-banner { height: clamp(240px, 29vw, 320px) !important; } }

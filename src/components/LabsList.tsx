@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { labItems } from "@/data/labs";
+import Arrow from "@/components/Arrow";
 
 const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, video: (l as { video?: string }).video, date: l.date, summary: l.description, tag: l.tag }));
 
@@ -22,7 +23,7 @@ export default function LabsList() {
             className="label-mono hover:bg-surface transition-colors"
             style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, background: "transparent", color: "var(--ink-soft)", textDecoration: "none" }}
           >
-            Open Labs ({projects.length}) →
+            Labs ({projects.length}) <Arrow />
           </Link>
         </div>
 
@@ -39,7 +40,6 @@ export default function LabsList() {
                 <span className="proj-cta">View lab</span>
               </div>
               <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>
-                <span className="proj-tag" style={{ alignSelf: "flex-start", marginBottom: 10, fontSize: 10 }}>{p.tag}</span>
                 <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 6px" }}>
                   {p.title}
                 </h3>

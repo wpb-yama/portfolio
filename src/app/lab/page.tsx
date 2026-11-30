@@ -20,7 +20,6 @@ function LabCard({ item }: { item: LabItem }) {
         <span className="proj-cta">View lab</span>
       </div>
       <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>
-        <span className="proj-tag" style={{ alignSelf: "flex-start", marginBottom: 10, fontSize: 10 }}>{item.tag}</span>
         <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--ink)", lineHeight: 1.25, margin: "0 0 6px" }}>
           {item.title}
         </h2>

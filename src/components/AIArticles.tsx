@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import articles from "@/data/articles";
 import { thumbnailMap, categoryStyles } from "@/components/ArticleCard";
+import Arrow from "@/components/Arrow";
 
 const AI_SLUGS = ["claude-job-finder", "autodream"];
 
@@ -84,7 +85,7 @@ export default function AIArticles() {
           href="/articles"
           className="inline-flex items-center gap-1 text-sm font-medium text-[#E05A3A] hover:text-[#C0391A] transition-colors"
         >
-          Read more articles ↗
+          Read more articles <Arrow dir="up-right" />
         </Link>
 
     </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Arrow from "@/components/Arrow";
 
 // "Next up" banner shown at the end of project, article and lab pages.
 export default function NextUp({
@@ -49,7 +50,7 @@ export default function NextUp({
           whiteSpace: "nowrap",
         }}
       >
-        {cta} →
+        {cta} <Arrow />
       </span>
     </Link>
   );

@@ -21,7 +21,7 @@ const lab = {
     label: "Open the lobby",
     note: "Concept · opens in a new tab",
     alt: "The Netflix Casino lobby, with Aviator as the featured game",
-    secondary: { href: "/lab/netflix-casino/mines.html", label: "Or play the Mines game ↗" },
+    secondary: { href: "/lab/netflix-casino/mines.html", label: "Or play the Mines game" },
   },
   heroDescription:
     "A proof-of-concept lobby redesign that borrows Netflix's playbook: content discovery, personalisation, a parallax hero, and a playable Mines game.",

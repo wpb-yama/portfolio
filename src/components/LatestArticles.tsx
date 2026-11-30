@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import articles from "@/data/articles";
 import { categoryStyles, thumbnailMap } from "@/components/ArticleCard";
+import Arrow from "@/components/Arrow";
 
 function parseDate(dateStr: string): Date {
   const parts = dateStr.trim().split(" ");
@@ -34,7 +35,7 @@ export default function LatestArticles() {
             className="label-mono hover:bg-surface transition-colors"
             style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
           >
-            Open Articles ({total}) →
+            Articles ({total}) <Arrow />
           </Link>
         </div>
 

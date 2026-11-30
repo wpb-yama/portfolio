@@ -1,6 +1,149 @@
 const projects = [
   {
     // ── Bento grid fields ────────────────────────────────────────────────────
+    slug: 'social-proofing-the-casino',
+    accent: '#A16207',
+    hideFloatingTOC: true,
+    hideHeroGrid: true,
+    hideHeroBanner: true,
+    sectionGap: 100,
+    title: 'Social Proofing the Casino',
+    description: 'Two lobby widgets, Recent Winners and Major Winners, that show real wins as they happen and take players from a win straight into the same game.',
+    heroTitle: 'Social Proofing the Casino: Recent Winners and Major Winners',
+    category: ['B2B', 'AI'],
+    season: 'November 2026',
+    featured: true,
+    gradient: 'linear-gradient(135deg, #a16207 0%, #422006 100%)',
+    cardImage: '/images/social-proofing/hero.jpg',
+    heroAlt: 'Recent Winners and Major Winners in the mobile casino lobby',
+
+    // ── Slug page fields ─────────────────────────────────────────────────────
+    tags: ['B2B', 'AI', 'Casino', '2026'],
+    heroImage: null,
+    heroImages: [],
+    heroImagesFit: [],
+    polaroidImages: [],
+    images: [],
+    beforeAfterImages: [],
+
+    heroDescription: 'Two widgets from the Casino Rebuild that show players real wins as they happen, then take them from a win straight into the same game.',
+    impactStats: [],
+
+    sections: [],
+    hideRoleWidget: true,
+    facts: [
+      ['Role', 'Senior Product Owner'],
+      ['Timeline', 'November 2026'],
+      ['Models', 'Claude Code'],
+      ['Team', 'Designer · Developer · PO'],
+    ],
+
+    articleSections: [
+      {
+        id: 'the-problem',
+        eyebrow: 'Problem',
+        heading: 'A lobby with no sign that anyone was winning.',
+        blocks: [
+          { type: 'problems', items: [
+            { title: 'No proof of real wins', text: 'Players could not see that anyone else was playing, let alone winning. The lobby gave them nothing to believe in.' },
+            { title: 'The lobby felt static', text: 'Rows of game tiles that never changed. Nothing moved, so there was little reason to keep scrolling.' },
+            { title: 'Trust is hardest to earn where it matters most', text: 'Brands in grey and black markets need extra validation that the games are real and that people do win.' },
+            { title: 'Interest ended at the tile', text: 'Even when a game caught a player’s eye, there was nothing linking that moment to playing it.' },
+          ] },
+          { type: 'statement', text: 'How might we show players that real people are playing and winning, and turn that proof into play?' },
+          { type: 'p', text: 'Both widgets were built as part of the **Casino Rebuild**, with a designer, a developer working with Claude Code, and me as Product Owner. Each one answers a different question: what is happening right now, and what are the biggest wins?' },
+        ],
+      },
+      {
+        id: 'recent-winners',
+        eyebrow: 'Recent Winners',
+        heading: 'Every win builds trust.',
+        blocks: [
+          { type: 'p', text: 'A live carousel of real wins streams across the lobby, giving players something to scroll. Tap any win to see the bet behind it, then play the same game in one tap.' },
+          { type: 'video', full: true, src: '/videos/recent-winners-1440p.mp4', mobileSrc: '/videos/recent-winners-720p.mp4', poster: '/images/social-proofing/recent-winners-poster.jpg', alt: 'Recent Winners: a live feed of wins, the bet details sheet and one-tap play' },
+          { type: 'caption', text: 'Recent Winners, from the live feed to the game. Amounts are placeholder data.' },
+          { type: 'h3', text: 'How it works' },
+          { type: 'points', items: [
+            { title: 'Wins stream in, right to left', text: 'A live feed of bets landing across the lobby.' },
+            { title: 'Tap any win to see the bet', text: 'Game, provider, stake, payout and multiplier, in a bet details sheet.' },
+            { title: 'Play the same game in one tap', text: 'From social proof straight into play.' },
+          ] },
+          { type: 'h3', text: 'What operators control' },
+          { type: 'points', items: [
+            { label: 'e.g. $10+', title: 'Win threshold', text: 'Only wins above a set amount appear, so the feed shows wins worth noticing.' },
+            { label: 'Configurable', title: 'Frequency', text: 'Control how often a new win is shown.' },
+            { label: 'Always on', title: 'Player privacy', text: 'Usernames are masked as “Hidden”.' },
+            { label: 'Every win', title: 'One-tap play', text: 'Every win links straight to its game.' },
+          ] },
+        ],
+      },
+      {
+        id: 'major-winners',
+        eyebrow: 'Major Winners',
+        heading: 'Big wins, front and centre.',
+        blocks: [
+          { type: 'p', text: 'One showcase for the biggest wins. The top win leads the lobby with a replay of the spin that landed it, and the rest snap into view as players swipe. From the replay, one tap opens the same game.' },
+          { type: 'video', full: true, src: '/videos/major-winners-1440p.mp4', mobileSrc: '/videos/major-winners-720p.mp4', poster: '/images/social-proofing/major-winners-poster.jpg', alt: 'Major Winners: swiping the biggest wins, watching a replay and opening the game' },
+          { type: 'caption', text: 'Major Winners, from the showcase to the replay to the game. Amounts are placeholder data.' },
+          { type: 'h3', text: 'How it works' },
+          { type: 'points', items: [
+            { title: 'Swipe through the biggest wins', text: 'The top win stays featured; the rest snap into view.' },
+            { title: 'Watch the winning spin', text: 'Replay the session that landed the payout.' },
+            { title: 'Jump into the same game', text: 'One tap from the replay straight into play.' },
+          ] },
+          { type: 'h3', text: 'What operators control' },
+          { type: 'points', items: [
+            { label: 'e.g. €1,000+', title: 'Win threshold', text: 'Only wins above a set amount qualify.' },
+            { label: 'e.g. 7 days', title: 'Time window', text: 'Rank the biggest wins from a set period.' },
+            { label: 'Top win', title: 'Featured win', text: 'The top win leads the lobby, with its replay.' },
+            { label: 'Always on', title: 'Player privacy', text: 'Usernames are masked as ******.' },
+            { label: 'Per brand', title: 'Provider filter', text: 'Hide chosen providers, for example Pragmatic Play.' },
+          ] },
+        ],
+      },
+      {
+        id: 'why-it-works',
+        eyebrow: 'Research',
+        heading: 'Why social proof works.',
+        blocks: [
+          { type: 'p', text: 'Seeing other people act shapes what we do next. The research behind both widgets comes from e-commerce and from gambling venues.' },
+          { type: 'points', columns: true, cols: 2, items: [
+            { stat: '270%', title: 'Higher purchase likelihood', text: 'Products with five reviews against none. Spiegel Research Center, Northwestern University (2017).' },
+            { stat: '+3.55%', title: 'Mobile conversion lift', text: 'From social proof messaging. Fabletics × Taggstar test, via the U.S. Chamber of Commerce.' },
+            { stat: 'More bets', title: 'When others’ wins are visible', text: 'Players shown other players’ wins placed more bets. Rockloff & Dyer (2007), Journal of Gambling Studies.' },
+            { stat: '+12%', title: 'More bets per session', text: 'In venues with 6–10 machines against one; 93,034 players. Sagoe et al. (2018), Frontiers in Psychology.' },
+          ] },
+          { type: 'caption', text: 'Research findings are shown as context, not results from these features. Both gambling studies also report higher player losses alongside the extra play, and Sagoe et al. is correlational.' },
+        ],
+      },
+      {
+        id: 'measuring',
+        eyebrow: 'Measurement',
+        heading: 'Tracking first, results to follow.',
+        blocks: [
+          { type: 'p', text: 'Google Tag Manager events are in place for both widgets, covering each step from seeing a win to opening the game. I will add measured results once there is enough data to compare.' },
+        ],
+      },
+      {
+        id: 'learnings',
+        eyebrow: 'Reflection',
+        heading: 'Building is easy now. Deciding what to build is the job.',
+        blocks: [
+          { type: 'points', items: [
+            { title: 'Anything can be built', text: 'With Claude Code, a new widget was quick to build. That moved the hard question from how to build it to whether it should exist.' },
+            { title: 'Guidance on what not to build', text: 'Masked usernames, win thresholds and provider filters were all product decisions about what the widgets should not show. AI will not make those calls for you.' },
+            { title: 'Measure before you add more', text: 'Tracking went in with the widgets, so the next decision is based on data, not on how easy the next feature is to ship.' },
+          ] },
+        ],
+      },
+    ],
+
+    prevProject: null,
+    nextProject: { slug: 'casino-rebuild', title: 'Casino Rebuild' },
+  },
+
+  {
+    // ── Bento grid fields ────────────────────────────────────────────────────
     slug: 'casino-rebuild',
     accent: '#C2410C',
     hideFloatingTOC: true,
@@ -36,24 +179,29 @@ const projects = [
 
     sections: [],
     hideRoleWidget: true,
+    facts: [
+      ['Role', 'Senior Product Owner'],
+      ['Timeline', 'October 2026'],
+      ['Models', 'Claude Code'],
+      ['Team', 'Designer · Developer · PO'],
+    ],
 
     articleSections: [
       {
-        id: 'context',
-        eyebrow: 'Context',
-        heading: 'A casino lobby that only developers could change.',
-        blocks: [
-          { type: 'p', text: 'I was the Senior Product Owner on a B2B casino with two problems that fed each other: it was hard to run, and it was hard to browse.' },
-          { type: 'p', text: 'The front end sat on an older PHP stack, so every change was slow and needed a developer. Operators could not reshape the lobby or reorder a carousel without a request to the platform team.' },
-          { type: 'p', text: 'Players had it no easier. Navigation and search were basic, and nothing showed what was popular, new or winning right now. No real wins, no trending games, no themed collections. The lobby felt static.' },
-          { type: 'placeholder', text: 'Screenshot of the old lobby, annotated with the pain points', height: 320 },
-        ],
-      },
-      {
         id: 'the-problem',
-        eyebrow: 'The problem',
-        heading: 'Treat the lobby as a product, not a page.',
+        eyebrow: 'Problem',
+        heading: 'A casino lobby that only developers could change.',
+        sub: 'Two problems that fed each other: it was hard to run, and it was hard to browse.',
         blocks: [
+          { type: 'problems', items: [
+            { title: 'Every change needed a developer', text: 'The front end sat on an older PHP stack, so even small changes were slow and went through the platform team.' },
+            { title: "Operators couldn't run their own lobby", text: 'Reshaping the lobby or reordering a carousel meant raising a request and waiting for it.' },
+            { title: 'Finding a game was hard work', text: 'Navigation and search were basic, so players scrolled rows of games to find something to play.' },
+            { title: 'The lobby felt static', text: 'Nothing showed what was popular, new or winning right now. No real wins, no trending games, no themed collections.' },
+          ] },
+          { type: 'compare', ratio: '720 / 1250', before: '/images/casino-rebuild/lobby-old.jpg', after: '/images/casino-rebuild/lobby-new.jpg', beforeAlt: 'The old casino lobby: a promo banner, a search bar, category tabs and rows of game tiles', afterAlt: 'The new casino lobby: game stories, search, quick filters and themed carousels', label: 'Drag to compare the old and new casino lobby' },
+          { type: 'caption', text: 'Drag to compare the old lobby with the rebuilt one.' },
+          { type: 'h3', text: 'Treat the lobby as a product, not a page.' },
           { type: 'p', text: 'The opportunity was to let operators steer the lobby themselves, instead of queuing for a developer every time something needed to change.' },
           { type: 'statement', text: 'How might we let operators run the lobby on their own, and give players a reason to keep browsing it?' },
           { type: 'p', text: 'That meant rebuilding all of it: a new React front end, a CMS to run it, and the APIs between them. One month, brief to live, with a designer, a developer working with Claude Code, and me.' },
@@ -61,7 +209,7 @@ const projects = [
       },
       {
         id: 'the-brief',
-        eyebrow: 'The brief',
+        eyebrow: 'Brief',
         heading: 'With AI doing the building, the spec became the product.',
         blocks: [
           { type: 'p', text: 'Claude Code builds what it is told, so the quality of the brief set the quality of the build. We defined the work in three layers before any code was written.' },
@@ -137,7 +285,7 @@ const projects = [
       },
       {
         id: 'how-it-was-built',
-        eyebrow: 'The build',
+        eyebrow: 'Build',
         heading: 'Three parts, built in parallel by one small team.',
         blocks: [
           { type: 'p', text: 'The APIs were agreed first, so the front end and the CMS could be built side by side against them.' },
@@ -158,6 +306,48 @@ const projects = [
             ],
           },
           { type: 'caption', text: 'Humans checked the design before the build and the behaviour after it.' },
+        ],
+      },
+      {
+        id: 'product',
+        eyebrow: 'Product',
+        heading: 'The whole lobby on one sheet.',
+        sub: 'Scroll to walk it, from the people who use it down to the data behind it. Hover a box for more.',
+        blocks: [
+          {
+            type: 'map',
+            title: 'Systems map',
+            subtitle: 'one lobby, end to end',
+            footer: 'Casino rebuild',
+            alt: 'Systems map: operators configure the CMS and players use the front end; both talk to the APIs, which read from the data feeds.',
+            view: [440, 470],
+            nodes: [
+              { id: 'operators', x: 20, y: 10, w: 180, h: 52, title: 'Operators', sub: 'run the lobby', detail: "Set up each brand's lobby from the CMS: what shows, in what order, and when." },
+              { id: 'players', x: 240, y: 10, w: 180, h: 52, title: 'Players', sub: 'browse the lobby', detail: "Browse, search and launch games. Each widget answers a question they have." },
+              { id: 'cms', x: 20, y: 112, w: 180, h: 122, title: 'CMS', sub: 'per brand', items: ['Widget order', 'Scheduling', 'Game control', 'Metadata'], detail: "Built with Claude, so an AI agent can manage it too." },
+              { id: 'frontend', x: 240, y: 112, w: 180, h: 122, title: 'Front end', sub: 'React lobby', items: ['Eight new widgets', 'Search', 'Categories', 'Favourites'], detail: "React and the design system, themed per brand with design tokens." },
+              { id: 'apis', x: 20, y: 290, w: 400, h: 56, title: 'APIs', sub: 'contracts agreed before any code', detail: "Each endpoint defined up front: inputs, outputs and who owns it." },
+              { id: 'feeds', x: 20, y: 404, w: 400, h: 56, title: 'Data feeds', sub: 'games · wins · metadata · media', dashed: true, detail: "Owned by other teams. Mocked locally until the real feeds were ready." },
+            ],
+            edges: [
+              ['operators', 'cms', 'configure'],
+              ['players', 'frontend', 'play'],
+              ['cms', 'apis', 'publish'],
+              ['frontend', 'apis', 'fetch'],
+              ['apis', 'feeds', 'read'],
+            ],
+            steps: [
+              { title: 'Two audiences, one lobby', text: 'Operators run the lobby and players browse it. Before the rebuild, both were waiting on developers.', focus: ['operators', 'players'] },
+              { title: 'The CMS', text: 'Operators order widgets, schedule collections and switch games on and off for each brand, without raising a ticket.', focus: ['operators', 'cms'] },
+              { title: 'The front end', text: 'A React lobby with eight new widgets, plus search, categories and favourites, so players can find a game quickly.', focus: ['players', 'frontend'] },
+              { title: 'The APIs, defined first', text: 'Inputs, outputs and owners were agreed before any code, so the front end and the CMS could be built side by side.', focus: ['cms', 'frontend', 'apis'] },
+              { title: 'The data feeds', text: 'Games, wins and metadata came from other teams. We mocked them behind the same contracts, then swapped in the real feeds.', focus: ['apis', 'feeds'] },
+              { title: 'One change, end to end', text: 'An operator schedules a Christmas collection in the CMS, and it appears in the lobby on 1 December. No developer involved.', focus: ['operators', 'cms', 'apis', 'frontend', 'players'] },
+            ],
+          },
+          { type: 'h3', text: 'Eight widgets that answer what a player is asking.' },
+          { type: 'p', text: 'The old lobby was mostly rows of games. We added widgets for the questions a player actually has: what is popular, what is winning, what is new, what is worth watching. Each is configurable from the CMS, and each gets its own project.' },
+          { type: 'placeholder', text: 'Hero shot of the finished lobby with the widgets in place', height: 340 },
           {
             type: 'cms',
             alt: 'Illustration of the lobby CMS: an ordered list of widgets, each with a status and schedule',
@@ -174,15 +364,6 @@ const projects = [
             ],
           },
           { type: 'caption', text: 'Illustration: operators reorder, schedule and switch widgets on and off without a developer.' },
-        ],
-      },
-      {
-        id: 'what-we-shipped',
-        eyebrow: 'What shipped',
-        heading: 'Eight widgets that answer what a player is asking.',
-        blocks: [
-          { type: 'p', text: 'The old lobby was mostly rows of games. We added widgets for the questions a player actually has: what is popular, what is winning, what is new, what is worth watching. Each is configurable from the CMS, and each gets its own project.' },
-          { type: 'placeholder', text: 'Hero shot of the finished lobby with the widgets in place', height: 340 },
         ],
       },
       {
@@ -246,7 +427,7 @@ const projects = [
       },
     ],
 
-    prevProject: null,
+    prevProject: { slug: 'social-proofing-the-casino', title: 'Social Proofing the Casino' },
     nextProject: { slug: 'sportsbook-rebuild', title: 'Sportsbook Rebuild' },
   },
 
@@ -287,32 +468,36 @@ const projects = [
 
     sections: [],
     hideRoleWidget: true,
+    facts: [
+      ['Role', 'Senior Product Owner'],
+      ['Timeline', 'July 2026'],
+      ['Models', 'Claude Code'],
+      ['Team', 'Designer · Developer · PO'],
+    ],
 
     articleSections: [
       {
-        id: 'context',
-        eyebrow: 'Context',
-        heading: 'A Sportsbook we could not sell.',
-        blocks: [
-          { type: 'p', text: 'I was the Senior Product Owner on a platform with a Sportsbook we could not confidently show a prospective operator.' },
-          { type: 'p', text: 'It ran on the older PHP stack, so every change was slow and needed a developer. The Casino was moving to React and the design system, so switching verticals felt like switching products.' },
-          { type: 'p', text: 'Most betting happens in-play, but the pages were not built around live events, scoreboards or fast odds. Basic navigation was missing too, so finding a bet took too many steps.' },
-          { type: 'p', text: 'The commercial cost: without a modern Sportsbook, we could not offer sportsbook and casino together, which is what operators ask for.' },
-          { type: 'placeholder', text: 'Screenshot of the legacy Sportsbook, annotated with the pain points', height: 320 },
-        ],
-      },
-      {
         id: 'the-problem',
-        eyebrow: 'The problem',
-        heading: 'Design for how Turkish players actually bet.',
+        eyebrow: 'Problem',
+        heading: 'A Sportsbook we could not sell.',
+        sub: 'I was the Senior Product Owner on a platform with a Sportsbook we could not confidently show a prospective operator.',
         blocks: [
+          { type: 'problems', items: [
+            { title: 'Slow to change', text: 'It ran on the older PHP stack, so every change was slow and needed a developer.' },
+            { title: 'Two products, not one', text: 'The Casino was moving to React and the design system, so switching verticals felt like switching products.' },
+            { title: 'Not built for in-play', text: 'Most betting happens in-play, but the pages were not built around live events, scoreboards or fast odds. Basic navigation was missing too.' },
+            { title: 'A gap in the offer', text: 'Without a modern Sportsbook, we could not offer sportsbook and casino together, which is what operators ask for.' },
+          ] },
+          { type: 'compare', ratio: '720 / 1257', before: '/images/sportsbook/lobby-old.jpg', after: '/images/sportsbook/lobby-new.jpg', beforeAlt: 'The legacy Sportsbook: sport tabs, a promo banner and a single bet builder card', afterAlt: 'The rebuilt Sportsbook: search, a hero carousel, sport shortcuts, league chips, featured matches and live matches', label: 'Drag to compare the legacy and rebuilt Sportsbook' },
+          { type: 'caption', text: 'Drag to compare the legacy Sportsbook with the rebuilt one.' },
+          { type: 'h3', text: 'Design for how Turkish players actually bet.' },
           { type: 'p', text: 'The goal was a Sportsbook we could sell. That meant rebuilding the core journey in React in one month, with the same team as the Casino rebuild: a designer, a developer working with Claude Code, and me.' },
           { type: 'statement', text: 'How might we give Turkish players a fast, live-first Sportsbook they trust, on the device they actually use?' },
         ],
       },
       {
         id: 'the-market',
-        eyebrow: 'The player',
+        eyebrow: 'Player',
         heading: 'Four findings shaped everything that followed.',
         blocks: [
           { type: 'p', text: 'Before the brief, we used our Turkish player research to decide who the Sportsbook was for.' },
@@ -327,7 +512,7 @@ const projects = [
       },
       {
         id: 'the-brief',
-        eyebrow: 'The brief',
+        eyebrow: 'Brief',
         heading: 'Rebuild the whole journey, long tail included.',
         blocks: [
           { type: 'p', text: 'The scope was the full core journey on the new design system: homepage, In-Play, betslip, My Bets, search, event page and navigation. In-Play was built on our existing live event APIs.' },
@@ -348,9 +533,53 @@ const projects = [
             { title: 'Scope against the APIs', text: 'The legacy APIs were missing much of the data we wanted. A lot of the product work was deciding what to build now, what to defer and what new API work to request.' },
             { title: 'Rebuild end to end', text: 'Low-volume areas such as outrights and Singles in the betslip were rebuilt too, so players never drop back into a legacy page mid-journey.' },
           ] },
-          { type: 'pair', items: [
-            { asset: 'Legacy Sportsbook page', caption: 'Before' },
-            { asset: 'Rebuilt Sportsbook page', caption: 'After' },
+        ],
+      },
+      {
+        id: 'product',
+        eyebrow: 'Product',
+        heading: 'The whole Sportsbook on one sheet.',
+        sub: 'Scroll to walk the journey, from the player down to the APIs. Hover a box for more.',
+        blocks: [
+          {
+            type: 'map',
+            title: 'Journey map',
+            subtitle: 'one player, end to end',
+            footer: 'Sportsbook rebuild',
+            alt: 'Journey map: the player reaches the homepage and In-Play, which lead to the event page and betslip; underneath sit the existing live event APIs and the new APIs from an external team.',
+            view: [440, 476],
+            nodes: [
+              { id: 'player', x: 130, y: 10, w: 180, h: 52, title: 'Player', sub: 'mobile · live-first', detail: '80%+ of sessions are on mobile, and 65% of betting is in-play.' },
+              { id: 'homepage', x: 20, y: 112, w: 180, h: 116, title: 'Homepage', sub: 'a reason to bet now', items: ['Boosts', 'Popular Bets', 'Featured Matches', 'League chips'], detail: 'Persistent chips for the big leagues, and quick-select to build an accumulator.' },
+              { id: 'inplay', x: 240, y: 112, w: 180, h: 116, title: 'In-Play', sub: 'a page, not a tab', items: ['Live Score Trackers', 'Odds states', 'Sport filter strip'], detail: 'Every live card shows the real period, time and score.' },
+              { id: 'event', x: 20, y: 278, w: 180, h: 86, title: 'Event page', sub: 'one thumb', items: ['Markets', 'Sticky header'], detail: 'Long names wrap instead of breaking, with 44pt minimum tap targets.' },
+              { id: 'betslip', x: 240, y: 278, w: 180, h: 86, title: 'Betslip', sub: 'and My Bets', items: ['Accumulators', 'Singles'], detail: 'No page reload when a selection is added.' },
+              { id: 'live', x: 20, y: 414, w: 180, h: 52, title: 'Live event APIs', sub: 'existing', detail: 'In-Play was built on our existing live event APIs.' },
+              { id: 'newapis', x: 240, y: 414, w: 180, h: 52, title: 'New APIs', sub: 'external team · mocked', dashed: true, detail: 'I scoped them and an external team delivered them. We mocked each one until it landed.' },
+            ],
+            edges: [
+              ['player', 'homepage', 'browse'],
+              ['player', 'inplay', 'watch'],
+              ['homepage', 'event', 'open'],
+              ['inplay', 'betslip', 'bet'],
+              ['event', 'live', 'odds'],
+              ['betslip', 'newapis', 'place'],
+            ],
+            steps: [
+              { title: 'Built around the player', text: 'Turkish players are mobile-first and live-first, and spend 1 to 2 hours a day in-app.', focus: ['player'] },
+              { title: 'The homepage', text: 'Boosts, Popular Bets and Featured Matches give a reason to bet now, with the big leagues one tap away.', focus: ['player', 'homepage'] },
+              { title: 'In-Play, a page not a tab', text: 'Live cards with sport-specific trackers and real match state, because most betting happens in-play.', focus: ['player', 'inplay'] },
+              { title: 'Event page and betslip', text: 'One-thumb patterns throughout, and no page reload when a selection lands in the betslip.', focus: ['event', 'betslip'] },
+              { title: 'The APIs underneath', text: 'In-Play ran on our existing live event APIs. The rest I scoped, an external team delivered, and we mocked them until they landed.', focus: ['live', 'newapis'] },
+              { title: 'End to end, no legacy pages', text: 'Low-volume areas like outrights and Singles were rebuilt too, so players never drop into a legacy page mid-journey.', focus: ['player', 'homepage', 'inplay', 'event', 'betslip'] },
+            ],
+          },
+          { type: 'h3', text: 'Four things that did not exist before.' },
+          { type: 'points', columns: true, cols: 2, items: [
+            { title: 'Boosts', text: 'Boosted odds on the homepage: a reason for players to bet now, and a promotional lever for operators.' },
+            { title: 'Popular Bets', text: 'The most-backed selections: social proof, and a faster route to a bet.' },
+            { title: 'Live Score Trackers', text: 'Sport-specific scoreboards on live cards, where most betting happens.' },
+            { title: 'Featured Matches quick-select', text: 'Key fixtures with one-tap selection, built for multi-acca culture.' },
           ] },
         ],
       },
@@ -358,7 +587,6 @@ const projects = [
         id: 'product-decisions',
         eyebrow: 'Decisions',
         heading: 'Four decisions, each traced to a research finding.',
-        tocLabel: 'Product decisions',
         blocks: [
           { type: 'issue', number: 1, title: 'Live-first: In-Play is a page, not a tab', rows: [
             { label: 'Finding', text: 'Players bet, then watch. Empty placeholder scoreboards destroy credibility.' },
@@ -386,7 +614,6 @@ const projects = [
             { label: 'Finding', text: '80%+ of sessions are on mobile.' },
             { label: 'Decision', text: 'A sport filter strip for one-tap access, a mobile back icon, a sticky competition header, and long names that wrap instead of breaking. 44pt minimum tap targets and no page reload on betslip selection.' },
           ] },
-          { type: 'placeholder', text: 'Mobile screens: filter strip, sticky header, betslip', height: 300 },
           { type: 'issue', number: 3, title: 'League chips and Featured Matches', rows: [
             { label: 'Finding', text: 'Turkish bettors follow a few competitions closely (Süper Lig, Champions League, World Cup 2026) and have a strong multi-acca culture.' },
             { label: 'Decision', text: 'Persistent chips for the big leagues, and Featured Matches with quick-select so players can build an accumulator from the homepage.' },
@@ -395,20 +622,6 @@ const projects = [
             { label: 'Finding', text: 'Players arrive stressed by site blocking and payment risk. Every extra tap or slow load adds to it.' },
             { label: 'Decision', text: 'Performance and clear states (locked, loading, unavailable) were product requirements, not polish.' },
           ] },
-        ],
-      },
-      {
-        id: 'new-widgets',
-        eyebrow: 'What shipped',
-        heading: 'Four things that did not exist before.',
-        blocks: [
-          { type: 'points', columns: true, cols: 2, items: [
-            { title: 'Boosts', text: 'Boosted odds on the homepage: a reason for players to bet now, and a promotional lever for operators.' },
-            { title: 'Popular Bets', text: 'The most-backed selections: social proof, and a faster route to a bet.' },
-            { title: 'Live Score Trackers', text: 'Sport-specific scoreboards on live cards, where most betting happens.' },
-            { title: 'Featured Matches quick-select', text: 'Key fixtures with one-tap selection, built for multi-acca culture.' },
-          ] },
-          { type: 'placeholder', text: 'Homepage with Boosts, Popular Bets and Featured Matches in place', height: 340 },
         ],
       },
       {
@@ -530,6 +743,12 @@ const projects = [
 
     sections: [],
     hideRoleWidget: true,
+    facts: [
+      ['Role', 'Product Manager'],
+      ['Timeline', '2025'],
+      ['First operator', 'Q4 2025'],
+      ['Reach', '5 operators by Q1 2026'],
+    ],
     hideFloatingTOC: true,
     sectionGap: 100,
 
@@ -694,11 +913,18 @@ const projects = [
     // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
     articleSections: [
       {
-        id: 'context',
-        eyebrow: 'Context',
+        id: 'the-problem',
+        eyebrow: 'Problem',
         heading: 'Sportsbooks were built for a different era.',
+        sub: 'And for a different fan.',
         blocks: [
-          { type: 'p', text: 'Most sportsbooks were designed for desktop, for experienced bettors and for markets measured in fractional odds. The younger fan who follows LeBron or Messi, rather than a team, was largely ignored.' },
+          { type: 'problems', items: [
+            { title: 'Built for desktop', text: 'Most sportsbooks were designed for desktop, not the phone a younger fan actually uses.' },
+            { title: 'Built for experienced bettors', text: 'Markets measured in fractional odds assume the player already knows how betting works.' },
+            { title: 'Built around teams, not players', text: 'The younger fan who follows LeBron or Messi, rather than a team, was largely ignored.' },
+            { title: 'No B2B equivalent', text: 'B2C products had proven a fix, but there was nothing an operator could plug in and own.' },
+          ] },
+          { type: 'h3', text: 'One "More or Less" choice brings a new audience.' },
           { type: 'p', text: 'B2C disruptors like Underdog Fantasy and PrizePicks had proven the fix: reduce the bet to a single "More or Less" choice and a new audience shows up. No B2B equivalent existed.' },
           { type: 'gallery', height: 72, radius: 16, framed: true, images: ['/images/pickem/underdog.png', '/images/pickem/prizepicks.png', '/images/pickem/pick6.png', '/images/pickem/dabble.jpg'], alts: ['Underdog', 'PrizePicks', 'Pick6', 'Dabble'] },
           { type: 'caption', text: 'The B2C Pick\'em products that proved the model: Underdog, PrizePicks, Pick6 and Dabble.' },
@@ -732,7 +958,6 @@ const projects = [
         id: 'product-decisions',
         eyebrow: 'Decisions',
         heading: 'Four decisions that defined the product.',
-        tocLabel: 'Product decisions',
         blocks: [
           { type: 'points', columns: true, cols: 2, items: [
             { title: 'Binary mechanic over flexibility', text: 'Removing odds, markets and bet types was a decision about who we were building for, and which friction was worth keeping.' },
@@ -747,13 +972,34 @@ const projects = [
         id: 'integration',
         eyebrow: 'Integration',
         heading: 'Three layers of dependency, one product to deliver.',
+        sub: 'Scroll to walk it, from the fan down to our product. Hover a box for more.',
         blocks: [
-          { type: 'p', text: 'Every operator integration ran through three layers. Each moved at a different speed, with different technical standards and stakeholders, so misalignment in one layer delayed the others.' },
-          { type: 'parts', items: [
-            { icon: 'braces', title: 'Pick\'em', lead: 'Our product: a microservice architecture built to absorb differences between operator environments.' },
-            { icon: 'sliders', title: 'Casino aggregator', tag: 'Faster go-live', lead: 'The distribution layer: more complexity, but a quicker route to live for each operator.' },
-            { icon: 'screen', title: 'Operator', lead: 'The operator\'s own platform, fan base and technical standards.' },
-          ] },
+          {
+            type: 'map',
+            title: 'Integration map',
+            subtitle: 'every operator, three layers',
+            footer: 'Pick\'em',
+            alt: 'Integration map: fans play on the operator\'s platform, which connects to Pick\'em through the casino aggregator.',
+            view: [440, 486],
+            nodes: [
+              { id: 'fans', x: 130, y: 10, w: 180, h: 52, title: 'Fans', sub: 'on the operator\'s site', detail: 'The younger, player-first fan the product was built for.' },
+              { id: 'operator', x: 20, y: 112, w: 400, h: 98, title: 'Operator', sub: 'layer 1', items: ['Own platform', 'Own fan base', 'Own technical standards'], detail: 'Every operator came with different technical standards and stakeholders.' },
+              { id: 'aggregator', x: 20, y: 262, w: 400, h: 82, title: 'Casino aggregator', sub: 'layer 2 · faster go-live', items: ['Distribution to each operator', 'A quicker route to live'], detail: 'More complexity, but a quicker route to live for each operator.' },
+              { id: 'pickem', x: 20, y: 376, w: 400, h: 98, title: 'Pick\'em', sub: 'layer 3 · our product', items: ['Microservice architecture', 'Settlement', 'Multiplier model'], detail: 'Built to absorb the differences between operator environments.' },
+            ],
+            edges: [
+              ['fans', 'operator', 'play'],
+              ['operator', 'aggregator', 'integrate'],
+              ['aggregator', 'pickem', 'route'],
+            ],
+            steps: [
+              { title: 'Three layers, one product', text: 'Every operator integration ran through three layers, and each moved at a different speed.', focus: ['operator', 'aggregator', 'pickem'] },
+              { title: 'The operator', text: 'Fans play on the operator\'s own platform, with its own fan base and technical standards.', focus: ['fans', 'operator'] },
+              { title: 'The casino aggregator', text: 'The distribution layer: more complexity, but a quicker route to live for each operator.', focus: ['aggregator'] },
+              { title: 'Pick\'em', text: 'Our product: a microservice architecture built to absorb differences between operator environments.', focus: ['pickem'] },
+              { title: 'One layer slips, all three slip', text: 'Different standards and stakeholders meant misalignment in one layer delayed the others.', focus: ['operator', 'aggregator', 'pickem'] },
+            ],
+          },
           { type: 'p', text: 'The complexity was known. We managed it as a deliberate product constraint, with constant stakeholder alignment to keep all three parties moving together.' },
         ],
       },
@@ -859,6 +1105,12 @@ const projects = [
 
     sections: [],
     hideRoleWidget: true,
+    facts: [
+      ['Role', 'Product Manager'],
+      ['Timeline', 'Q1 2026'],
+      ['AI', 'Predictive model · AI agent'],
+      ['Launch', 'World Cup 2026'],
+    ],
 
     services: [
       'Vision',
@@ -990,11 +1242,15 @@ const projects = [
     // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
     articleSections: [
       {
-        id: 'opportunity',
-        eyebrow: 'Opportunity',
+        id: 'the-problem',
+        eyebrow: 'Problem',
         heading: 'iGaming had acquisition but not retention.',
+        sub: 'In iGaming, acquisition is expensive and loyalty is fragile.',
         blocks: [
-          { type: 'p', text: 'In iGaming, acquisition is expensive and loyalty is fragile. Most operators retain users with free bets and free spins, which attracts bonus hunters rather than fans: acquisition costs go up and lifetime value does not.' },
+          { type: 'problems', items: [
+            { title: 'Retention means paying users', text: 'Most operators retain users with free bets and free spins.' },
+            { title: 'It attracts bonus hunters', text: 'Those offers bring in bonus hunters rather than fans: acquisition costs go up and lifetime value does not.' },
+          ] },
           { type: 'offers', items: [
             { brand: 'BETFRED', brandStyle: { background: '#E30613', color: '#fff', fontWeight: 800, fontSize: 11, padding: '2px 7px', borderRadius: 3, letterSpacing: '0.04em' }, bg: 'linear-gradient(135deg, #003087 0%, #001a4d 100%)', offer: '£50 in Free Bets', sub: 'when you bet £10' },
             { brand: 'sky bet', brandStyle: { background: '#0070CC', color: '#fff', fontWeight: 700, fontSize: 11, padding: '2px 8px', borderRadius: 4 }, bg: 'linear-gradient(135deg, #0052CC 0%, #00338a 100%)', offer: 'Get £50 in Free Bets', sub: 'New Customer Offers' },
@@ -1003,6 +1259,7 @@ const projects = [
           ] },
           { type: 'caption', text: 'The default retention tool: money-back offers that attract bonus hunters.' },
           { type: 'quote', text: 'Up to 40% of users disappear after their first session, long before any real value is captured.', source: 'InData Labs, Sports Betting Churn Study' },
+          { type: 'h3', text: 'Mobile gaming had already cracked the daily habit.' },
           { type: 'p', text: 'Mobile gaming had spent years perfecting daily engagement. Clash of Clans, TCG Pocket and FIFA Ultimate Team cracked habit formation through variable rewards, scarcity and personalisation. Almost none of it had crossed into sports betting.' },
           { type: 'img', src: '/images/reveals/lootbox.jpg', alt: 'Lootboxes in free-to-play games', maxWidth: 640 },
           { type: 'caption', text: 'Lootboxes: a core mechanic behind free-to-play games.' },
@@ -1011,7 +1268,7 @@ const projects = [
       },
       {
         id: 'the-product',
-        eyebrow: 'The product',
+        eyebrow: 'Product',
         heading: 'A pack-opening game built around live sport.',
         blocks: [
           { type: 'p', text: 'Every weekday a new player card is hidden in a Reveal. Open it, and if your player hits their stat at the weekend, you win.' },
@@ -1202,6 +1459,12 @@ const projects = [
     ],
 
     hideRoleWidget: true,
+    facts: [
+      ['Role', 'Product Manager'],
+      ['Timeline', 'Q1 2026'],
+      ['Jackpot', '£250,000'],
+      ['Launch', '3 operators'],
+    ],
     role: 'Product Manager',
     roleDescription: 'Researched the competitive landscape, designed the game mechanics and upsell funnel, built the commercial model, and led operator positioning.',
 
@@ -1221,11 +1484,17 @@ const projects = [
     // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
     articleSections: [
       {
-        id: 'opportunity',
-        eyebrow: 'Opportunity',
-        heading: 'The biggest sportsbooks had free-to-play. Everyone else didn\'t.',
+        id: 'the-problem',
+        eyebrow: 'Problem',
+        heading: 'Curious users never got past the deposit screen.',
+        sub: 'Sportsbooks lose potential users at registration.',
         blocks: [
-          { type: 'p', text: 'Sportsbooks lose potential users at registration. Deposit bonuses only work on people already willing to pay, so the hesitant majority never get past the deposit screen. Operators spend heavily to acquire curious users, then lose them before capturing any value.' },
+          { type: 'problems', items: [
+            { title: 'Bonuses only reach payers', text: 'Deposit bonuses only work on people already willing to pay.' },
+            { title: 'The hesitant majority drop off', text: 'Most curious users never get past the deposit screen.' },
+            { title: 'Acquisition spend is wasted', text: 'Operators spend heavily to acquire curious users, then lose them before capturing any value.' },
+          ] },
+          { type: 'h3', text: 'The biggest sportsbooks had free-to-play. Everyone else didn\'t.' },
           { type: 'p', text: 'Large operators had already proven the fix: a free-to-play jackpot game builds big, loyal weekly audiences. Our operators had no way to offer one without depending on a third party.' },
           { type: 'gallery', height: 150, gap: 12, radius: 14, framed: true, images: ['/images/predict6/sky6.jpg', '/images/predict6/livescore6.png', '/images/predict6/uel_6.jpg', '/images/predict6/goal_6.jpg'], alts: ['Sky Super 6', 'LiveScore 6', 'UEFA Europa League predictor', 'A 6 Goals predictor'] },
           { type: 'caption', text: 'Free-to-play score predictors from large B2C operators.' },
@@ -1234,7 +1503,7 @@ const projects = [
       },
       {
         id: 'the-product',
-        eyebrow: 'The product',
+        eyebrow: 'Product',
         heading: 'Simple enough to complete in under a minute.',
         blocks: [
           { type: 'p', text: 'Remove every reason not to play. No odds, no deposit, no expertise. One question: what will the score be?' },
@@ -1396,6 +1665,12 @@ const projects = [
     ],
 
     hideRoleWidget: true,
+    facts: [
+      ['Role', 'Product Manager'],
+      ['Timeline', 'Jul–Oct 2024'],
+      ['Market', 'Brazil · .bet.br'],
+      ['Result', '100% daily acceptance'],
+    ],
     role: 'Product Manager',
     roleDescription: 'Led product and technical delivery of the SIGAP compliance integration.',
 
@@ -1415,18 +1690,25 @@ const projects = [
     // ── Case-study page (CaseStudyLayout) ────────────────────────────────────
     articleSections: [
       {
-        id: 'scope',
-        eyebrow: 'Scope',
+        id: 'the-problem',
+        eyebrow: 'Problem',
         heading: 'Brazil\'s market had scale but no compliance infrastructure.',
+        sub: 'Before 2025, Brazil\'s betting market operated in a legal grey area.',
         blocks: [
-          { type: 'p', text: 'Before 2025, Brazil\'s betting market operated in a legal grey area. Billions in tax revenue went to offshore operators, problem gamblers moved freely between platforms, and there was no standard way to detect financial crime.' },
-          { type: 'p', text: 'The 2025 regulatory deadline forced the issue. Operators who could not show full compliance with the SPA risked losing their licence. I led product and technical delivery of the SIGAP integration: an automated reporting pipeline that made compliance routine rather than a recurring burden.' },
+          { type: 'problems', items: [
+            { title: 'Revenue went offshore', text: 'Billions in tax revenue went to offshore operators.' },
+            { title: 'Problem gamblers moved freely', text: 'Nothing stopped problem gamblers moving between platforms.' },
+            { title: 'Financial crime went undetected', text: 'There was no standard way to detect financial crime.' },
+            { title: 'A licence on the line', text: 'From the 2025 deadline, operators who could not show full compliance with the SPA risked losing their licence.' },
+          ] },
+          { type: 'h3', text: 'Make compliance routine, not a recurring burden.' },
+          { type: 'p', text: 'I led product and technical delivery of the SIGAP integration: an automated reporting pipeline that made compliance routine rather than a recurring burden.' },
           { type: 'statement', text: 'How do you guarantee first-attempt acceptance by the SIGAP validator, at scale, every day, without manual intervention?' },
         ],
       },
       {
         id: 'the-solution',
-        eyebrow: 'The solution',
+        eyebrow: 'Solution',
         heading: 'A fully automated compliance pipeline.',
         blocks: [
           { type: 'p', text: 'Nothing leaves the operator\'s server until it has been reconciled, and every submission is watched until SIGAP accepts it.' },
@@ -1467,7 +1749,7 @@ const projects = [
       },
       {
         id: 'outcome',
-        eyebrow: 'The outcome',
+        eyebrow: 'Outcome',
         heading: 'Zero compliance incidents.',
         blocks: [
           { type: 'p', text: 'The pipeline went live ahead of the regulatory deadline. Daily submissions have been consistently accepted, keeping the operator\'s .bet.br licence in Brazil\'s newly regulated market.' },

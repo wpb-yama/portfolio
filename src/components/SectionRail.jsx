@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Arrow from '@/components/Arrow';
 
 // Left rail: avatar + one tick per section (scroll-spy), label on hover.
 export default function SectionRail({ items, next = null }) {
@@ -40,8 +41,41 @@ export default function SectionRail({ items, next = null }) {
   const foot = { display: 'flex', alignItems: 'center', gap: 12, padding: '8px 10px', fontSize: 14, color: 'var(--ink-soft)', background: 'none', border: 0, cursor: 'pointer', textAlign: 'left', width: '100%', borderRadius: 10 };
 
   return (
+    <>
+    {/* Wide screens: always-visible contents list, active section in the accent */}
     <aside
-      className="hidden md:block fixed z-40"
+      aria-label="Contents"
+      className="hidden xl:block fixed z-40"
+      style={{ left: 32, top: '24vh', width: 168, transition: 'opacity .35s ease, transform .35s ease', opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateX(-12px)', pointerEvents: visible ? 'auto' : 'none' }}
+    >
+      <style>{`
+        .toc-back { transition: color .2s ease; }
+        .toc-back:hover { color: var(--ink) !important; }
+        .toc-item { transition: color .2s ease, border-color .2s ease, padding-left .2s ease; }
+        .toc-item:not([aria-current]):hover, .toc-item:not([aria-current]):focus-visible { color: var(--ink) !important; border-left-color: var(--ink-mute) !important; padding-left: 18px !important; }
+      `}</style>
+      <Link href="/projects" className="toc-back" style={{ display: 'inline-block', fontSize: 12, color: 'var(--ink-mute)', textDecoration: 'none', margin: '0 0 22px' }}><Arrow dir="left" /> All projects</Link>
+      <p style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--ink-mute)', margin: '0 0 14px' }}>Contents</p>
+      <nav style={{ borderLeft: '1px solid var(--line)' }}>
+        {items.map(({ id, text }) => {
+          const on = active === id;
+          return (
+            <button key={id} onClick={() => scrollTo(id)} aria-current={on ? 'true' : undefined}
+              className="toc-item"
+              style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 0, cursor: 'pointer', padding: '6px 8px 6px 14px', marginLeft: -1, borderLeft: `2px solid ${on ? 'var(--accent)' : 'transparent'}`, fontSize: 13, lineHeight: 1.35, color: on ? 'var(--accent)' : 'var(--ink-mute)', fontWeight: on ? 600 : 400 }}>
+              {text}
+            </button>
+          );
+        })}
+      </nav>
+      {next && (
+        <Link href={`/projects/${next.slug}`} className="hover:text-[var(--ink)] transition-colors" style={{ display: 'block', margin: '18px 0 0', fontSize: 12, color: 'var(--ink-mute)', textDecoration: 'none' }}>
+          Next case <Arrow /> <span style={{ color: 'var(--ink-soft)' }}>{next.title}</span>
+        </Link>
+      )}
+    </aside>
+    <aside
+      className="hidden md:block xl:hidden fixed z-40"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       style={{ left: 24, top: '24vh', width: open ? 270 : 40, padding: 12, borderRadius: 20, background: open ? 'var(--surface)' : 'transparent', border: `1px solid ${open ? 'var(--line)' : 'transparent'}`, boxShadow: open ? '0 12px 32px rgba(0,0,0,0.12)' : 'none', transition: 'all .25s ease, opacity .35s ease, transform .35s ease', opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateX(-12px)', pointerEvents: visible ? 'auto' : 'none' }}
@@ -82,6 +116,7 @@ export default function SectionRail({ items, next = null }) {
         </>
       )}
     </aside>
+    </>
   );
 }
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Arrow from "@/components/Arrow";
 
 const DEST = "/";
 
@@ -224,7 +225,7 @@ export default function WelcomeIntro() {
           }}
           className="welcome-cta"
         >
-          Explore →
+          Explore <Arrow />
         </Link>
         <p className="welcome-sub">
           <strong>Building products</strong> people love. Why not <strong>explore?</strong>

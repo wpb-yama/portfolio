@@ -6,7 +6,16 @@ import ExperienceList from "@/components/ExperienceList";
 import TechStack from "@/components/TechStack";
 import Testimonials from "@/components/Testimonials";
 import LetsTalk from "@/components/LetsTalk";
+import FanCards, { type FanCard } from "@/components/FanCards";
 
+// Photos for the fan at the top of the page, left to right. Add new ones here.
+const aboutCards: FanCard[] = [
+  { src: "/images/about_carousel/bali.jpg", alt: "Will at sunset in Bali", caption: "Hiking in Indonesia" },
+  { src: "/images/about_carousel/will_fuji1.jpg", alt: "Will in front of Mount Fuji", caption: "Seeing Mount Fuji" },
+  { src: "/images/about_carousel/will2.jpg", alt: "Will Booth", caption: "Cherry blossom season in Japan", position: "20% 40%" },
+  { src: "/images/about_carousel/paris.jpg", alt: "Will outside Sacré-Cœur in Paris", caption: "Visiting Paris" },
+  { src: "/images/about_carousel/will_shrine.jpg", alt: "Will at a shrine in Japan", caption: "Exploring shrines in Japan" },
+];
 
 export default function AboutPage() {
   return (
@@ -15,11 +24,15 @@ export default function AboutPage() {
     <div className="paper-shell theme-paper min-h-screen -mt-20 pt-6">
 
 
-      {/* ── Experience ────────────────────────────────────────────────────── */}
-      <section style={{ background: "transparent", padding: "3rem 0" }}>
+      {/* ── Photo fan ───────────────────────────────────────────────────────── */}
+      <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: "5.5rem" }}>
+        <FanCards cards={aboutCards} />
+      </div>
+
+      {/* ── About ───────────────────────────────────────────────────────────── */}
+      <section style={{ background: "transparent", padding: "2rem 0 3rem" }}>
         <div className="max-w-[1100px] mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 md:items-stretch">
-          <div className="order-2 md:order-1">
+          <div>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-2xl font-bold text-ink tracking-tight">About Me</h2>
           </div>
@@ -35,15 +48,6 @@ export default function AboutPage() {
           <p className="text-[15px] text-ink-soft leading-[1.8] mb-5">
             I specialise in using AI to personalise user journeys, building agentic systems that keep teams efficient, and shipping API-driven products built to scale.
           </p>
-          </div>
-          <div
-            className="order-1 md:order-2 relative w-full aspect-square md:aspect-auto md:min-h-[360px]"
-            style={{ borderRadius: 16, overflow: "hidden", background: "var(--surface)" }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/about_carousel/will2.jpg" alt="Will Booth"
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "20% 40%", display: "block" }} />
-          </div>
           </div>
         </div>
       </section>

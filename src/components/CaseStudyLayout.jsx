@@ -5,6 +5,9 @@ import Link from 'next/link';
 import projects from '@/data/projects';
 import NextUp from '@/components/NextUp';
 import SectionRail from '@/components/SectionRail';
+import SystemMap from '@/components/SystemMap';
+import Arrow from '@/components/Arrow';
+import BeforeAfter from '@/components/BeforeAfter';
 
 const mono = "var(--font-mono), 'Source Code Pro', ui-monospace, monospace";
 const serif = 'var(--font-serif)';
@@ -27,19 +30,36 @@ function SpecCard({ spec }) {
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
   }, [open]);
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, boxSizing: 'border-box' }}>
-      <p style={{ ...caption, margin: '8px 0 0', flexBasis: '100%' }}>{spec.title}</p>
-      {spec.entries.map((e, i) => (
-        <button key={i} type="button" onClick={() => setOpen(i)} aria-haspopup="dialog"
-          style={{ textAlign: 'left', cursor: 'pointer', background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 16, padding: '16px 18px', flex: '1 1 260px', display: 'flex', flexDirection: 'column', gap: 6, font: 'inherit', color: 'inherit', transition: 'transform .2s, border-color .2s' }}
-          onMouseEnter={(ev) => { ev.currentTarget.style.borderColor = 'var(--accent)'; ev.currentTarget.style.transform = 'translateY(-2px)'; }}
-          onMouseLeave={(ev) => { ev.currentTarget.style.borderColor = 'var(--line)'; ev.currentTarget.style.transform = 'none'; }}>
-          <span style={{ ...caption, color: 'var(--accent)' }}>{e.tag}</span>
-          <span style={{ fontSize: 17, color: 'var(--ink)' }}>{e.title}</span>
-          <span style={{ fontSize: 14, lineHeight: 1.5, color: 'var(--ink-soft)' }}>{e.summary}</span>
-          <span style={{ ...caption, color: 'var(--ink)', marginTop: 'auto', paddingTop: 8 }}>Read the full ticket →</span>
-        </button>
-      ))}
+    <div>
+      <style>{`
+        .cs-ticket { transition: background-color .2s ease; }
+        .cs-ticket:hover, .cs-ticket:focus-visible { background: var(--surface) !important; }
+        .cs-ticket .cs-ticket-go { transition: transform .2s ease, color .2s ease; }
+        .cs-ticket:hover .cs-ticket-go, .cs-ticket:focus-visible .cs-ticket-go { transform: translateX(4px); color: var(--accent); }
+      `}</style>
+      <p style={{ ...caption, margin: '0 0 12px' }}>{spec.title}</p>
+      {/* Hairline-split panel, matching the problem cards */}
+      <div className="cs-stack" style={{ display: 'grid', gridTemplateColumns: `repeat(${spec.entries.length}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden' }}>
+        {spec.entries.map((e, i) => {
+          const [num, kind] = e.tag.split('·').map((s) => s.trim());
+          return (
+            <button key={i} type="button" onClick={() => setOpen(i)} aria-haspopup="dialog" className="cs-ticket"
+              style={{ textAlign: 'left', cursor: 'pointer', background: 'var(--paper)', border: 0, padding: '26px 28px 22px', display: 'flex', flexDirection: 'column', font: 'inherit', color: 'inherit' }}>
+              <span style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+                {num.replace(/\d+/, (d) => d.padStart(2, '0'))}{kind && <span style={{ color: 'var(--ink-mute)' }}> · {kind}</span>}
+              </span>
+              <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '14px 0 8px' }}>{e.title}</span>
+              <span style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)' }}>{e.summary}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 'auto', paddingTop: 20 }}>
+                <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginRight: 'auto' }}>
+                  {e.sections.length} sections · {e.sections.reduce((n, s) => n + (s.items?.length ?? 0), 0)} points
+                </span>
+                <span className="cs-ticket-go" style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink)', whiteSpace: 'nowrap' }}>Read ticket <Arrow /></span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
       {entry && (
         <div onClick={() => setOpen(null)} style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(20,20,20,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
           <div role="dialog" aria-modal="true" aria-label={entry.title} onClick={(ev) => ev.stopPropagation()}
@@ -318,9 +338,9 @@ function CountUp({ value, duration = 1400 }) {
   );
 }
 
-const WIDE = new Set(['ul', 'columns', 'flow', 'widgets', 'table', 'placeholder', 'pair', 'img', 'caption', 'issue', 'parts', 'cms', 'inplay', 'gallery', 'video', 'igcards', 'offers']);
+const WIDE = new Set(['problems', 'map', 'ul','columns', 'flow', 'widgets', 'table', 'placeholder', 'pair', 'img', 'caption', 'issue', 'parts', 'cms', 'inplay', 'gallery', 'video', 'igcards', 'offers']);
 // Media laid out centred in the column; a caption right after it is centred to match.
-const isCentred = (b) => !!b && ((b.type === 'gallery' && !b.scroll) || b.type === 'video' || b.type === 'igcards' || b.type === 'offers' || (b.type === 'img' && b.maxWidth));
+const isCentred = (b) => !!b && ((b.type === 'gallery' && !b.scroll) || b.type === 'compare' || b.type === 'video' || b.type === 'igcards' || b.type === 'offers' || (b.type === 'img' && b.maxWidth));
 const isWide = (b) => WIDE.has(b.type) || (b.type === 'points' && b.columns) || (b.type === 'node' && b.wide !== false);
 // Prose sits in a narrower column (~70 characters per line); figures break out to the full width.
 const READ = { maxWidth: 680, margin: '0 auto' };
@@ -349,18 +369,26 @@ function Block({ b, numbered = true }) {
   // Titled points. Default: a numbered list in the reading column. `columns`: side-by-side cards (wide).
   if (b.type === 'points') return b.columns ? (
     // Grids of stat cards keep two columns on phones (like the header stats); other card grids stack
-    <div className={b.items.every((it) => it.stat) ? 'cs-stats' : 'cs-stack'} style={{ display: 'grid', gridTemplateColumns: `repeat(${b.cols ?? b.items.length}, minmax(0, 1fr))`, gap: 16, margin: '8px 0 56px' }}>
-      {b.items.map((it, i) => (
-        <div key={i} style={{ ...card, borderRadius: 20, padding: it.img ? '10px 10px 20px' : '22px 24px', overflow: 'hidden' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {it.img && <img src={it.img} alt={it.alt ?? ''} loading="lazy" style={{ display: 'block', width: '100%', aspectRatio: it.ratio ?? '16 / 10', objectFit: 'cover', borderRadius: 12, margin: '0 0 16px' }} />}
-          <div style={it.img ? { padding: '0 12px' } : undefined}>
-          {it.stat && <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 32, lineHeight: 1, color: 'var(--accent)', margin: '0 0 14px', whiteSpace: 'nowrap' }}>{it.stat}</p>}
-          <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink)', margin: '0 0 8px', lineHeight: 1.3 }}>{it.title}</p>
-          {it.text && <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)', margin: 0 }}>{it.text}</p>}
+    // One hairline-split panel (like the problem cards): a stat when there is one, otherwise a mono number.
+    <div className={b.items.every((it) => it.stat) ? 'cs-stats' : 'cs-stack'} style={{ display: 'grid', gridTemplateColumns: `repeat(${b.cols ?? b.items.length}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden', margin: '8px 0 56px' }}>
+      {b.items.map((it, i) => {
+        const cols = b.cols ?? b.items.length;
+        // A short last row stretches its final cell so the panel has no empty gaps.
+        const span = i === b.items.length - 1 && b.items.length % cols ? cols - ((b.items.length - 1) % cols) : 1;
+        return (
+          <div key={i} style={{ background: 'var(--paper)', padding: it.img ? '12px 12px 26px' : '26px 28px 28px', gridColumn: span > 1 ? `span ${span}` : undefined }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {it.img && <img src={it.img} alt={it.alt ?? ''} loading="lazy" style={{ display: 'block', width: '100%', aspectRatio: it.ratio ?? '16 / 10', objectFit: 'cover', borderRadius: 12, margin: '0 0 18px' }} />}
+            <div style={it.img ? { padding: '0 14px' } : undefined}>
+              {it.stat
+                ? <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 34, lineHeight: 1, color: 'var(--accent)', margin: '0 0 16px', whiteSpace: 'nowrap' }}>{it.stat}</p>
+                : <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', color: 'var(--accent)', margin: '0 0 14px' }}>{String(i + 1).padStart(2, '0')}</p>}
+              <p style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', color: 'var(--ink)', margin: '0 0 8px', lineHeight: 1.3 }}>{it.title}</p>
+              {it.text && <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)', margin: 0 }}>{it.text}</p>}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   ) : (
     <ol style={{ listStyle: 'none', padding: 0, margin: '8px 0 32px' }}>
@@ -403,6 +431,20 @@ function Block({ b, numbered = true }) {
       ])}
     </div>
   );
+  // Numbered problem cards in a hairline grid (two per row; one on phones).
+  if (b.type === 'problems') return (
+    <div className="cs-stack" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.items.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden', margin: '8px 0 24px' }}>
+      {b.items.map((it, i) => (
+        <div key={i} style={{ background: 'var(--paper)', padding: '28px 30px 30px' }}>
+          <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', color: 'var(--accent)', margin: 0 }}>{String(i + 1).padStart(2, '0')}</p>
+          <p style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '16px 0 8px' }}>{it.title}</p>
+          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)', margin: 0, maxWidth: 420 }}>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+  if (b.type === 'map') return <SystemMap b={b} />;
+  if (b.type === 'compare') return <BeforeAfter b={b} />;
   if (b.type === 'cms') return <CmsMock b={b} />;
   // Any React element (interactive demos, iframes). Wide unless `wide: false`.
   if (b.type === 'node') return <div style={{ margin: b.margin ?? '24px 0 0' }}>{b.node}</div>;
@@ -415,28 +457,27 @@ function Block({ b, numbered = true }) {
   );
   if (b.type === 'inplay') return <InPlayMock b={b} />;
   // A problem and how it was handled: numbered title, then label/text rows.
+  // Hairline-separated, no outer card: label + title, one diagram panel, then the rows as columns.
   if (b.type === 'issue') return (
-    <div className="cs-issue" style={{ ...card, borderRadius: 20, padding: '24px 28px 10px', margin: '0 0 16px' }}>
-      <p style={{ display: 'flex', gap: 14, alignItems: 'baseline', margin: '0 0 14px' }}>
-        <span style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 26, lineHeight: 1, color: 'var(--accent)' }}>{b.number}</span>
-        <span style={{ fontSize: 20, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)' }}>{b.title}</span>
-      </p>
+    <div className="cs-issue" style={{ borderTop: '1px solid var(--line)', padding: '28px 0 40px' }}>
+      <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--accent)', margin: '0 0 10px' }}>Issue {String(b.number).padStart(2, '0')}</p>
+      <p style={{ fontSize: 22, fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '0 0 20px' }}>{b.title}</p>
       {b.visual && (
-        <div className="cs-issue-visual" style={{ background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 14, padding: '18px 18px 16px', margin: '0 0 8px' }}>
+        <div className="cs-issue-visual" style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 16, padding: '22px 22px 18px', margin: '0 0 24px' }}>
           {b.visual.type === 'timeline' ? <Timeline v={b.visual} /> : <Swap v={b.visual} />}
         </div>
       )}
-      <dl style={{ margin: 0 }}>
+      <dl className="cs-issue-rows" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.rows.length}, minmax(0, 1fr))`, margin: 0 }}>
         {b.rows.map((r, i) => (
-          <div key={i} className="cs-dl" style={{ display: 'grid', gridTemplateColumns: '88px 1fr', gap: 20, padding: '14px 0', borderTop: '1px solid var(--line)' }}>
-            <dt style={{ ...caption, color: (r.accent ?? i === b.rows.length - 1) ? 'var(--accent)' : 'var(--ink-mute)', paddingTop: 2 }}>{r.label}</dt>
-            <dd style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: 'var(--ink-soft)' }}>{r.text}</dd>
+          <div key={i} className="cs-issue-row" style={{ padding: i ? '0 0 0 22px' : '0 22px 0 0', borderLeft: i ? '1px solid var(--line)' : 0, paddingRight: i < b.rows.length - 1 ? 22 : 0 }}>
+            <dt style={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: (r.accent ?? i === b.rows.length - 1) ? 'var(--accent)' : 'var(--ink-mute)', margin: '0 0 8px' }}>{r.label}</dt>
+            <dd style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)' }}>{r.text}</dd>
           </div>
         ))}
       </dl>
     </div>
   );
-  if (b.type === 'h3') return <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 400, letterSpacing: '-0.01em', color: 'var(--ink)', margin: '28px 0 12px', lineHeight: 1.25 }}>{b.text}</h3>;
+  if (b.type === 'h3') return <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: 20, fontWeight: 400, letterSpacing: '-0.01em', color: 'var(--ink)', margin: '44px 0 12px', lineHeight: 1.25 }}>{b.text}</h3>;
   // Prose rows: hairline-divided, no boxes. Title left, text right.
   if (b.type === 'ul') return (
     <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 20px' }}>
@@ -563,6 +604,14 @@ function Block({ b, numbered = true }) {
       ))}
     </div>
   );
+  // Full-width 16:9 feature film with player controls; mobileSrc swaps in a lighter file on phones.
+  if (b.type === 'video' && b.full) return (
+    <video key={b.src} autoPlay muted loop playsInline controls preload="metadata" poster={b.poster} aria-label={b.alt}
+      style={{ width: '100%', aspectRatio: '16 / 9', margin: '24px 0 0', borderRadius: 20, border: '1px solid var(--line)', background: 'var(--surface)', display: 'block' }}>
+      {b.mobileSrc && <source src={b.mobileSrc} type="video/mp4" media="(max-width: 768px)" />}
+      <source src={b.src} type="video/mp4" />
+    </video>
+  );
   // One or more looping, muted product clips side by side.
   if (b.type === 'video') return (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center', margin: '24px 0 0' }}>
@@ -615,7 +664,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
   const subline = [(project.category ?? []).join(' · '), project.season, project.duration].filter(Boolean);
 
   return (
-    <div className={embedded ? undefined : 'paper-shell theme-paper min-h-screen -mt-20 pt-28 pb-20'} style={{ overflowX: 'hidden', '--accent': project.accent ?? '#C2410C', ...(embedded && { paddingBottom: 48 }) }}>
+    <div className={embedded ? undefined : 'paper-shell theme-paper min-h-screen -mt-20 pt-28 pb-20'} style={{ overflowX: 'clip', '--accent': project.accent ?? '#C2410C', ...(embedded && { paddingBottom: 48 }) }}>
       {!embedded && <SectionRail items={rail} next={next} />}
 
       <style>{`
@@ -625,6 +674,12 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         .lab-shell h2.cs-h2 { font-family: var(--font-serif) !important; font-size: 34px !important; font-weight: 300 !important; letter-spacing: 0 !important; }
         .lab-shell .lab-next { max-width: 888px !important; }
         @media (min-width: 768px) { .cs-zoom-img { max-width: calc(100vw - 32px) !important; } }
+        /* Section headings run to the wide column's right edge (keeping the prose's left edge), so fewer wrap */
+        @media (min-width: 900px) { .cs-h2 { margin-right: -80px !important; } }
+        .cs-back { transition: color .2s ease; }
+        .cs-back:hover { color: var(--ink) !important; }
+        .cs-back-arrow { transition: transform .2s ease; }
+        .cs-back:hover .cs-back-arrow { transform: translateX(-3px); }
         @media (max-width: 640px) {
           .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .cs-stack { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
@@ -640,8 +695,10 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           .cs-ig > div { position: static !important; transform: none !important; width: auto !important; box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important; }
           .cs-dl { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
           .cs-parts { grid-template-columns: minmax(0, 1fr) !important; }
-          .cs-issue { padding: 20px 18px 6px !important; }
+          .cs-issue { padding: 24px 0 28px !important; }
           .cs-issue-visual { padding: 14px 12px 12px !important; }
+          .cs-issue-rows { grid-template-columns: minmax(0, 1fr) !important; row-gap: 16px; }
+          .cs-issue-row { padding: 0 !important; border-left: 0 !important; }
           .cs-tl-bar { padding: 0 6px !important; font-size: 11.5px !important; }
           .cs-tl-lane { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
           .cs-parts-link { height: 28px; justify-content: center; margin-top: 0 !important; }
@@ -653,16 +710,36 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           .cs-flow-step { flex-direction: column; flex: none !important; align-items: stretch !important; }
           .cs-flow-box { flex: none !important; }
           .cs-flow-arrow { align-self: center; transform: rotate(90deg); padding: 4px 0 !important; }
+          .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .cs-fact { padding-left: 0 !important; border-left: 0 !important; }
+          .cs-fact:nth-child(even) { padding-left: 16px !important; border-left: 1px solid var(--line) !important; }
+          .cs-fact:nth-child(n+3) { border-top: 1px solid var(--line); }
         }
       `}</style>
       {/* Hero */}
       <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0', textAlign: 'center' }}>
+        {!embedded && (
+          <Link href="/projects" className="cs-back" style={{ ...label, fontSize: 11, letterSpacing: '0.2em', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
+            <Arrow dir="left" className="cs-back-arrow" />All projects
+          </Link>
+        )}
         <h1 className="cs-title" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(32px, 6vw, 41px)', lineHeight: 1.1, color: 'var(--ink)', margin: '0 0 24px', textWrap: 'balance' }}>
           {project.heroTitle ?? project.title}
         </h1>
         <p className="cs-meta" style={{ ...label, margin: 0, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
           {subline.map((s, i) => <span key={i}>{s}{i < subline.length - 1 && <span className="cs-meta-dot" aria-hidden style={{ marginLeft: 14 }}>·</span>}</span>)}
         </p>
+        {/* Facts strip: label/value columns between hairlines */}
+        {project.facts?.length > 0 && (
+          <dl className="cs-facts" style={{ display: 'grid', gridTemplateColumns: `repeat(${project.facts.length}, minmax(0, 1fr))`, borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', margin: '36px 0 0', textAlign: 'left' }}>
+            {project.facts.map(([k, v], i) => (
+              <div key={k} className="cs-fact" style={{ padding: '16px 0 16px 18px', borderLeft: i ? '1px solid var(--line)' : 0, paddingLeft: i ? 18 : 0 }}>
+                <dt style={{ ...label, fontSize: 10.5, letterSpacing: '0.2em', margin: '0 0 6px' }}>{k}</dt>
+                <dd style={{ margin: 0, fontSize: 15, lineHeight: 1.4, color: 'var(--ink)' }}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </header>
 
       <div style={{ maxWidth: 888, margin: '0 auto', padding: '0 24px' }}>
@@ -685,43 +762,47 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         )}
         {project.launch?.secondary && (
           <p style={{ textAlign: 'center', margin: '12px 0 0', fontSize: 14 }}>
-            <a href={project.launch.secondary.href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink-soft)', textDecoration: 'underline' }}>{project.launch.secondary.label}</a>
+            <a href={project.launch.secondary.href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink-soft)', textDecoration: 'underline' }}>{project.launch.secondary.label} <Arrow dir="up-right" /></a>
           </p>
         )}
 
-        {/* Bento: summary + meta, then stats */}
-        <div style={{ display: 'grid', gridTemplateColumns: meta.length ? '1.1fr 1fr' : '1fr', gap: 12, marginTop: 24 }}>
-          <Reveal style={{ ...card, padding: 28 }}>
-            <p style={{ ...label, margin: '0 0 12px' }}>Summary</p>
-            <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--ink)', margin: 0 }}>{project.heroDescription ?? project.description}</p>
-          </Reveal>
-          {meta.length > 0 && <Reveal delay={120} style={{ ...card, padding: 28, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px 28px', alignContent: 'start' }}>
-            {meta.map(([k, v]) => (
-              <div key={k}>
-                <p style={{ ...label, margin: '0 0 6px' }}>{k}</p>
-                <p style={{ fontSize: 16, lineHeight: 1.45, color: 'var(--ink)', margin: 0 }}>{v}</p>
+        {/* Summary + meta + stats in one hairline-split panel (matches the facts strip and problem cards) */}
+        <Reveal style={{ marginTop: 24 }}>
+          <div className="cs-stats" style={{ display: 'grid', gridTemplateColumns: `repeat(${project.impactStats?.length || 1}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden' }}>
+            <div style={{ gridColumn: '1 / -1', background: 'var(--paper)', padding: '26px 30px 28px' }}>
+              <p style={{ ...label, fontSize: 11, letterSpacing: '0.2em', color: 'var(--accent)', margin: '0 0 12px' }}>Summary</p>
+              <p style={{ fontSize: 19, lineHeight: 1.55, color: 'var(--ink)', margin: 0, maxWidth: 680 }}>{project.heroDescription ?? project.description}</p>
+            </div>
+            {meta.length > 0 && (
+              <div className="cs-stack" style={{ gridColumn: '1 / -1', background: 'var(--paper)', padding: '22px 30px', display: 'grid', gridTemplateColumns: `repeat(${Math.min(meta.length, 4)}, minmax(0, 1fr))`, gap: '18px 28px' }}>
+                {meta.map(([k, v]) => (
+                  <div key={k}>
+                    <p style={{ ...label, fontSize: 10.5, letterSpacing: '0.2em', margin: '0 0 6px' }}>{k}</p>
+                    <p style={{ fontSize: 15, lineHeight: 1.45, color: 'var(--ink)', margin: 0 }}>{v}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {(project.impactStats ?? []).map((s, i) => (
+              <div key={i} style={{ background: 'var(--paper)', padding: '22px 26px 24px' }}>
+                <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1, whiteSpace: 'nowrap', color: 'var(--accent)', margin: '0 0 14px' }}><CountUp value={s.value} /></p>
+                <p style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.5, color: 'var(--ink-mute)', margin: 0 }}>{s.label}</p>
               </div>
             ))}
-          </Reveal>}
-        </div>
-        {project.impactStats?.length > 0 && (
-          <div className="cs-stats" style={{ display: 'grid', gridTemplateColumns: `repeat(${project.impactStats.length}, 1fr)`, gap: 12, marginTop: 12 }}>
-            {project.impactStats.map((s, i) => (
-              <Reveal key={i} delay={i * 120} style={{ ...card, padding: '22px 22px 24px' }}>
-                <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1, whiteSpace: 'nowrap', color: 'var(--accent)', margin: '0 0 12px' }}><CountUp value={s.value} /></p>
-                <p style={{ fontSize: 14, lineHeight: 1.45, color: 'var(--ink)', fontWeight: 500, margin: 0 }}>{s.label}</p>
-              </Reveal>
-            ))}
           </div>
-        )}
+        </Reveal>
 
         {/* Sections: eyebrow + statement heading, then one reading column; visuals break out wide */}
         <div style={{ maxWidth: 840, margin: '0 auto' }}>
         {sections.map((sec, i) => (
           <section key={sec.id} id={sec.id} style={{ scrollMarginTop: 100, marginTop: 96 }}>
             <div style={READ}>
-              <Reveal><p style={{ ...label, margin: '0 0 16px' }}>{String(i + 1).padStart(2, '0')} · {sec.eyebrow ?? sec.heading}</p></Reveal>
-              <Reveal delay={100}><h2 className="cs-h2" data-toc={sec.tocLabel ?? sec.eyebrow ?? undefined} style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 34, lineHeight: 1.15, color: 'var(--ink)', margin: '0 0 32px', textWrap: 'balance' }}>{sec.heading}</h2></Reveal>
+              <Reveal>
+                <p style={{ ...label, color: 'var(--accent)', letterSpacing: '0.2em', margin: '0 0 12px' }}>{String(i + 1).padStart(2, '0')} · {sec.eyebrow ?? sec.heading}</p>
+                <span aria-hidden style={{ display: 'block', width: 32, height: 2, background: 'var(--accent)', margin: '0 0 22px' }} />
+              </Reveal>
+              <Reveal delay={100}><h2 className="cs-h2" data-toc={sec.tocLabel ?? sec.eyebrow ?? undefined} style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 34, lineHeight: 1.15, color: 'var(--ink)', margin: sec.sub ? '0 0 12px' : '0 0 32px', textWrap: 'pretty' }}>{sec.heading}</h2></Reveal>
+              {sec.sub && <Reveal delay={150}><p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ink-mute)', margin: '0 0 32px' }}>{sec.sub}</p></Reveal>}
             </div>
             <div>
               {sec.blocks.map((b, bi) => (

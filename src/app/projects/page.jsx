@@ -4,7 +4,6 @@ import Link from 'next/link';
 import projects from '@/data/projects';
 
 function ProjectCard({ project }) {
-  const displayCategory = project.category.find((c) => c !== 'B2B') ?? project.category[0];
   return (
     <Link href={`/projects/${project.slug}`} className="proj-card is-link" style={{ textDecoration: 'none', height: '100%' }}>
       <div className="proj-media" style={{ aspectRatio: '16 / 10', background: project.gradient }}>
@@ -15,9 +14,6 @@ function ProjectCard({ project }) {
         <span className="proj-cta">View case study</span>
       </div>
       <div style={{ padding: '14px 6px 6px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        {displayCategory && (
-          <span className="proj-tag" style={{ alignSelf: 'flex-start', marginBottom: 10, fontSize: 10 }}>{displayCategory}</span>
-        )}
         <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 20, fontWeight: 400, color: 'var(--ink)', lineHeight: 1.25, margin: '0 0 12px', flex: 1 }}>
           {project.title}
         </h2>

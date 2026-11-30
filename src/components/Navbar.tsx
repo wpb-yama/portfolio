@@ -7,6 +7,7 @@ import { Menu, ChevronDown, X } from "lucide-react";
 import projects from "@/data/projects";
 import { labItems } from "@/data/labs";
 import articles from "@/data/articles";
+import Arrow from "@/components/Arrow";
 
 type MenuItem = { href: string; title: string; image?: string };
 const articleLabels: Record<string, string> = {
@@ -132,7 +133,7 @@ export default function Navbar() {
               ))}
               <div style={{ borderTop: "1px solid var(--line)", margin: "6px 12px" }} />
               <Link href={menu} className="block hover:bg-[var(--line)] transition-colors" style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)" }}>
-                {menus[menu].all} →
+                {menus[menu].all} <Arrow />
               </Link>
             </div>
             {(() => {
@@ -196,7 +197,7 @@ export default function Navbar() {
                       style={{ padding: "10px 12px", borderRadius: 12, fontSize: 16, color: active ? "var(--ink)" : "var(--ink-mute)", background: active ? "var(--line)" : "transparent" }}
                     >
                       <span>{String(i + 1).padStart(2, "0")}. {label}</span>
-                      <span>→</span>
+                      <Arrow />
                     </Link>
                   );
                 })}

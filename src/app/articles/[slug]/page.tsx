@@ -4,6 +4,7 @@ import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
 import NextUp from "@/components/NextUp";
 import Link from "next/link";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import Arrow from "@/components/Arrow";
 
 // ── Static params ──────────────────────────────────────────────────────────────
 
@@ -128,7 +129,7 @@ export default async function ArticlePage({
         {/* ── Article header ────────────────────────────────────────────────── */}
         <div style={{ marginBottom: 32 }}>
           <Link href="/articles" className="label-mono inline-block" style={{ margin: "0 0 20px", textDecoration: "none" }}>
-            ← Articles
+            <Arrow dir="left" /> Articles
           </Link>
           <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: 16 }}>
             <span className="proj-tag">{article.category}</span>
