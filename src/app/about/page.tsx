@@ -7,6 +7,8 @@ import TechStack from "@/components/TechStack";
 import Testimonials from "@/components/Testimonials";
 import LetsTalk from "@/components/LetsTalk";
 import FanCards, { type FanCard } from "@/components/FanCards";
+import { geist, geistMono } from "@/lib/fonts";
+import { BlueprintOverlay } from "@/components/Blueprint";
 
 // Photos for the fan at the top of the page, left to right. Add new ones here.
 const aboutCards: FanCard[] = [
@@ -21,7 +23,7 @@ export default function AboutPage() {
   return (
     <>
     {/* -mt-20 pulls the paper background up under the layout's top offset */}
-    <div className="paper-shell theme-paper min-h-screen -mt-20 pt-6">
+    <div className={`paper-shell theme-paper geist-page ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-6`}>
 
 
       {/* ── Photo fan ───────────────────────────────────────────────────────── */}
@@ -33,9 +35,7 @@ export default function AboutPage() {
       <section style={{ background: "transparent", padding: "2rem 0 3rem" }}>
         <div className="max-w-[1100px] mx-auto px-6">
           <div>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold text-ink tracking-tight">About Me</h2>
-          </div>
+          <h2 className="gp-h2" style={{ marginBottom: 16 }}>About me</h2>
 
           <p className="text-[15px] text-ink-soft leading-[1.8] mb-5">
             Based in England, I have 8+ years of experience building and scaling digital products in iGaming, from early‑stage start‑ups to software used by millions.
@@ -65,6 +65,7 @@ export default function AboutPage() {
 
       {/* ── Contact ────────────────────────────────────────────────────────── */}
       <LetsTalk />
+      <BlueprintOverlay drawing="About" />
 
     </div>
     </>

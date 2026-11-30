@@ -16,7 +16,7 @@ export default function CopyLinkButton() {
     <button
       onClick={copy}
       className="inline-flex items-center gap-2 hover:text-ink transition-colors"
-      style={{ fontSize: 13, color: "var(--ink-mute)" }}
+      style={{ fontSize: 13, color: "var(--ink-soft)" }}
     >
       <Link2 size={15} />
       {copied ? "Copied" : "Copy link"}

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import projects from "@/data/projects";
-import Arrow from "@/components/Arrow";
 
 // Card media (video/image) per project slug
 const media: Record<string, string> = {
@@ -12,33 +11,13 @@ const media: Record<string, string> = {
   reveals: "/images/reveals/messi_art.jpg",
 };
 
-// Short card-sized stats (full versions live on each project page)
-const stats: Record<string, { value: string; label: string }[]> = {
-  "social-proofing-the-casino": [
-    { value: "2", label: "New widgets" },
-    { value: "1 tap", label: "Win to game" },
-    { value: "GTM", label: "Tracking live" },
-  ],
-  "casino-rebuild": [
-    { value: "1 mo", label: "Brief to Live" },
-    { value: "8", label: "New widgets" },
-    { value: "~20%", label: "Longer session" },
-  ],
-  "sportsbook-rebuild": [
-    { value: "1 mo", label: "Brief to Live" },
-    { value: "4", label: "New widgets" },
-    { value: "65%", label: "Bets in-play" },
-  ],
-  pickem: [
-    { value: "10 mo", label: "Brief to live" },
-    { value: "5", label: "Continents" },
-    { value: "3", label: "Aggregator deals" },
-  ],
-  reveals: [
-    { value: "30%+", label: "Daily logins" },
-    { value: "AI", label: "Personalised" },
-    { value: "3 mo", label: "Idea to shipped" },
-  ],
+// The single strongest outcome per card (full stats live on each project page)
+const lead: Record<string, { value: string; label: string }> = {
+  "social-proofing-the-casino": { value: "1 tap", label: "from a win to the game" },
+  "casino-rebuild": { value: "~20%", label: "longer sessions" },
+  "sportsbook-rebuild": { value: "65%", label: "of bets placed in-play" },
+  pickem: { value: "5", label: "continents live" },
+  reveals: { value: "30%+", label: "more daily logins" },
 };
 
 // Card-specific descriptions (project data keeps the longer versions)
@@ -83,19 +62,10 @@ export default function FeaturedProjectsList() {
   return (
     <section style={{ padding: "3rem 0" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
-        <div className="mb-5 flex items-start justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>Featured Projects</h2>
-            <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
-              A selection of product work
-            </p>
-          </div>
-          <Link
-            href="/projects"
-            className="label-mono"
-            style={{ flexShrink: 0, whiteSpace: "nowrap", border: "1px solid var(--line)", borderRadius: 9999, padding: "8px 16px", fontSize: 11, color: "var(--ink-soft)", textDecoration: "none" }}
-          >
-            Projects ({(projects as Project[]).length}) <Arrow />
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <h2 className="gp-h2">Featured projects</h2>
+          <Link href="/projects" className="gp-all hover:bg-surface transition-colors">
+            All projects ({(projects as Project[]).length})
           </Link>
         </div>
 
@@ -108,43 +78,20 @@ export default function FeaturedProjectsList() {
                 ) : (
                   <div style={{ width: "100%", height: "100%", background: p.gradient }} />
                 )}
-                <span className="proj-cta">View case study</span>
               </div>
 
               <div className="flex items-start justify-between gap-3" style={{ marginTop: 16 }}>
-                <h3 style={{ fontFamily: "var(--font-serif)", fontSize: 24, fontWeight: 400, lineHeight: 1.1, margin: 0 }}>
-                  {p.title}
-                </h3>
+                <h3 className="gp-h3">{p.title}</h3>
               </div>
-              <p className="proj-desc" style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-soft)", margin: "8px 0 0" }}>
+              <p className="proj-desc" style={{ fontSize: 15, lineHeight: 1.5, color: "var(--ink-soft)", margin: "6px 0 0" }}>
                 {descriptions[p.slug] ?? p.description}
               </p>
 
-              <div className="proj-stats">
-                {(stats[p.slug] ?? p.impactStats ?? []).slice(0, 3).map((s) => (
-                  <div key={s.label}>
-                    <div style={{ fontFamily: "var(--font-serif)", fontSize: 20, lineHeight: 1.1 }}>{s.value}</div>
-                    <div className="label-mono" style={{ fontSize: 10, marginTop: 4 }}>{s.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="proj-more">
-                <div>
-                  <dl className="proj-meta">
-                    <dt>Role</dt>
-                    <dd>{p.role ?? "Product Manager"}</dd>
-                    <dt>Timeframe</dt>
-                    <dd>{[p.season ?? p.dateRange, p.duration].filter(Boolean).join(" · ")}</dd>
-                    {p.heroAward && (
-                      <>
-                        <dt>Award</dt>
-                        <dd>{p.heroAward.title}</dd>
-                      </>
-                    )}
-                  </dl>
-                </div>
-              </div>
+              {lead[p.slug] && (
+                <p className="gp-lead">
+                  <strong>{lead[p.slug].value}</strong> {lead[p.slug].label}
+                </p>
+              )}
             </Link>
           ))}
         </div>

@@ -5,7 +5,18 @@ import Link from 'next/link';
 import Arrow from '@/components/Arrow';
 
 // Left rail: avatar + one tick per section (scroll-spy), label on hover.
-export default function SectionRail({ items, next = null }) {
+// back / next default to project case studies; articles and labs pass their own.
+// next: { title, href } (or { title, slug } for a project)
+/**
+ * @param {{
+ *   items: { id: string, text: string }[],
+ *   next?: { title: string, href?: string, slug?: string } | null,
+ *   back?: { href: string, label: string },
+ *   nextLabel?: string,
+ * }} props
+ */
+export default function SectionRail({ items, next = null, back = { href: '/projects', label: 'All projects' }, nextLabel = 'Next case' }) {
+  const nextHref = next ? next.href ?? `/projects/${next.slug}` : null;
   const [active, setActive] = useState('');
   useEffect(() => {
     const obs = items.map(({ id }) => {
@@ -54,8 +65,8 @@ export default function SectionRail({ items, next = null }) {
         .toc-item { transition: color .2s ease, border-color .2s ease, padding-left .2s ease; }
         .toc-item:not([aria-current]):hover, .toc-item:not([aria-current]):focus-visible { color: var(--ink) !important; border-left-color: var(--ink-mute) !important; padding-left: 18px !important; }
       `}</style>
-      <Link href="/projects" className="toc-back" style={{ display: 'inline-block', fontSize: 12, color: 'var(--ink-mute)', textDecoration: 'none', margin: '0 0 22px' }}><Arrow dir="left" /> All projects</Link>
-      <p style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--ink-mute)', margin: '0 0 14px' }}>Contents</p>
+      <Link href={back.href} className="toc-back" style={{ display: 'inline-block', fontSize: 12, color: 'var(--ink-mute)', textDecoration: 'none', margin: '0 0 22px' }}><Arrow dir="left" /> {back.label}</Link>
+      <p className="toc-label" style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--ink-mute)', margin: '0 0 14px' }}>Contents</p>
       <nav style={{ borderLeft: '1px solid var(--line)' }}>
         {items.map(({ id, text }) => {
           const on = active === id;
@@ -69,8 +80,8 @@ export default function SectionRail({ items, next = null }) {
         })}
       </nav>
       {next && (
-        <Link href={`/projects/${next.slug}`} className="hover:text-[var(--ink)] transition-colors" style={{ display: 'block', margin: '18px 0 0', fontSize: 12, color: 'var(--ink-mute)', textDecoration: 'none' }}>
-          Next case <Arrow /> <span style={{ color: 'var(--ink-soft)' }}>{next.title}</span>
+        <Link href={nextHref} className="hover:text-[var(--ink)] transition-colors" style={{ display: 'block', margin: '18px 0 0', fontSize: 12, color: 'var(--ink-mute)', textDecoration: 'none' }}>
+          {nextLabel} <Arrow /> <span style={{ color: 'var(--ink-soft)' }}>{next.title}</span>
         </Link>
       )}
     </aside>
@@ -109,8 +120,8 @@ export default function SectionRail({ items, next = null }) {
           <a href="mailto:wpb665@gmail.com" className="hover:bg-[var(--line)] transition-colors" style={{ ...foot, textDecoration: 'none' }}><Ico d="M3 6h18v12H3z M3 7l9 6 9-6" />Contact me</a>
           <button onClick={share} className="hover:bg-[var(--line)] transition-colors" style={foot}><Ico d="M12 15V3 M7.5 7.5L12 3l4.5 4.5 M5 12v8h14v-8" />{copied ? 'Link copied' : 'Share'}</button>
           {next && (
-            <Link href={`/projects/${next.slug}`} className="hover:bg-[var(--line)] transition-colors" style={{ ...foot, textDecoration: 'none', overflow: 'hidden', whiteSpace: 'nowrap' }}>
-              <Ico d="M5 12h14 M13 6l6 6-6 6" /><span style={{ color: 'var(--ink)' }}>Next case</span> <span style={{ color: 'var(--ink-mute)', overflow: 'hidden', textOverflow: 'ellipsis' }}>· {next.title}</span>
+            <Link href={nextHref} className="hover:bg-[var(--line)] transition-colors" style={{ ...foot, textDecoration: 'none', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+              <Ico d="M5 12h14 M13 6l6 6-6 6" /><span style={{ color: 'var(--ink)' }}>{nextLabel}</span> <span style={{ color: 'var(--ink-mute)', overflow: 'hidden', textOverflow: 'ellipsis' }}>· {next.title}</span>
             </Link>
           )}
         </>

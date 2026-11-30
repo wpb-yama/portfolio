@@ -153,12 +153,7 @@ export default function Testimonials() {
       `}</style>
 
       <div className="max-w-[1100px] mx-auto px-6">
-        <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>
-          What People Say
-        </h2>
-        <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: "0 0 20px", lineHeight: 1.5 }}>
-          Kind words from colleagues and collaborators
-        </p>
+        <h2 className="gp-h2" style={{ marginBottom: 20 }}>What people say</h2>
 
         <div
           ref={ref}
@@ -196,7 +191,7 @@ export default function Testimonials() {
                 <div>
                   <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", margin: 0 }}>{t.name}</p>
                   <p style={{ fontSize: 12, color: "var(--ink-mute)", margin: "2px 0 0" }}>
-                    {t.role} &middot; {t.company}
+                    {t.role}, {t.company}
                   </p>
                 </div>
               </figcaption>

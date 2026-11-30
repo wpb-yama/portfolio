@@ -22,7 +22,7 @@
 }
 
 /* Warm "paper" design tokens (homepage first; other pages opt in later).
-   --accent is overridden per article/project, never globally. */
+   --accent is the site-wide sakura (--site-accent). */
 :root {
   --paper: #f1efe9;
   --surface: #EAE6DB;
@@ -32,7 +32,9 @@
   --ink: #242424;
   --ink-soft: #666666;
   --ink-mute: #8A8A8A;
-  --accent: #C2410C;
+  /* Sakura, from the hero banner; one accent across the site */
+  --site-accent: #A8325A;
+  --accent: var(--site-accent);
   --radius-card: 20px;
 }
 
@@ -62,6 +64,328 @@
   font-family: var(--font-serif);
   font-weight: 400;
 }
+/* New design (.geist-page: homepage + about): Geist type and a lighter warm background.
+   :has() lets the page background, body and navbar pick up the colour too. */
+:root:has(.geist-page) {
+  --paper: #f4f2ef;
+  --background: #f4f2ef;
+  /* muted text: warm grey that passes 4.5:1 on the page and cards (#8A8A8A was ~3.1:1) */
+  --ink-mute: #706b64;
+  /* navbar colours; Navbar.tsx falls back to --surface / --line on other pages */
+  --nav-bg: #f4f2ef;
+  --nav-border: #dfdcd6;
+  /* selected = raised card-coloured pill; hover / open menu / highlighted row = faint ink tint */
+  --nav-active-bg: #fbfaf8;
+  --nav-active-fg: #1e1b18;
+  --nav-active-ring: 0 0 0 1px #e6e3dd, 0 1px 2px rgba(30, 27, 24, 0.06);
+  --nav-hover: rgba(30, 27, 24, 0.06);
+}
+.geist-page {
+  --font-sans: var(--font-geist), Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-geist), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* picked up by components that otherwise hard-code their fonts (LetsTalk) */
+  --gp-mono: var(--font-mono);
+  --gp-display: var(--font-serif);
+  font-family: var(--font-sans);
+}
+.geist-page :is(h1, h2, h3, h4) {
+  letter-spacing: -0.02em;
+}
+/* New-design surfaces: cards sit lighter than the page, image wells a touch below it.
+   Sakura accent taken from the hero banner (6.4:1 with white text). */
+.geist-page {
+  --surface: #fbfaf8;
+  --line: #e6e3dd;
+  --surface-strong: #efece7;
+  --accent: #A8325A;
+}
+
+/* Type scale: name 44 / section 24 / card 18 / body 15 */
+.geist-page .gp-h2 {
+  font-size: 24px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1;
+  color: var(--ink); margin: 0;
+}
+.geist-page .gp-h3 {
+  font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2;
+  color: var(--ink); margin: 0;
+}
+@media (max-width: 639px) { .geist-page .gp-h2 { font-size: 22px; white-space: nowrap; } }
+.geist-page .ph-name { font-weight: 500; letter-spacing: -0.03em; }
+/* "All projects (7)" etc: sentence case, no arrow */
+.geist-page .gp-all {
+  flex-shrink: 0; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 9999px; padding: 7px 14px;
+  font-size: 13px; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+}
+/* The one outcome shown per featured project */
+.geist-page .gp-lead {
+  margin: auto 0 0; padding-top: 14px;
+  font-size: 14px; color: var(--ink-soft);
+}
+.geist-page .gp-lead strong { font-weight: 600; color: var(--ink); }
+
+/* Labels: sentence-case sans instead of tracked uppercase mono */
+.geist-page .label-mono {
+  font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-size: 13px !important;
+}
+.geist-page .lt-label {
+  font-family: var(--font-sans) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+
+/* Hover: just the lift; no image zoom (the cards have no hover label) */
+.geist-page .proj-card.is-link:hover .proj-media > :is(img, video) { transform: none; }
+
+/* Three cards per row from tablet up, so there's no orphan in a 2-column row */
+@media (min-width: 768px) {
+  .geist-page .proj-grid--3 { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+}
+
+/* Article rows (components/ArticleList.tsx): /articles and the homepage list */
+.geist-page .gp-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.geist-page .gp-row { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.geist-page .gp-row-link {
+  display: flex; align-items: baseline; gap: 24px;
+  margin: 0 -12px; padding: 14px 12px; border-radius: 14px;
+  text-decoration: none; transition: background-color 0.15s ease;
+}
+.geist-page .gp-row-link:hover { background: var(--nav-hover); }
+.geist-page .gp-row-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.geist-page .gp-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.geist-page .gp-row-excerpt { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.geist-page .gp-row-date {
+  flex-shrink: 0; white-space: nowrap;
+  font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+}
+/* ── Article pages (app/articles/[slug]) ─────────────────────────────────
+   Reading first: 17px ink body on a 640px measure (~70 characters a line). */
+.gp-article .ga-col { max-width: 688px; margin: 0 auto; padding: 40px 24px 80px; }
+.gp-article .ga-header { margin-bottom: 40px; }
+.gp-article .ga-back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px;
+  font-size: 14px; color: var(--ink-soft); text-decoration: none; transition: color 0.15s ease;
+}
+.gp-article .ga-back:hover { color: var(--ink); }
+.gp-article .ga-title {
+  margin: 0 0 16px; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);
+}
+@media (max-width: 639px) { .gp-article .ga-title { font-size: 32px; } }
+.gp-article .ga-standfirst { margin: 0 0 28px; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+.gp-article .ga-byline { display: flex; align-items: center; gap: 12px; }
+.gp-article .ga-byline > img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.gp-article .ga-byline > div { flex: 1; min-width: 0; }
+.gp-article .ga-author { margin: 0; font-size: 14px; font-weight: 500; color: var(--ink); }
+.gp-article .ga-meta { margin: 2px 0 0; font-size: 13px; color: var(--ink-soft); }
+.gp-article .ga-hero {
+  display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 48px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
+}
+.gp-article .ga-body { font-size: 17px; line-height: 1.7; color: var(--ink); }
+.gp-article .ga-p { margin: 0 0 22px; }
+.gp-article .ga-lead { font-size: 20px; line-height: 1.55; }
+.gp-article .ga-h2 {
+  margin: 56px 0 16px; scroll-margin-top: 96px;
+  font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink);
+}
+.gp-article .ga-h3 {
+  margin: 36px 0 12px; scroll-margin-top: 96px;
+  font-size: 19px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; color: var(--ink);
+}
+.gp-article .ga-quote {
+  margin: 32px 0; padding-left: 20px; border-left: 2px solid var(--accent);
+  font-size: 21px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.45; color: var(--ink);
+}
+.gp-article .ga-list { margin: 0 0 22px; padding-left: 22px; list-style: disc; }
+.gp-article .ga-list li { margin: 0 0 8px; padding-left: 4px; }
+.gp-article .ga-list li::marker { color: var(--accent); }
+.gp-article .ga-callout {
+  display: flex; gap: 12px; margin: 28px 0; padding: 16px 20px;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 16px; line-height: 1.65;
+}
+.gp-article .ga-callout p { margin: 0; color: var(--ink-soft); }
+.gp-article .ga-figure { margin: 32px 0; }
+.gp-article .ga-figure img { display: block; width: 100%; border-radius: 16px; border: 1px solid var(--line); }
+.gp-article .ga-figure figcaption { margin-top: 10px; text-align: center; font-size: 14px; color: var(--ink-soft); }
+.gp-article .ga-signoff { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink-soft); }
+.gp-article .ga-next { margin-top: 56px; }
+.gp-article .ga-next > h2 { margin-bottom: 14px; }
+/* ── Case studies (components/CaseStudyLayout.jsx) ──────────────────────
+   New design, with one deliberate second family: the light italic serif stays for
+   case-study titles, section headings, statements and the headline stats. */
+.gp-case { --font-serif: 'Gelica', 'Newsreader', Georgia, 'Times New Roman', serif; }
+.gp-case :is(.cs-title, .cs-h2) { letter-spacing: 0; }
+.gp-case .cs-next > h2 { margin: 0 0 14px; font-family: var(--font-sans); }
+.gp-case .cs-next-card { flex-direction: row; align-items: center; gap: 24px; }
+.gp-case .cs-next-card .proj-media { flex: 0 0 42%; aspect-ratio: 16 / 10; }
+.gp-case .cs-next-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-right: 12px; }
+.gp-case .cs-next-desc { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+@media (max-width: 639px) {
+  .gp-case .cs-next-card { flex-direction: column; align-items: stretch; }
+  .gp-case .cs-next-card .proj-media { flex: none; }
+  .gp-case .cs-next-text { padding: 4px 6px 6px; }
+}
+/* No caps in case studies or lab write-ups, including content blocks with their own inline styles */
+.cs-root [style*="uppercase"] { text-transform: none !important; letter-spacing: normal !important; }
+
+/* Contents rail: sentence-case label instead of tracked uppercase mono */
+.geist-page .toc-label { font-family: inherit !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* /articles: year in the left margin on desktop (sticks while its group scrolls), a heading on mobile */
+.geist-page .gp-year + .gp-year { margin-top: 40px; }
+.geist-page .gp-year-label {
+  margin: 0 0 10px; font-size: 15px; font-weight: 500; letter-spacing: 0;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+  .geist-page .gp-year { display: grid; grid-template-columns: 120px 1fr; column-gap: 24px; }
+  .geist-page .gp-year + .gp-year { margin-top: 0; }
+  .geist-page .gp-year-label { position: sticky; top: 96px; align-self: start; margin: 0; padding-top: 21px; }
+  /* one continuous rule down the list: only the first group draws a top border */
+  .geist-page .gp-year + .gp-year .gp-rows { border-top: 0; }
+}
+
+/* ── Dark theme (.geist-page pages + navbar; see lib/theme.ts) ──────────
+   Warm charcoal mirroring the light system: cards sit lighter than the page,
+   image wells darker. Text contrast on the page: ink 15:1, soft 8:1, mute 5:1. */
+:root[data-theme="dark"]:has(.geist-page) {
+  color-scheme: dark;
+  --paper: #1c1a17;
+  --background: #1c1a17;
+  --foreground: #f2efe9;
+  --ink: #f2efe9;
+  --ink-soft: #b8b1a7;
+  --ink-mute: #8f887e;
+  --line: #34302b;
+  --highlight: #3a352f;
+  --nav-bg: #1c1a17;
+  --nav-border: #36322c;
+  --nav-active-bg: #2c2925;
+  --nav-active-fg: #f2efe9;
+  --nav-active-ring: 0 0 0 1px #3d3832, 0 1px 2px rgba(0, 0, 0, 0.3);
+  --nav-hover: rgba(242, 239, 233, 0.08);
+}
+:root[data-theme="dark"] .geist-page {
+  --surface: #24211e;
+  --line: #34302b;
+  --surface-strong: #171512;
+  --accent: #d9668c;
+}
+/* Hero bits that hard-code light colours in ProfileHero.tsx */
+:root[data-theme="dark"] .geist-page .ph-role { color: var(--ink-mute); }
+:root[data-theme="dark"] .geist-page .ph-chip { color: var(--ink); }
+:root[data-theme="dark"] .geist-page .ph-tag { color: var(--ink-soft); }
+:root[data-theme="dark"] .geist-page .ph-avatar { border-color: var(--paper); background: #2a2723; }
+:root[data-theme="dark"] .geist-page .ph-c { background: var(--paper); }
+:root[data-theme="dark"] .geist-page .ph-pill { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); }
+:root[data-theme="dark"] .geist-page .ph-btn { border-color: var(--ink-soft); color: var(--ink); }
+:root[data-theme="dark"] .geist-page .ph-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) {
+  :root[data-theme="dark"] .geist-page .ph-btn:hover { background: var(--ink); color: var(--paper); }
+}
+/* Card shadows need more weight on a dark page */
+:root[data-theme="dark"] .geist-page .proj-card.is-link:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4); }
+/* About > Tools: many logos are black, so keep a light app-icon tile in dark */
+:root[data-theme="dark"] .geist-page .ts-icon { background: #f2efe9 !important; border-color: transparent !important; }
+
+/* ── Blueprint view (.geist-page pages; components/Blueprint.tsx) ───────────────────
+   The page redrawn as a technical drawing: blueprint paper with a 16px/80px grid,
+   white line work, ghosted images. Comes after the dark block so it wins in both themes. */
+:root[data-blueprint]:has(.geist-page) {
+  color-scheme: dark;
+  --bp: #1e4a86;
+  --paper: var(--bp);
+  --background: var(--bp);
+  --foreground: #fff;
+  --ink: #fff;
+  --ink-soft: rgba(255, 255, 255, 0.8);
+  --ink-mute: rgba(255, 255, 255, 0.62);
+  --line: rgba(255, 255, 255, 0.35);
+  --highlight: transparent;
+  --nav-bg: var(--bp);
+  --nav-border: rgba(255, 255, 255, 0.6);
+  --nav-active-bg: rgba(255, 255, 255, 0.14);
+  --nav-active-fg: #fff;
+  --nav-active-ring: 0 0 0 1px rgba(255, 255, 255, 0.65);
+  --nav-hover: rgba(255, 255, 255, 0.1);
+}
+:root[data-blueprint]:has(.geist-page) body {
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+:root[data-blueprint] .geist-page {
+  --surface: transparent;
+  --surface-strong: transparent;
+  --line: rgba(255, 255, 255, 0.35);
+  --accent: #fff;
+  background: transparent;
+}
+/* Line work: cards outlined, image frames dashed, images ghosted into the paper */
+:root[data-blueprint] .geist-page .proj-card { border-color: rgba(255, 255, 255, 0.75); box-shadow: none; }
+/* No lift here: the inspector is the hover feedback, and the lift's layer would stop images blending into the paper */
+:root[data-blueprint] .geist-page .proj-card.is-link:hover { transform: none; box-shadow: none; }
+:root[data-blueprint] .geist-page :is(.proj-media, .ph-banner) { outline: 1px dashed rgba(255, 255, 255, 0.5); outline-offset: -1px; box-shadow: none; }
+/* Inverted like a real blueprint: dark lines turn white, light backgrounds drop into the paper */
+:root[data-blueprint] .geist-page :is(img, video) {
+  filter: grayscale(1) invert(1) contrast(1.2);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+:root[data-blueprint] .geist-page :is(.proj-media, .proj-media > video.lab-vid) { background: transparent !important; }
+:root[data-blueprint] .geist-page .ph-role { color: var(--ink-mute); }
+:root[data-blueprint] .geist-page .ph-chip { color: var(--ink); border-color: #fff; border-style: dashed; }
+:root[data-blueprint] .geist-page .ph-tag { color: var(--ink-soft); }
+:root[data-blueprint] .geist-page .ph-avatar { border-color: #fff; background: transparent; box-shadow: none; }
+:root[data-blueprint] .geist-page .ph-c { background: var(--bp); border-color: #fff; }
+:root[data-blueprint] .geist-page .ph-btn { border-color: #fff; color: #fff; }
+
+/* Overlay: column grid, inspector box, title block */
+.bp-ui { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.bp-cols { position: absolute; inset: 0; display: flex; justify-content: center; }
+.bp-cols-inner {
+  width: 100%; max-width: 1100px; height: 100%; padding: 0 1.5rem;
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;
+}
+.bp-cols-inner span { background: rgba(255, 255, 255, 0.04); border-inline: 1px solid rgba(255, 255, 255, 0.12); }
+@media (max-width: 767px) {
+  .bp-cols-inner { grid-template-columns: repeat(4, 1fr); }
+  .bp-cols-inner span:nth-child(n + 5) { display: none; }
+}
+.bp-box {
+  position: absolute; left: 0; top: 0; box-sizing: border-box;
+  border: 1px solid #ffc14d; opacity: 0; transition: opacity 0.12s;
+}
+.bp-tag {
+  position: absolute; left: -1px; top: calc(100% + 4px);
+  display: flex; gap: 8px; padding: 4px 7px; border-radius: 3px; white-space: nowrap;
+  background: #ffc14d; color: #10294d;
+  font: 500 11px/1 var(--font-mono, ui-monospace), ui-monospace, monospace;
+}
+.bp-tag[data-flip="1"] { top: auto; bottom: calc(100% + 4px); }
+.bp-tag b { font-weight: 500; }
+.bp-tag i { font-style: normal; opacity: 0.7; }
+/* Engineering-drawing title block; uppercase mono is the drafting convention here */
+.bp-title {
+  position: absolute; right: 16px; bottom: 16px; margin: 0;
+  display: grid; grid-template-columns: auto auto;
+  border: 1px solid rgba(255, 255, 255, 0.75); background: var(--bp, #1e4a86); color: #fff;
+  font: 500 11px/1 var(--font-mono, ui-monospace), ui-monospace, monospace;
+}
+.bp-title :is(dt, dd) { margin: 0; padding: 7px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+.bp-title :is(dt, dd):nth-last-child(-n + 2) { border-bottom: 0; }
+.bp-title dt { opacity: 0.65; }
+.bp-title dd { border-left: 1px solid rgba(255, 255, 255, 0.3); }
+@media (max-width: 639px) { .bp-title { display: none; } }
+
+/* Theme toggle: show the moon in light mode, the sun in dark */
+.theme-toggle .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .theme-icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .theme-icon-moon { display: none; }
 /* Small uppercase mono label: <span class="label-mono"> */
 .label-mono {
   font-family: var(--font-mono);
@@ -195,6 +519,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.15;
 }
 .lab-shell h1::before { content: "✳"; color: var(--accent); margin-right: 10px; }
+.lab-shell .geist-page h1.gp-h2::before { content: none; } /* the /lab index title uses the new design, no asterisk */
 .lab-shell [class*="bg-[#FAFAFA]"], .lab-shell [style*="background: rgb(250, 250, 248)"], .lab-shell [style*="background: rgb(250, 250, 250)"] {
   background: var(--surface) !important;
 }
@@ -204,6 +529,7 @@ h1, h2, h3, h4, h5, h6 {
 .lab-shell [style*="color: rgb(170, 170, 170)"], .lab-shell [style*="color: rgb(136, 136, 136)"] { color: var(--ink-mute); }
 .lab-shell [style*="color: rgb(85, 85, 85)"], .lab-shell [style*="color: rgb(102, 102, 102)"] { color: var(--ink-soft); }
 .lab-shell h2 { font-family: var(--font-serif) !important; font-size: 1.75rem; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--ink) !important; }
+.lab-shell .cs-next > h2 { font-family: var(--font-sans) !important; font-weight: 500 !important; letter-spacing: -0.02em !important; } /* "Next lab": a UI heading, not a section heading */
 .lab-shell h1 { font-size: 24px !important; font-family: "Roobert", "Manrope", Arial, Helvetica, sans-serif !important; font-weight: 400 !important; letter-spacing: -0.025em !important; }
 .lab-shell [style*="padding-top: 24px"] { padding-top: 40px !important; }
 /* section eyebrow labels (inline Roobert 16px) → mono label like projects */

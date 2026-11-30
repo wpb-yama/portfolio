@@ -27,7 +27,7 @@ export default function ProfileHero() {
   useHeroBuild(sectionRef, () => setRolesOn(true));
   useEffect(() => {
     if (!rolesOn) return;
-    const t = setInterval(() => setI((n) => (n + 1) % ROLES.length), 2600);
+    const t = setInterval(() => setI((n) => (n + 1) % ROLES.length), 4000);
     return () => clearInterval(t);
   }, [rolesOn]);
 
@@ -143,9 +143,9 @@ export default function ProfileHero() {
         .ph-pill { margin-top: clamp(52px, 8vw, 74px); display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(0,0,0,.25); background: rgba(255,255,255,.6); border-radius: 9999px; padding: 8px 16px; font-weight: 600; font-size: 14px; }
         .ph-pill i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16,185,129,.6); animation: ph-pulse 2s infinite; }
         @keyframes ph-pulse { 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
-        .ph-name { margin: .6rem 0 0; line-height: 1.1; font-family: var(--font-serif); font-weight: 400; font-size: clamp(30px, 4vw, 42px); display: flex; align-items: center; gap: 10px; }
+        .ph-name { margin: .6rem 0 0; line-height: 1.1; font-family: var(--font-serif); font-weight: 400; font-size: clamp(32px, 4.4vw, 44px); display: flex; align-items: center; gap: 10px; }
         .ph-role { margin: 0 0 .6rem; line-height: 1.3; font-size: clamp(18px, 2.4vw, 24px); color: #777; }
-        .ph-role b { color: #1a1a1a; font-weight: 600; }
+        .ph-role b { color: inherit; font-weight: 500; }
         .ph-chip { display: inline-block; margin: 0 .15rem; padding: 2px 6px; border: 1px solid #3b82f6; color: #1a1a1a; }
         .ph-row { justify-content: flex-start; gap: 16px; }
         .ph-btn { margin-top: clamp(40px, 6vw, 62px); width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: transparent; display: grid; place-items: center; cursor: pointer; color: #222; transition: background .2s, color .2s; }

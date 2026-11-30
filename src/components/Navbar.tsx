@@ -8,13 +8,16 @@ import projects from "@/data/projects";
 import { labItems } from "@/data/labs";
 import articles from "@/data/articles";
 import Arrow from "@/components/Arrow";
+import { geist } from "@/lib/fonts";
+import ThemeToggle from "@/components/ThemeToggle";
+import { BlueprintToggle } from "@/components/Blueprint";
 
 type MenuItem = { href: string; title: string; image?: string };
 const articleLabels: Record<string, string> = {
-  "ai-pm-2026": "Using AI as a Product Manager",
+  "ai-pm-2026": "Using AI as a product manager",
   "acquire-churn-repeat": "Acquire. Churn. Repeat",
-  "post-code-era": "The Post-code Era",
-  "outcome-led-roadmaps": "Outcome Led Roadmaps",
+  "post-code-era": "The post-code era",
+  "outcome-led-roadmaps": "Outcome-led roadmaps",
   "cricket-odds-ai": "Ball-by-ball cricket odds with AI",
 };
 const menus: Record<string, { all: string; items: MenuItem[] }> = {
@@ -39,6 +42,9 @@ const navLinks = [
   { href: "/articles", label: "Articles" },
   { href: "/about", label: "About" },
 ];
+
+const GEIST_PAGES = ["/", "/about", "/lab", "/projects", "/articles"];
+const GEIST_PREFIXES = ["/articles/", "/projects/", "/lab/"]; // article pages, case studies, lab write-ups
 
 const EMAIL = "wpb665@gmail.com";
 const mono = "'Source Code Pro', ui-monospace, monospace";
@@ -73,6 +79,9 @@ export default function Navbar() {
     setMenu(null);
   }, [pathname]);
 
+  // Pages on the new design (Geist, dark mode, blueprint) — see .geist-page in globals.css
+  const homeFont = GEIST_PAGES.includes(pathname) || GEIST_PREFIXES.some((p) => pathname.startsWith(p)) ? geist.className : "";
+
   const current = menu ? menus[menu]?.items.find((it) => it.href === pathname) ?? null : null;
 
   // /splendor-bot is embedded in an iframe on the RAG Splendor lab page
@@ -86,12 +95,12 @@ export default function Navbar() {
         className="hidden md:block fixed top-0 left-0 right-0 h-24 z-40 pointer-events-none transition-opacity duration-300"
         style={{ background: "linear-gradient(to bottom, var(--paper) 45%, color-mix(in srgb, var(--paper) 0%, transparent))", opacity: scrolled ? 1 : 0 }}
       />
-      <header className="fixed top-4 left-0 right-0 z-50 flex justify-center pointer-events-none">
+      <header className={`fixed top-4 left-0 right-0 z-50 flex justify-center pointer-events-none ${homeFont}`}>
         {/* Desktop floating pill */}
         <div className="hidden md:block relative pointer-events-auto" onMouseLeave={() => setMenu(null)}>
         <nav
           className="flex items-center gap-1 px-2 py-2 rounded-full backdrop-blur-xl shadow-sm"
-          style={{ background: "color-mix(in srgb, var(--surface) 95%, transparent)", border: "1px solid var(--line)" }}
+          style={{ background: "var(--nav-bg, color-mix(in srgb, var(--surface) 95%, transparent))", border: "1px solid var(--nav-border, var(--line))" }}
         >
           {navLinks.map(({ href, label }) => {
             const hasMenu = !!menus[href];
@@ -102,22 +111,35 @@ export default function Navbar() {
                 href={href}
                 onMouseEnter={() => { setMenu(hasMenu ? href : null); setHovered(null); }}
                 className={`flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 ${
-                  active || menu === href
-                    ? "bg-[var(--ink)] text-[var(--paper)]"
-                    : "text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--line)]"
+                  active
+                    ? "bg-[var(--nav-active-bg,var(--ink))] text-[var(--nav-active-fg,var(--paper))]"
+                    : menu === href
+                      ? "bg-[var(--nav-hover,var(--line))] text-[var(--ink)]"
+                      : "text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))]"
                 }`}
+                style={active ? { boxShadow: "var(--nav-active-ring, none)" } : undefined}
               >
                 {label}
                 {hasMenu && <ChevronDown size={13} style={{ transform: menu === href ? "rotate(180deg)" : undefined, transition: "transform .2s" }} />}
               </Link>
             );
           })}
+          {/* Theme + blueprint toggles: only on pages styled for them (GEIST_PAGES) */}
+          {homeFont && (
+            <>
+              <span aria-hidden className="mx-1 h-4 w-px shrink-0" style={{ background: "var(--nav-border, var(--line))" }} />
+              <span onMouseEnter={() => setMenu(null)} className="flex gap-0.5">
+                <ThemeToggle className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] transition-colors" />
+                <BlueprintToggle className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] aria-pressed:text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))] transition-colors" />
+              </span>
+            </>
+          )}
         </nav>
         {menu && menus[menu] && (
           <div className="absolute left-1/2 -translate-x-1/2" style={{ top: "100%", paddingTop: 8, width: 460 }}>
           <div
             className="flex gap-4"
-            style={{ padding: 8, borderRadius: 24, background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "0 16px 40px rgba(0,0,0,0.14)" }}
+            style={{ padding: 8, borderRadius: 24, background: "var(--nav-bg, var(--surface))", border: "1px solid var(--nav-border, var(--line))", boxShadow: "0 16px 40px rgba(0,0,0,0.14)" }}
           >
             <div className="flex-1 min-w-0">
               {menus[menu].items.map((it) => (
@@ -125,14 +147,14 @@ export default function Navbar() {
                   key={it.href}
                   href={it.href}
                   onMouseEnter={() => setHovered(it)}
-                  className="block truncate hover:bg-[var(--line)] transition-colors"
-                  style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)", background: (hovered ?? current ?? menus[menu!].items[0])?.href === it.href ? "var(--line)" : undefined }}
+                  className="block truncate hover:bg-[var(--nav-hover,var(--line))] transition-colors"
+                  style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)", background: (hovered ?? current ?? menus[menu!].items[0])?.href === it.href ? "var(--nav-hover, var(--line))" : undefined }}
                 >
                   {it.title}
                 </Link>
               ))}
-              <div style={{ borderTop: "1px solid var(--line)", margin: "6px 12px" }} />
-              <Link href={menu} className="block hover:bg-[var(--line)] transition-colors" style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)" }}>
+              <div style={{ borderTop: "1px solid var(--nav-border, var(--line))", margin: "6px 12px" }} />
+              <Link href={menu} className="block hover:bg-[var(--nav-hover,var(--line))] transition-colors" style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)" }}>
                 {menus[menu].all} <Arrow />
               </Link>
             </div>
@@ -140,7 +162,7 @@ export default function Navbar() {
               const shown = hovered ?? current ?? menus[menu].items[0];
               return shown?.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={shown.image} alt="" style={{ width: 120, height: 120, objectFit: "cover", borderRadius: 16, border: "1px solid var(--line)", flexShrink: 0, alignSelf: "flex-start" }} />
+                <img src={shown.image} alt="" style={{ width: 120, height: 120, objectFit: "cover", borderRadius: 16, border: "1px solid var(--nav-border, var(--line))", flexShrink: 0, alignSelf: "flex-start" }} />
               ) : null;
             })()}
           </div>
@@ -151,18 +173,18 @@ export default function Navbar() {
 
       {/* Mobile: fixed bar at top, floating pill once scrolled */}
       <div
-        className="md:hidden fixed left-0 right-0 z-[80] transition-all duration-300"
+        className={`md:hidden fixed left-0 right-0 z-[80] transition-all duration-300 ${homeFont}`}
         style={{ top: scrolled ? 10 : 0, padding: scrolled ? "0 12px" : 0 }}
       >
         <div
           style={{
             borderRadius: scrolled ? 28 : 0,
-            background: scrolled || mobileOpen ? "color-mix(in srgb, var(--surface) 92%, transparent)" : "var(--paper)",
+            background: scrolled || mobileOpen ? "var(--nav-bg, color-mix(in srgb, var(--surface) 92%, transparent))" : "var(--paper)",
             backdropFilter: scrolled ? "blur(12px)" : undefined,
-            borderTop: scrolled ? "1px solid var(--line)" : "1px solid transparent",
-            borderLeft: scrolled ? "1px solid var(--line)" : "1px solid transparent",
-            borderRight: scrolled ? "1px solid var(--line)" : "1px solid transparent",
-            borderBottom: "1px solid var(--line)",
+            borderTop: scrolled ? "1px solid var(--nav-border, var(--line))" : "1px solid transparent",
+            borderLeft: scrolled ? "1px solid var(--nav-border, var(--line))" : "1px solid transparent",
+            borderRight: scrolled ? "1px solid var(--nav-border, var(--line))" : "1px solid transparent",
+            borderBottom: "1px solid var(--nav-border, var(--line))",
             boxShadow: scrolled ? "0 6px 20px rgba(0,0,0,0.12)" : "none",
             transition: "all .3s",
           }}
@@ -173,16 +195,24 @@ export default function Navbar() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ width: "120%", height: "120%", objectFit: "cover", objectPosition: "20% 65%", marginTop: "-10%", display: "block" }} />
               </span>
-              <span style={{ fontFamily: "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontSize: 20, lineHeight: 1, display: "block", paddingTop: 3 }}>Will Booth</span>
+              <span style={{ fontFamily: homeFont ? "inherit" : "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontWeight: homeFont ? 500 : undefined, letterSpacing: homeFont ? "-0.02em" : undefined, fontSize: 20, lineHeight: 1, display: "block", paddingTop: 3 }}>Will Booth</span>
             </Link>
-            <button
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              style={{ color: "var(--ink)", padding: 6 }}
-            >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            <div className="flex items-center gap-1">
+              {homeFont && (
+                <>
+                  <ThemeToggle size={20} className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink)]" />
+                  <BlueprintToggle size={20} className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))]" />
+                </>
+              )}
+              <button
+                onClick={() => setMobileOpen((o) => !o)}
+                aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileOpen}
+                style={{ color: "var(--ink)", padding: 6 }}
+              >
+                {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
           {mobileOpen && (
             <div style={{ padding: "0 12px 12px" }}>
@@ -194,7 +224,7 @@ export default function Navbar() {
                       key={href}
                       href={href}
                       className="flex items-center justify-between"
-                      style={{ padding: "10px 12px", borderRadius: 12, fontSize: 16, color: active ? "var(--ink)" : "var(--ink-mute)", background: active ? "var(--line)" : "transparent" }}
+                      style={{ padding: "10px 12px", borderRadius: 12, fontSize: 16, color: active ? "var(--ink)" : "var(--ink-mute)", background: active ? "var(--nav-hover, var(--line))" : "transparent" }}
                     >
                       <span>{String(i + 1).padStart(2, "0")}. {label}</span>
                       <Arrow />

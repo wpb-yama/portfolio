@@ -9,7 +9,7 @@ const projects = [
     sectionGap: 100,
     title: 'Social Proofing the Casino',
     description: 'Two lobby widgets, Recent Winners and Major Winners, that show real wins as they happen and take players from a win straight into the same game.',
-    heroTitle: 'Social Proofing the Casino: Recent Winners and Major Winners',
+    heroTitle: 'Social proofing the casino: recent and major winners',
     category: ['B2B', 'AI'],
     season: 'November 2026',
     featured: true,
@@ -35,7 +35,7 @@ const projects = [
       ['Role', 'Senior Product Owner'],
       ['Timeline', 'November 2026'],
       ['Models', 'Claude Code'],
-      ['Team', 'Designer · Developer · PO'],
+      ['Team', 'Designer, developer, product owner'],
     ],
 
     articleSections: [
@@ -129,7 +129,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'Building is easy now. Deciding what to build is the job.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Anything can be built', text: 'With Claude Code, a new widget was quick to build. That moved the hard question from how to build it to whether it should exist.' },
             { title: 'Guidance on what not to build', text: 'Masked usernames, win thresholds and provider filters were all product decisions about what the widgets should not show. AI will not make those calls for you.' },
             { title: 'Measure before you add more', text: 'Tracking went in with the widgets, so the next decision is based on data, not on how easy the next feature is to ship.' },
@@ -152,7 +152,7 @@ const projects = [
     sectionGap: 100,
     title: 'Casino Rebuild',
     description: 'A B2B casino rebuilt end to end in one month: a new React front end, a CMS to run it, and eight new lobby widgets.',
-    heroTitle: 'Rebuilding a Casino in One Month: A Product Review',
+    heroTitle: 'Rebuilding a casino in one month',
     category: ['B2B', 'AI'],
     season: 'October 2026',
     duration: '1 Month',
@@ -171,11 +171,12 @@ const projects = [
 
     heroDescription: 'We rebuilt a B2B casino end to end in one month: a new React front end, a CMS to run it, and the APIs between them.',
     impactStats: [
-      { value: '20–30%', label: 'Faster game discovery' },
+      { value: '~85%', label: 'Faster lobby changes for operators' },
+      { value: '20–30%', label: 'Faster game discovery for players' },
       { value: '10–20%', label: 'Longer average session' },
       { value: '<300 ms', label: 'Lobby API response' },
-      { value: '~85%', label: 'Faster lobby changes' },
     ],
+    statsNote: 'Early baselines from the first brands to go live. Full before-and-after figures follow once more brands are on the new lobby.',
 
     sections: [],
     hideRoleWidget: true,
@@ -183,7 +184,7 @@ const projects = [
       ['Role', 'Senior Product Owner'],
       ['Timeline', 'October 2026'],
       ['Models', 'Claude Code'],
-      ['Team', 'Designer · Developer · PO'],
+      ['Team', 'Designer, developer, product owner'],
     ],
 
     articleSections: [
@@ -418,7 +419,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'The spec is the product', text: 'When AI builds quickly, ambiguity in the brief shows up as rework. The time we spent on design review and written behaviour paid back.' },
             { title: 'Review loops beat big handovers', text: 'Designer sign-off, then build, then a live review through a secure tunnel before QA. Each step caught problems while they were cheap to fix.' },
             { title: 'The constraint is rarely the code', text: "The slowest parts were environments and other teams' dependencies. With building this fast, I would raise them earlier." },
@@ -442,7 +443,7 @@ const projects = [
     sectionGap: 100,
     title: 'Sportsbook Rebuild',
     description: 'A legacy Sportsbook rebuilt on a modern React front end in one month, designed around how Turkish players bet: live-first, on mobile, under pressure to trust the product.',
-    heroTitle: 'Rebuilding a Sportsbook in One Month: A Product Review',
+    heroTitle: 'Rebuilding a sportsbook in one month',
     category: ['B2B', 'AI'],
     season: 'July 2026',
     duration: '1 Month',
@@ -472,7 +473,7 @@ const projects = [
       ['Role', 'Senior Product Owner'],
       ['Timeline', 'July 2026'],
       ['Models', 'Claude Code'],
-      ['Team', 'Designer · Developer · PO'],
+      ['Team', 'Designer, developer, product owner'],
     ],
 
     articleSections: [
@@ -665,7 +666,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Research turns a rebuild into decisions', text: 'Knowing that 65% of betting is in-play made hard scope calls easy: live got its own page.' },
             { title: 'Trust is a feature', text: 'For an anxious, mobile-first audience, locked odds, real scoreboards and fast loads are product requirements.' },
             { title: 'The spec is the product work', text: 'With AI building, detailed user stories covering edge cases are where a product owner adds the most value.' },
@@ -937,7 +938,7 @@ const projects = [
         heading: 'Simplify the bet, amplify the player.',
         blocks: [
           { type: 'p', text: 'Every core decision traced back to one question: does this make it easier to care about the outcome?' },
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'One question, not a market', text: 'Sportsbooks ask players to navigate hundreds of markets, odds formats and bet types. Pick\'em asks one thing: more or less? Removing that load is what unlocked a new audience.' },
             { title: 'Follow the player, not the scoreline', text: 'Modern fans identify with athletes far more than with teams or results, so predictions are built on player stats.' },
             { title: 'The multiplier is the mechanic', text: 'The payout multiplier is what makes a pick feel meaningful, and it is central to risk management. I modelled it from scratch to protect operator margins while keeping rewards fair and transparent.' },
@@ -1009,7 +1010,7 @@ const projects = [
         heading: 'Designed to feel like a game, not a bet.',
         blocks: [
           { type: 'p', text: 'The goal was a product that felt immediately intuitive to someone who had never placed a sports bet.' },
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Card-based player selection', text: 'Players appear as cards, not rows in a table. Each leads with the athlete\'s image and stat line, so the choice feels personal rather than analytical.' },
             { title: 'A slip for every type of player', text: 'Flex Play gives risk-averse players a safety net; Power Play is for those chasing bigger returns. The slip adapts to how bold the player wants to be.' },
             { title: 'Outcome moments', text: 'A won leg feels different to a lost one. These micro-moments were designed individually, because they are what players remember and come back for.' },
@@ -1054,7 +1055,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Integration complexity compounds', text: 'Three layers sound manageable until each moves at a different speed. Earlier reconciliation checkpoints would have saved weeks.' },
             { title: 'Multiplier logic is a product decision', text: 'Getting the maths wrong erodes player trust and squeezes operator margins. Owning the model end to end was the right call.' },
             { title: 'Operators are not interchangeable', text: 'Each brought different fans, sports and technical standards. Assuming one integration pattern would scale cost time on every launch.' },
@@ -1108,7 +1109,7 @@ const projects = [
     facts: [
       ['Role', 'Product Manager'],
       ['Timeline', 'Q1 2026'],
-      ['AI', 'Predictive model · AI agent'],
+      ['AI', 'Predictive model, AI agent'],
       ['Launch', 'World Cup 2026'],
     ],
 
@@ -1298,7 +1299,7 @@ const projects = [
         blocks: [
           { type: 'p', text: 'Reveals uses the psychological triggers behind every habit-forming product. Nir Eyal documents them in Hooked; his framework is evidence for why they work, not the source of them.' },
           { type: 'quote', text: 'A habit is when not doing an action causes a bit of pain.', source: 'Nir Eyal, Hooked', url: 'https://www.amazon.co.uk/Hooked-How-Build-Habit-Forming-Products/dp/1591847788' },
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { label: 'Trigger', title: 'External becomes internal', text: 'A new pick drops at the same time every weekday. A push notification starts it; over time the habit is checking Reveals at 17:00, not answering a reminder.' },
             { label: 'Action', title: 'Zero barrier to entry', text: 'Free to play, no deposit, no odds to understand. One tap to reveal.' },
             { label: 'Variable reward', title: 'You don\'t know who you\'re getting', text: 'A rare player feels like winning the lottery. That unpredictability drives re-engagement in every habit-forming product.' },
@@ -1342,7 +1343,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Prototype earlier', text: 'Internal buy-in was harder than the build. Pack-opening for football predictions is easier to show than describe; something visual sooner would have shortened approval.' },
             { title: 'Cross-industry research compounds', text: 'The idea came from mobile gaming, TCG mechanics and Hooked. The biggest insights were borrowed, not invented.' },
             { title: 'Commercial intelligence from day one', text: 'Building the AI loop as a core layer put the commercial model in the design from the start. Early KPI guardrails cost far less than retrofitting them.' },
@@ -1517,7 +1518,7 @@ const projects = [
             ],
           },
           { type: 'gallery', height: 460, gap: 16, radius: 20, images: ['/images/predict6/p6_1.png', '/images/predict6/p6_2.png'], alts: ['Predict 6: choosing scores', 'Predict 6: submitted predictions'] },
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'A fixed weekly cycle', text: 'Six Premier League matches, exact scores, submitted before kick-off. The £250,000 jackpot is designed to be newsworthy and shareable. The simplicity is the product.' },
             { title: 'The upsell is an enhancement, not a gate', text: 'Recommended casino games and offers appear after submission, based on the user\'s profile. Earn trust first, convert second.' },
             { title: 'Built to be owned', text: 'A white-label B2B product. Operators get a proven acquisition mechanic they can brand, configure and launch without building it or relying on a third party.' },
@@ -1553,7 +1554,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Simplicity is the hardest design problem', text: 'Every extra step is a reason not to play. Getting to under a minute meant removing things that felt useful but added friction.' },
             { title: 'Sequence the upsell', text: 'A deposit prompt before players had tried the game would have killed conversion. After submission, with skin in the game, it felt natural. The order matters as much as the offer.' },
             { title: 'Borrow what B2C has proven', text: 'Sky and BetVictor had already shown what works. Packaging proven B2C mechanics for B2B is a repeatable product strategy.' },
@@ -1668,7 +1669,7 @@ const projects = [
     facts: [
       ['Role', 'Product Manager'],
       ['Timeline', 'Jul–Oct 2024'],
-      ['Market', 'Brazil · .bet.br'],
+      ['Market', 'Brazil (.bet.br)'],
       ['Result', '100% daily acceptance'],
     ],
     role: 'Product Manager',
@@ -1761,7 +1762,7 @@ const projects = [
         eyebrow: 'Reflection',
         heading: 'What I would carry into the next build.',
         blocks: [
-          { type: 'points', items: [
+          { type: 'points', numbered: false, items: [
             { title: 'Compliance as product', text: 'Treating the deadline as a launch, with a spec, a build and a go-live, was the right model. Compliance fails when it is an afterthought.' },
             { title: 'Reconcile before you transmit', text: 'First-attempt acceptance depends on the quality of the data going in, not on recovering from errors afterwards.' },
             { title: 'Cross-discipline ownership', text: 'A PM who can read a schema and understand a legal obligation closes the gap between data engineers and compliance specialists faster.' },

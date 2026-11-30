@@ -26,7 +26,7 @@ export default function NextUp({
       }}
     >
       <div style={{ minWidth: 0 }}>
-        <p className="label-mono" style={{ margin: "0 0 6px", color: "var(--ink-soft)" }}>Next up</p>
+        <p style={{ margin: "0 0 6px", fontSize: 14, fontWeight: 500, color: "var(--ink-soft)" }}>Next up</p>
         <p style={{ fontFamily: "var(--font-serif)", fontSize: 28, fontWeight: 400, lineHeight: 1.15, color: "var(--ink)", margin: 0 }}>
           {title}
         </p>
@@ -43,10 +43,8 @@ export default function NextUp({
           color: "var(--paper)",
           borderRadius: 9999,
           padding: "10px 20px",
-          fontFamily: "var(--font-mono)",
-          fontSize: 12,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
+          fontSize: 14,
+          fontWeight: 500,
           whiteSpace: "nowrap",
         }}
       >

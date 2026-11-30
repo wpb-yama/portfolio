@@ -3,7 +3,8 @@ import Arrow from "@/components/Arrow";
 import { getContributions, GITHUB_USER, type Contributions } from "@/lib/github";
 
 const EMAIL = "wpb665@gmail.com";
-const mono = "'Source Code Pro', ui-monospace, monospace";
+// --home-* are set on the homepage only (Geist); other pages keep the fallbacks
+const mono = "var(--gp-mono, 'Source Code Pro', ui-monospace, monospace)";
 const links = [
   { href: "/projects", label: "Projects" },
   { href: "/lab", label: "Lab" },
@@ -41,7 +42,7 @@ function GithubPanel({ data }: { data: Contributions }) {
   return (
     <div style={{ padding: 28, minWidth: 0 }}>
       <div className="flex items-center justify-between" style={{ marginBottom: 20 }}>
-        <p className="flex items-center gap-2" style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--ink-soft)", margin: 0 }}>
+        <p className="flex items-center gap-2 lt-label" style={{ fontFamily: mono, fontSize: 14, textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--ink-soft)", margin: 0 }}>
           <GithubIcon /> GitHub
         </p>
         <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity" style={{ fontSize: 14, color: "var(--ink)", textDecoration: "none" }}>
@@ -114,7 +115,7 @@ export default async function LetsTalk() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ position: "absolute", width: "250%", maxWidth: "none", left: "-72%", top: "-179%", display: "block" }} />
             </div>
-            <p style={{ fontFamily: "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontSize: 26, lineHeight: 1.2, margin: "0 0 16px", color: "var(--ink)" }}>
+            <p style={{ fontFamily: "var(--gp-display, AnthropicSerif, 'Anthropic Serif', var(--font-serif))", fontSize: 26, lineHeight: 1.2, margin: "0 0 16px", color: "var(--ink)" }}>
               Let&apos;s work together.
             </p>
             <div className="flex items-center gap-5">
@@ -137,7 +138,7 @@ export default async function LetsTalk() {
               </a>
             </div>
             <p style={{ fontSize: 13, color: "var(--ink-soft)", margin: "16px 0 0" }}>
-              Manchester, United Kingdom · 2026
+              Based in Manchester, UK
             </p>
           </div>
           {data ? (

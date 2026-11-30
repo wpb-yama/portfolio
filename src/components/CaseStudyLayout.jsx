@@ -3,16 +3,18 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import projects from '@/data/projects';
-import NextUp from '@/components/NextUp';
 import SectionRail from '@/components/SectionRail';
 import SystemMap from '@/components/SystemMap';
 import Arrow from '@/components/Arrow';
 import BeforeAfter from '@/components/BeforeAfter';
+import { BlueprintOverlay } from '@/components/Blueprint';
+import { geist, geistMono } from '@/lib/fonts';
 
 const mono = "var(--font-mono), 'Source Code Pro', ui-monospace, monospace";
 const serif = 'var(--font-serif)';
 const body = { fontSize: 17, lineHeight: 1.65, color: 'var(--ink-soft)', margin: '0 0 16px' };
-const label = { fontFamily: mono, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-mute)' };
+// Small sentence-case label (no caps anywhere in the case studies).
+const label = { fontSize: 13, fontWeight: 500, color: 'var(--ink-mute)' };
 const card = { background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 24 };
 // Sentence-case small label for figure captions and group titles (no all-caps).
 const caption = { fontSize: 14, lineHeight: 1.5, fontWeight: 500, color: 'var(--ink-mute)' };
@@ -45,13 +47,13 @@ function SpecCard({ spec }) {
           return (
             <button key={i} type="button" onClick={() => setOpen(i)} aria-haspopup="dialog" className="cs-ticket"
               style={{ textAlign: 'left', cursor: 'pointer', background: 'var(--paper)', border: 0, padding: '26px 28px 22px', display: 'flex', flexDirection: 'column', font: 'inherit', color: 'inherit' }}>
-              <span style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+              <span style={{ fontFamily: mono, fontSize: 12, color: 'var(--accent)' }}>
                 {num.replace(/\d+/, (d) => d.padStart(2, '0'))}{kind && <span style={{ color: 'var(--ink-mute)' }}> · {kind}</span>}
               </span>
               <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '14px 0 8px' }}>{e.title}</span>
               <span style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)' }}>{e.summary}</span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 'auto', paddingTop: 20 }}>
-                <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ink-mute)', marginRight: 'auto' }}>
+                <span style={{ fontFamily: mono, fontSize: 11.5, color: 'var(--ink-mute)', marginRight: 'auto' }}>
                   {e.sections.length} sections · {e.sections.reduce((n, s) => n + (s.items?.length ?? 0), 0)} points
                 </span>
                 <span className="cs-ticket-go" style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink)', whiteSpace: 'nowrap' }}>Read ticket <Arrow /></span>
@@ -366,7 +368,7 @@ function Block({ b, numbered = true }) {
       ))}
     </div>
   );
-  // Titled points. Default: a numbered list in the reading column. `columns`: side-by-side cards (wide).
+  // Titled points. Default: a numbered list in the reading column (`numbered: false` when it isn't a sequence). `columns`: side-by-side cards (wide).
   if (b.type === 'points') return b.columns ? (
     // Grids of stat cards keep two columns on phones (like the header stats); other card grids stack
     // One hairline-split panel (like the problem cards): a stat when there is one, otherwise a mono number.
@@ -393,8 +395,8 @@ function Block({ b, numbered = true }) {
   ) : (
     <ol style={{ listStyle: 'none', padding: 0, margin: '8px 0 32px' }}>
       {b.items.map((it, i) => (
-        <li key={i} style={{ display: 'grid', gridTemplateColumns: '36px 1fr', gap: 8, padding: '18px 0', borderTop: '1px solid var(--line)', listStyle: 'none' }}>
-          <span aria-hidden style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 24, lineHeight: 1, color: 'var(--accent)' }}>{i + 1}</span>
+        <li key={i} style={{ display: 'grid', gridTemplateColumns: b.numbered === false ? 'minmax(0, 1fr)' : '36px 1fr', gap: 8, padding: '18px 0', borderTop: '1px solid var(--line)', listStyle: 'none' }}>
+          {b.numbered !== false && <span aria-hidden style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 24, lineHeight: 1, color: 'var(--accent)' }}>{i + 1}</span>}
           <div>
             {it.label && <p style={{ ...caption, color: 'var(--accent)', margin: '0 0 4px' }}>{it.label}</p>}
             <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.3 }}>{it.title}</p>
@@ -460,7 +462,7 @@ function Block({ b, numbered = true }) {
   // Hairline-separated, no outer card: label + title, one diagram panel, then the rows as columns.
   if (b.type === 'issue') return (
     <div className="cs-issue" style={{ borderTop: '1px solid var(--line)', padding: '28px 0 40px' }}>
-      <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--accent)', margin: '0 0 10px' }}>Issue {String(b.number).padStart(2, '0')}</p>
+      <p style={{ fontFamily: mono, fontSize: 12, color: 'var(--accent)', margin: '0 0 10px' }}>Issue {String(b.number).padStart(2, '0')}</p>
       <p style={{ fontSize: 22, fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '0 0 20px' }}>{b.title}</p>
       {b.visual && (
         <div className="cs-issue-visual" style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 16, padding: '22px 22px 18px', margin: '0 0 24px' }}>
@@ -470,7 +472,7 @@ function Block({ b, numbered = true }) {
       <dl className="cs-issue-rows" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.rows.length}, minmax(0, 1fr))`, margin: 0 }}>
         {b.rows.map((r, i) => (
           <div key={i} className="cs-issue-row" style={{ padding: i ? '0 0 0 22px' : '0 22px 0 0', borderLeft: i ? '1px solid var(--line)' : 0, paddingRight: i < b.rows.length - 1 ? 22 : 0 }}>
-            <dt style={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: (r.accent ?? i === b.rows.length - 1) ? 'var(--accent)' : 'var(--ink-mute)', margin: '0 0 8px' }}>{r.label}</dt>
+            <dt style={{ fontSize: 13, fontWeight: 500, color: (r.accent ?? i === b.rows.length - 1) ? 'var(--accent)' : 'var(--ink-mute)', margin: '0 0 8px' }}>{r.label}</dt>
             <dd style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)' }}>{r.text}</dd>
           </div>
         ))}
@@ -661,11 +663,13 @@ export default function CaseStudyLayout({ project, embedded = false }) {
   const rail = sections.map((s) => ({ id: s.id, text: s.tocLabel ?? s.eyebrow ?? s.heading }));
   const meta = project.metaItems ?? [];
   const next = project.nextProject && projects.find((p) => p.slug === project.nextProject.slug);
-  const subline = [(project.category ?? []).join(' · '), project.season, project.duration].filter(Boolean);
+  // Lead with the strongest two results (their order in the data decides)
+  const stats = (project.impactStats ?? []).slice(0, 2);
 
   return (
-    <div className={embedded ? undefined : 'paper-shell theme-paper min-h-screen -mt-20 pt-28 pb-20'} style={{ overflowX: 'clip', '--accent': project.accent ?? '#C2410C', ...(embedded && { paddingBottom: 48 }) }}>
+    <div className={embedded ? 'cs-root' : `cs-root paper-shell theme-paper geist-page gp-case ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-28 pb-20`} style={{ overflowX: 'clip', ...(embedded && { paddingBottom: 48 }) }}>
       {!embedded && <SectionRail items={rail} next={next} />}
+      {!embedded && <BlueprintOverlay drawing="Case study" />}
 
       <style>{`
         /* Inside a Lab page: beat the legacy .lab-shell h1/h2 overrides and match Next up to the content width */
@@ -719,22 +723,19 @@ export default function CaseStudyLayout({ project, embedded = false }) {
       {/* Hero */}
       <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0', textAlign: 'center' }}>
         {!embedded && (
-          <Link href="/projects" className="cs-back" style={{ ...label, fontSize: 11, letterSpacing: '0.2em', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
+          <Link href="/projects" className="cs-back" style={{ fontSize: 14, color: 'var(--ink-soft)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
             <Arrow dir="left" className="cs-back-arrow" />All projects
           </Link>
         )}
         <h1 className="cs-title" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(32px, 6vw, 41px)', lineHeight: 1.1, color: 'var(--ink)', margin: '0 0 24px', textWrap: 'balance' }}>
           {project.heroTitle ?? project.title}
         </h1>
-        <p className="cs-meta" style={{ ...label, margin: 0, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-          {subline.map((s, i) => <span key={i}>{s}{i < subline.length - 1 && <span className="cs-meta-dot" aria-hidden style={{ marginLeft: 14 }}>·</span>}</span>)}
-        </p>
         {/* Facts strip: label/value columns between hairlines */}
         {project.facts?.length > 0 && (
           <dl className="cs-facts" style={{ display: 'grid', gridTemplateColumns: `repeat(${project.facts.length}, minmax(0, 1fr))`, borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', margin: '36px 0 0', textAlign: 'left' }}>
             {project.facts.map(([k, v], i) => (
               <div key={k} className="cs-fact" style={{ padding: '16px 0 16px 18px', borderLeft: i ? '1px solid var(--line)' : 0, paddingLeft: i ? 18 : 0 }}>
-                <dt style={{ ...label, fontSize: 10.5, letterSpacing: '0.2em', margin: '0 0 6px' }}>{k}</dt>
+                <dt style={{ ...label, margin: '0 0 4px' }}>{k}</dt>
                 <dd style={{ margin: 0, fontSize: 15, lineHeight: 1.4, color: 'var(--ink)' }}>{v}</dd>
               </div>
             ))}
@@ -752,7 +753,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
             {project.launch && (
               <a href={project.launch.href} target="_blank" rel="noopener noreferrer" className="cs-launch" aria-label={`${project.launch.label} (opens in a new tab)`}
                 style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, padding: 20, textDecoration: 'none', background: 'linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 45%)' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 16, fontWeight: 600, padding: '12px 22px', borderRadius: 999, background: project.accent ?? 'var(--ink)', color: '#fff', boxShadow: '0 8px 24px rgba(0,0,0,0.25)', whiteSpace: 'nowrap' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 16, fontWeight: 600, padding: '12px 22px', borderRadius: 999, background: 'var(--accent)', color: '#fff', boxShadow: '0 8px 24px rgba(0,0,0,0.25)', whiteSpace: 'nowrap' }}>
                   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M2.5 1.5v9l8-4.5z" fill="currentColor" /></svg>{project.launch.label}
                 </span>
                 {project.launch.note && <span className="cs-launch-note" style={{ fontSize: 13, fontWeight: 500, color: '#fff', textShadow: '0 1px 4px rgba(0,0,0,0.5)', textAlign: 'right' }}>{project.launch.note}</span>}
@@ -768,38 +769,40 @@ export default function CaseStudyLayout({ project, embedded = false }) {
 
         {/* Summary + meta + stats in one hairline-split panel (matches the facts strip and problem cards) */}
         <Reveal style={{ marginTop: 24 }}>
-          <div className="cs-stats" style={{ display: 'grid', gridTemplateColumns: `repeat(${project.impactStats?.length || 1}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden' }}>
+          <div className="cs-stats" style={{ display: 'grid', gridTemplateColumns: `repeat(${stats.length || 1}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden' }}>
             <div style={{ gridColumn: '1 / -1', background: 'var(--paper)', padding: '26px 30px 28px' }}>
-              <p style={{ ...label, fontSize: 11, letterSpacing: '0.2em', color: 'var(--accent)', margin: '0 0 12px' }}>Summary</p>
+              <p style={{ ...label, color: 'var(--accent)', margin: '0 0 10px' }}>Summary</p>
               <p style={{ fontSize: 19, lineHeight: 1.55, color: 'var(--ink)', margin: 0, maxWidth: 680 }}>{project.heroDescription ?? project.description}</p>
             </div>
             {meta.length > 0 && (
               <div className="cs-stack" style={{ gridColumn: '1 / -1', background: 'var(--paper)', padding: '22px 30px', display: 'grid', gridTemplateColumns: `repeat(${Math.min(meta.length, 4)}, minmax(0, 1fr))`, gap: '18px 28px' }}>
                 {meta.map(([k, v]) => (
                   <div key={k}>
-                    <p style={{ ...label, fontSize: 10.5, letterSpacing: '0.2em', margin: '0 0 6px' }}>{k}</p>
+                    <p style={{ ...label, margin: '0 0 4px' }}>{k}</p>
                     <p style={{ fontSize: 15, lineHeight: 1.45, color: 'var(--ink)', margin: 0 }}>{v}</p>
                   </div>
                 ))}
               </div>
             )}
-            {(project.impactStats ?? []).map((s, i) => (
+            {stats.map((s, i) => (
               <div key={i} style={{ background: 'var(--paper)', padding: '22px 26px 24px' }}>
                 <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1, whiteSpace: 'nowrap', color: 'var(--accent)', margin: '0 0 14px' }}><CountUp value={s.value} /></p>
-                <p style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', lineHeight: 1.5, color: 'var(--ink-mute)', margin: 0 }}>{s.label}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.45, color: 'var(--ink-soft)', margin: 0 }}>{s.label}</p>
               </div>
             ))}
+            {project.statsNote && (
+              <p style={{ gridColumn: '1 / -1', background: 'var(--paper)', padding: '14px 30px', margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--ink-soft)' }}>{project.statsNote}</p>
+            )}
           </div>
         </Reveal>
 
         {/* Sections: eyebrow + statement heading, then one reading column; visuals break out wide */}
         <div style={{ maxWidth: 840, margin: '0 auto' }}>
-        {sections.map((sec, i) => (
+        {sections.map((sec) => (
           <section key={sec.id} id={sec.id} style={{ scrollMarginTop: 100, marginTop: 96 }}>
             <div style={READ}>
               <Reveal>
-                <p style={{ ...label, color: 'var(--accent)', letterSpacing: '0.2em', margin: '0 0 12px' }}>{String(i + 1).padStart(2, '0')} · {sec.eyebrow ?? sec.heading}</p>
-                <span aria-hidden style={{ display: 'block', width: 32, height: 2, background: 'var(--accent)', margin: '0 0 22px' }} />
+                <p style={{ ...label, fontSize: 14, color: 'var(--accent)', margin: '0 0 14px' }}>{sec.eyebrow ?? sec.heading}</p>
               </Reveal>
               <Reveal delay={100}><h2 className="cs-h2" data-toc={sec.tocLabel ?? sec.eyebrow ?? undefined} style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 34, lineHeight: 1.15, color: 'var(--ink)', margin: sec.sub ? '0 0 12px' : '0 0 32px', textWrap: 'pretty' }}>{sec.heading}</h2></Reveal>
               {sec.sub && <Reveal delay={150}><p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ink-mute)', margin: '0 0 32px' }}>{sec.sub}</p></Reveal>}
@@ -817,7 +820,19 @@ export default function CaseStudyLayout({ project, embedded = false }) {
 
         {next && !embedded && (
           <Reveal style={{ marginTop: 96 }}>
-            <NextUp href={`/projects/${next.slug}`} title={next.title} description={next.description} cta="View project" />
+            <section className="cs-next" aria-labelledby="next-project">
+              <h2 id="next-project" className="gp-h3">Next project</h2>
+              <Link href={`/projects/${next.slug}`} className="proj-card is-link cs-next-card" style={{ textDecoration: 'none' }}>
+                <div className="proj-media">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={next.cardImage} alt="" />
+                </div>
+                <div className="cs-next-text">
+                  <span className="gp-h3">{next.title}</span>
+                  <span className="cs-next-desc">{next.heroDescription ?? next.description}</span>
+                </div>
+              </Link>
+            </section>
           </Reveal>
         )}
       </div>

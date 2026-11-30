@@ -9,9 +9,7 @@ export default function ExperienceList() {
   return (
     <section style={{ background: "transparent", padding: "1rem 0 3rem" }}>
       <div className="max-w-[1100px] mx-auto px-6">
-        <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 16px" }}>
-          Experience
-        </h2>
+        <h2 className="gp-h2" style={{ marginBottom: 16 }}>Experience</h2>
         <div style={{ borderTop: "1px solid var(--line)" }}>
           {roles.map((r) => (
             <div

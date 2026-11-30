@@ -71,12 +71,7 @@ export default function SpeakingResearch() {
       `}</style>
 
       <div className="max-w-[1100px] mx-auto px-6">
-        <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>
-          Speaking, Research &amp; Work Trips
-        </h2>
-        <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: "0 0 20px", lineHeight: 1.5 }}>
-          Conferences, workshops, and research sessions
-        </p>
+        <h2 className="gp-h2" style={{ marginBottom: 20 }}>Speaking, research &amp; work trips</h2>
 
         <div
           ref={ref}

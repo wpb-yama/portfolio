@@ -66,6 +66,7 @@ function ToolCard({ label, icon, description }: { label: string; icon: string; d
         }}
       >
         <div
+          className="ts-icon"
           style={{
             width: "100%",
             height: "100%",
@@ -106,14 +107,7 @@ export default function TechStack() {
   return (
     <section className="py-12">
       <div className="max-w-[1100px] mx-auto px-6">
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ margin: "0 0 10px" }}>
-          Tools
-        </h2>
-          <p style={{ fontSize: 14, color: "var(--ink-mute)", margin: 0, lineHeight: 1.5 }}>
-            Tools I use daily to discover, prioritise, and deliver.
-          </p>
-        </div>
+        <h2 className="gp-h2" style={{ marginBottom: 16 }}>Tools</h2>
 
         <div
           style={{ borderTop: "1px solid var(--line)", columnGap: 48 }}

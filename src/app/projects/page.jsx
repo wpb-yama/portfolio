@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import projects from '@/data/projects';
+import { geist, geistMono } from '@/lib/fonts';
+import { BlueprintOverlay } from '@/components/Blueprint';
 
 function ProjectCard({ project }) {
   return (
@@ -11,15 +13,10 @@ function ProjectCard({ project }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={project.cardImage} alt="" />
         )}
-        <span className="proj-cta">View case study</span>
       </div>
       <div style={{ padding: '14px 6px 6px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 20, fontWeight: 400, color: 'var(--ink)', lineHeight: 1.25, margin: '0 0 12px', flex: 1 }}>
-          {project.title}
-        </h2>
-        <div className="label-mono" style={{ fontSize: 10 }}>
-          {project.season} · {project.duration}
-        </div>
+        <h2 className="gp-h3" style={{ margin: '0 0 12px', flex: 1 }}>{project.title}</h2>
+        <div className="label-mono">{[project.season, project.duration?.toLowerCase()].filter(Boolean).join(', ')}</div>
       </div>
     </Link>
   );
@@ -29,18 +26,16 @@ export default function ProjectsPage() {
   return (
     <>
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
-      <main className="theme-paper min-h-screen -mt-20 pt-6">
+      <main className={`theme-paper geist-page ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-6`}>
         <div className="max-w-[1100px] mx-auto px-6 py-12">
-          <h2 className="text-2xl font-bold text-ink tracking-tight" style={{ fontSize: 24, margin: "0 0 10px" }}>Projects</h2>
-          <p style={{ fontSize: 14, color: "var(--ink-mute)", lineHeight: 1.5, margin: "0 0 20px" }}>
-            A selection of product work across iGaming, AI and platform delivery.
-          </p>
+          <h1 className="gp-h2" style={{ marginBottom: 20 }}>Projects</h1>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">
             {projects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </div>
+        <BlueprintOverlay drawing="Projects" />
       </main>
     </>
   );

@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import NextUp from "@/components/NextUp";
 import { labItems } from "@/data/labs";
 import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
+import { BlueprintOverlay } from "@/components/Blueprint";
+import { geist, geistMono } from "@/lib/fonts";
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// Paper-themed wrapper for every /lab page. The index gets the homepage
-// sidebar; detail pages get a table-of-contents rail built from their <h2>s.
+// Paper-themed wrapper for every /lab page. The index brings its own layout;
+// write-ups use the case-study design (.geist-page .gp-case), a contents rail
+// built from their <h2>s, and a card for the next lab.
 export default function LabShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isIndex = pathname === "/lab";
@@ -19,7 +22,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isIndex) return;
-    const heads = Array.from(document.querySelectorAll<HTMLElement>(".lab-shell h2"));
+    const heads = Array.from(document.querySelectorAll<HTMLElement>(".lab-shell h2:not([data-toc-skip])"));
     const used = new Set<string>();
     setItems(
       heads.map((h, i) => {
@@ -37,20 +40,40 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
 
   const idx = labItems.findIndex((x) => pathname === `/lab/${x.slug}`);
   const next = idx >= 0 ? labItems[(idx + 1) % labItems.length] : null;
+  const design = isIndex ? "" : `geist-page gp-case ${geist.variable} ${geistMono.variable}`;
 
   return (
-    <div style={{ display: "contents", ["--accent" as string]: labItems[idx]?.accent ?? "#C2410C" }}>
-      {!isIndex && <ArticleTOC key={pathname} items={items} backHref="/lab" backLabel="Lab" />}
-      {/* -mt-20 pulls the paper background up under the layout's top offset */}
-      <div
-        className={`lab-shell theme-paper min-h-screen -mt-20 pt-24`}>
-        {children}
-        {next && (
-          <div className="lab-next max-w-[1100px] mx-auto px-6 pb-20">
-            <NextUp href={`/lab/${next.slug}`} title={next.title} description={next.description} cta="View lab" />
-          </div>
-        )}
-      </div>
+    // -mt-20 pulls the paper background up under the layout's top offset
+    <div className={`lab-shell theme-paper ${design} min-h-screen -mt-20 pt-24`}>
+      {!isIndex && (
+        <ArticleTOC
+          key={pathname}
+          items={items}
+          backHref="/lab"
+          backLabel="All labs"
+          next={next ? { title: next.title, href: `/lab/${next.slug}` } : null}
+          nextLabel="Next lab"
+        />
+      )}
+      {children}
+      {next && (
+        <section className="cs-next lab-next max-w-[888px] mx-auto px-6 pb-20" aria-labelledby="next-lab">
+          <h2 id="next-lab" className="gp-h3" data-toc-skip>
+            Next lab
+          </h2>
+          <Link href={`/lab/${next.slug}`} className="proj-card is-link cs-next-card" style={{ textDecoration: "none" }}>
+            <div className="proj-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={next.image} alt="" />
+            </div>
+            <div className="cs-next-text">
+              <span className="gp-h3">{next.title}</span>
+              <span className="cs-next-desc">{next.description}</span>
+            </div>
+          </Link>
+        </section>
+      )}
+      {!isIndex && <BlueprintOverlay drawing="Lab" />}
     </div>
   );
 }

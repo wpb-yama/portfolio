@@ -70,7 +70,7 @@ export default function SystemMap({ b }) {
       <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {steps.map((s, i) => (
           <li key={i} ref={(el) => { stepRefs.current[i] = el; }} className="cs-map-step"
-            style={{ listStyle: 'none', minHeight: '52vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0', opacity: narrow || i === active ? 1 : 0.32 }}>
+            style={{ listStyle: 'none', minHeight: '38vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '24px 0', opacity: narrow || i === active ? 1 : 0.5 }}>
             <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.12em', color: 'var(--ink-mute)', margin: '0 0 12px' }}>
               <span style={{ color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</span> / {String(steps.length).padStart(2, '0')}
             </p>
@@ -85,12 +85,12 @@ export default function SystemMap({ b }) {
           {steps.map((_, i) => <span key={i} style={{ width: 18, height: 2, borderRadius: 2, background: i <= active ? 'var(--accent)' : 'var(--line)', transition: 'background .3s' }} />)}
         </div>
         <div style={{ border: '1px solid var(--line)', borderRadius: 20, padding: '18px 16px 12px', background: 'var(--surface)', backgroundImage: 'linear-gradient(color-mix(in srgb, var(--line) 50%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line) 50%, transparent) 1px, transparent 1px)', backgroundSize: '22px 22px', backgroundPosition: '-1px -1px' }}>
-          <p style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-mute)', textAlign: 'center', margin: '0 0 2px' }}>{b.title ?? 'Systems map'}</p>
+          <p style={{ fontFamily: mono, fontSize: 11, color: 'var(--ink-mute)', textAlign: 'center', margin: '0 0 2px' }}>{b.title ?? 'Systems map'}</p>
           {b.subtitle && <p style={{ fontSize: 12, color: 'var(--ink-mute)', textAlign: 'center', margin: '0 0 8px' }}>{b.subtitle}</p>}
           <div style={{ position: 'relative' }} onMouseLeave={() => setHover(null)}>
           {hovered?.detail && (
             <div role="tooltip" style={{ position: 'absolute', zIndex: 2, pointerEvents: 'none', width: 210, left: `${((hovered.x + hovered.w / 2) / view[0]) * 100}%`, top: `${((hovered.y + hovered.h) / view[1]) * 100}%`, transform: 'translate(-50%, 8px)', background: 'var(--ink)', color: 'var(--paper)', borderRadius: 10, padding: '10px 12px', boxShadow: '0 10px 24px rgba(0,0,0,0.18)' }}>
-              <p style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', opacity: 0.6, margin: '0 0 4px' }}>{hovered.title}</p>
+              <p style={{ fontFamily: mono, fontSize: 11, opacity: 0.7, margin: '0 0 4px' }}>{hovered.title}</p>
               <p style={{ fontSize: 13, lineHeight: 1.45, margin: 0 }}>{hovered.detail}</p>
             </div>
           )}
@@ -106,7 +106,7 @@ export default function SystemMap({ b }) {
               return (
                 <g key={`${from}-${to}`} className="cs-map-edge">
                   <path d={d} fill="none" stroke={hot ? 'var(--accent)' : 'var(--ink-mute)'} strokeWidth={hot ? 1.6 : 1.1} markerEnd={`url(#${hot ? 'cs-map-arr-on' : 'cs-map-arr'})`} opacity={dim ? 0.3 : 1} />
-                  {text && <text x={lx + 6} y={ly + 3} fontFamily={mono} fontSize="8.5" letterSpacing="1" fill={hot ? 'var(--accent)' : 'var(--ink-mute)'} opacity={dim ? 0.3 : 1}>{text.toUpperCase()}</text>}
+                  {text && <text x={lx + 6} y={ly + 3} fontFamily={mono} fontSize="9" fill={hot ? 'var(--accent)' : 'var(--ink-mute)'} opacity={dim ? 0.3 : 1}>{text}</text>}
                 </g>
               );
             })}
@@ -120,7 +120,7 @@ export default function SystemMap({ b }) {
                     fill={hot ? 'color-mix(in srgb, var(--accent) 9%, var(--paper))' : 'var(--paper)'}
                     stroke={hot ? 'var(--accent)' : 'var(--ink-mute)'} strokeWidth={hot ? 1.6 : 1} strokeDasharray={n.dashed ? '4 3' : undefined} />
                   <text x={n.x + 14} y={n.y + 24} fontSize="14" fontWeight="600" fill="var(--ink)">{n.title}</text>
-                  {n.sub && <text x={n.x + 14} y={n.y + 40} fontFamily={mono} fontSize="8.5" letterSpacing="1" fill="var(--ink-mute)">{n.sub.toUpperCase()}</text>}
+                  {n.sub && <text x={n.x + 14} y={n.y + 40} fontFamily={mono} fontSize="9" fill="var(--ink-mute)">{n.sub}</text>}
                   {(n.items ?? []).map((it, i) => (
                     <g key={it}>
                       <rect x={n.x + 14} y={n.y + 52 + i * 15} width="6" height="6" rx="1.5" fill="none" stroke={hot ? 'var(--accent)' : 'var(--ink-mute)'} />
@@ -132,7 +132,7 @@ export default function SystemMap({ b }) {
             })}
           </svg>
           </div>
-          {b.footer && <p style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-mute)', textAlign: 'center', margin: '10px 0 0' }}>{b.footer}</p>}
+          {b.footer && <p style={{ fontFamily: mono, fontSize: 11, color: 'var(--ink-mute)', textAlign: 'center', margin: '10px 0 0' }}>{b.footer}</p>}
         </div>
       </div>
     </div>
