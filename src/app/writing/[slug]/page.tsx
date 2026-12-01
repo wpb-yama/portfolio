@@ -111,17 +111,17 @@ export default async function ArticlePage({
       {/* Inside the page so the rail picks up the page's type */}
       <ArticleTOC
         items={toc}
-        backHref="/articles"
+        backHref="/writing"
         backLabel="All articles"
-        next={nextUp ? { title: nextUp.title, href: `/articles/${nextUp.slug}` } : null}
+        next={nextUp ? { title: nextUp.title, href: `/writing/${nextUp.slug}` } : null}
         nextLabel="Next article"
       />
 
       <article className="ga-col">
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <header className="ga-header">
-          <Link href="/articles" className="ga-back">
-            <Arrow dir="left" /> Articles
+          <Link href="/writing" className="ga-back">
+            <Arrow dir="left" /> Writing
           </Link>
           <h1 className="ga-title">{article.title}</h1>
           <p className="ga-standfirst">{article.excerpt}</p>
@@ -155,7 +155,7 @@ export default async function ArticlePage({
           <p className="ga-signoff">Thanks for reading.</p>
         </div>
 
-        {/* ── Read next: same row as /articles ────────────────────────────── */}
+        {/* ── Read next: same row as /writing ────────────────────────────── */}
         {nextUp && (
           <section className="ga-next" aria-labelledby="read-next">
             <h2 id="read-next" className="gp-h3">

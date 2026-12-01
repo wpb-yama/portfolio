@@ -93,7 +93,7 @@ export default function SplendorBotPage() {
       {/* Header */}
       <header className="flex items-center gap-3 px-6 py-4 border-b border-[#1e1e1e] flex-shrink-0">
         <Link
-          href="/lab/splendor-rag"
+          href="/playground/splendor-rag"
           className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#555] border border-[#2a2a2a] rounded-full px-3 py-1.5 hover:border-[#555] hover:text-[#aaa] transition-all duration-150 mr-2"
         >
           <ChevronLeft size={13} strokeWidth={2.5} />

@@ -35,7 +35,7 @@ export default function AIArticles() {
                   <div style={{ height: 1, background: "#EBEBEB" }} />
                 )}
                 <Link
-                  href={`/articles/${article.slug}`}
+                  href={`/writing/${article.slug}`}
                   className="flex gap-5 py-6 group"
                   style={{ textDecoration: "none" }}
                 >
@@ -82,7 +82,7 @@ export default function AIArticles() {
         <div style={{ height: 1, background: "#EBEBEB", marginBottom: "1.5rem" }} />
 
         <Link
-          href="/articles"
+          href="/writing"
           className="inline-flex items-center gap-1 text-sm font-medium text-[#E05A3A] hover:text-[#C0391A] transition-colors"
         >
           Read more articles <Arrow dir="up-right" />

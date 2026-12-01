@@ -1,3 +1,4 @@
+import ProjectCardTransition from "@/components/ProjectCardTransition";
 import Link from "next/link";
 import projects from "@/data/projects";
 
@@ -9,15 +10,6 @@ const media: Record<string, string> = {
   // Video kept for later use: "/videos/pickem-1.webm"
   pickem: "/images/pickem/pickem-card.jpg",
   reveals: "/images/reveals/messi_art.jpg",
-};
-
-// The single strongest outcome per card (full stats live on each project page)
-const lead: Record<string, { value: string; label: string }> = {
-  "social-proofing-the-casino": { value: "1 tap", label: "from a win to the game" },
-  "casino-rebuild": { value: "~20%", label: "longer sessions" },
-  "sportsbook-rebuild": { value: "65%", label: "of bets placed in-play" },
-  pickem: { value: "5", label: "continents live" },
-  reveals: { value: "30%+", label: "more daily logins" },
 };
 
 // Card-specific descriptions (project data keeps the longer versions)
@@ -64,21 +56,24 @@ export default function FeaturedProjectsList() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="gp-h2">Featured projects</h2>
-          <Link href="/projects" className="gp-all hover:bg-surface transition-colors">
+          <Link href="/projects" className="gp-all">
             All projects ({(projects as Project[]).length})
           </Link>
         </div>
 
-        <div className="proj-grid proj-grid--3">
+        <div className="proj-grid proj-grid--3 proj-carousel">
           {featured.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`} className="proj-card is-link">
-              <div className="proj-media">
-                {media[p.slug] ? (
-                  <Media src={media[p.slug]} title={p.title} />
-                ) : (
-                  <div style={{ width: "100%", height: "100%", background: p.gradient }} />
-                )}
-              </div>
+              {/* Slides up into the project page's header card, only when this card is clicked */}
+              <ProjectCardTransition slug={p.slug}>
+                <div className="proj-media">
+                  {media[p.slug] ? (
+                    <Media src={media[p.slug]} title={p.title} />
+                  ) : (
+                    <div style={{ width: "100%", height: "100%", background: p.gradient }} />
+                  )}
+                </div>
+              </ProjectCardTransition>
 
               <div className="flex items-start justify-between gap-3" style={{ marginTop: 16 }}>
                 <h3 className="gp-h3">{p.title}</h3>
@@ -87,11 +82,6 @@ export default function FeaturedProjectsList() {
                 {descriptions[p.slug] ?? p.description}
               </p>
 
-              {lead[p.slug] && (
-                <p className="gp-lead">
-                  <strong>{lead[p.slug].value}</strong> {lead[p.slug].label}
-                </p>
-              )}
             </Link>
           ))}
         </div>

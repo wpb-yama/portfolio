@@ -6,12 +6,12 @@ import { Link2, Twitter } from "lucide-react";
 export default function ShareButtons({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined"
-    ? `${window.location.origin}/articles/${slug}`
-    : `/articles/${slug}`;
+    ? `${window.location.origin}/writing/${slug}`
+    : `/writing/${slug}`;
 
   async function copyLink() {
     await navigator.clipboard.writeText(
-      `${window.location.origin}/articles/${slug}`
+      `${window.location.origin}/writing/${slug}`
     );
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);

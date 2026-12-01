@@ -97,7 +97,7 @@ function ArticleCarouselCard({ article }: { article: (typeof recentArticles)[num
   const thumb = thumbnailMap[article.slug];
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={`/writing/${article.slug}`}
       style={{
         flexShrink: 0,
         width: CARD_W,
@@ -193,7 +193,7 @@ function CarouselSection({ title, subtitle, href, children }: {
 export default function HomeCarousel() {
   return (
     <div>
-      <CarouselSection title="Articles" subtitle="Thoughts on product, technology, and building things" href="/articles">
+      <CarouselSection title="Articles" subtitle="Thoughts on product, technology, and building things" href="/writing">
         {recentArticles.map((a) => (
           <ArticleCarouselCard key={a.slug} article={a} />
         ))}

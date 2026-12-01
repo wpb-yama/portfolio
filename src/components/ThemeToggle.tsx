@@ -16,7 +16,8 @@ function subscribe(onChange: () => void) {
 }
 
 /** Moon/sun button. Both icons render; CSS shows the right one from <html data-theme>, so there's no hydration flash. */
-export default function ThemeToggle({ className = "", size = 16 }: { className?: string; size?: number }) {
+/** withLabel adds visible text after the icon (the mobile menu uses it as a row). */
+export default function ThemeToggle({ className = "", size = 16, withLabel = false }: { className?: string; size?: number; withLabel?: boolean }) {
   const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, () => null);
   const next: Theme = theme === "dark" ? "light" : "dark";
   const label = theme ? `Switch to ${next} theme` : "Switch theme";
@@ -25,6 +26,7 @@ export default function ThemeToggle({ className = "", size = 16 }: { className?:
     <button type="button" onClick={() => setTheme(next)} aria-label={label} title={label} className={`theme-toggle ${className}`}>
       <Moon size={size} className="theme-icon-moon" aria-hidden />
       <Sun size={size} className="theme-icon-sun" aria-hidden />
+      {withLabel && <span>{theme ? (next === "dark" ? "Dark mode" : "Light mode") : "Theme"}</span>}
     </button>
   );
 }

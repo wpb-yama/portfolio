@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Lets React's <ViewTransition> animate route changes (project card -> project hero)
+    viewTransition: true,
+  },
+  // Renamed sections: keep old links and search results working
+  async redirects() {
+    return [
+      { source: '/articles', destination: '/writing', permanent: true },
+      { source: '/articles/:slug', destination: '/writing/:slug', permanent: true },
+      // /lab was renamed to /playground. Only the pages move: static files and the built apps under
+      // public/lab keep their /lab/... paths (their builds reference them), so match one level only.
+      { source: '/lab', destination: '/playground', permanent: true },
+      { source: '/lab/:slug', destination: '/playground/:slug', permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {

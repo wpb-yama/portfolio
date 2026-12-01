@@ -3,48 +3,22 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ChevronDown, X } from "lucide-react";
-import projects from "@/data/projects";
-import { labItems } from "@/data/labs";
-import articles from "@/data/articles";
-import Arrow from "@/components/Arrow";
+import { Ellipsis, X, House, Briefcase, FlaskConical, Newspaper, User, Mail, Check, type LucideIcon } from "lucide-react";
 import { geist } from "@/lib/fonts";
 import ThemeToggle from "@/components/ThemeToggle";
 import { BlueprintToggle } from "@/components/Blueprint";
+import ScrollProgress from "@/components/ScrollProgress";
 
-type MenuItem = { href: string; title: string; image?: string };
-const articleLabels: Record<string, string> = {
-  "ai-pm-2026": "Using AI as a product manager",
-  "acquire-churn-repeat": "Acquire. Churn. Repeat",
-  "post-code-era": "The post-code era",
-  "outcome-led-roadmaps": "Outcome-led roadmaps",
-  "cricket-odds-ai": "Ball-by-ball cricket odds with AI",
-};
-const menus: Record<string, { all: string; items: MenuItem[] }> = {
-  "/projects": {
-    all: "All projects",
-    items: projects.slice(0, 5).map((p: any) => ({ href: `/projects/${p.slug}`, title: p.title, image: p.cardImage })),
-  },
-  "/lab": {
-    all: "All labs",
-    items: labItems.slice(0, 5).map((l) => ({ href: `/lab/${l.slug}`, title: l.title, image: l.image })),
-  },
-  "/articles": {
-    all: "All articles",
-    items: articles.filter((a) => !a.hidden).slice(0, 5).map((a) => ({ href: `/articles/${a.slug}`, title: articleLabels[a.slug] ?? a.title, image: a.featuredImage })),
-  },
-};
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/lab", label: "Lab" },
-  { href: "/articles", label: "Articles" },
-  { href: "/about", label: "About" },
+const navLinks: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/", label: "Home", icon: House },
+  { href: "/projects", label: "Projects", icon: Briefcase },
+  { href: "/playground", label: "Playground", icon: FlaskConical },
+  { href: "/writing", label: "Writing", icon: Newspaper },
+  { href: "/about", label: "About", icon: User },
 ];
 
-const GEIST_PAGES = ["/", "/about", "/lab", "/projects", "/articles"];
-const GEIST_PREFIXES = ["/articles/", "/projects/", "/lab/"]; // article pages, case studies, lab write-ups
+const GEIST_PAGES = ["/", "/about", "/playground", "/projects", "/writing"];
+const GEIST_PREFIXES = ["/writing/", "/projects/", "/playground/"]; // article pages, case studies, lab write-ups
 
 const EMAIL = "wpb665@gmail.com";
 const mono = "'Source Code Pro', ui-monospace, monospace";
@@ -53,8 +27,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [menu, setMenu] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<MenuItem | null>(null);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -76,13 +48,10 @@ export default function Navbar() {
   // Close on route change; lock page scroll while open
   useEffect(() => {
     setMobileOpen(false);
-    setMenu(null);
   }, [pathname]);
 
   // Pages on the new design (Geist, dark mode, blueprint) — see .geist-page in globals.css
   const homeFont = GEIST_PAGES.includes(pathname) || GEIST_PREFIXES.some((p) => pathname.startsWith(p)) ? geist.className : "";
-
-  const current = menu ? menus[menu]?.items.find((it) => it.href === pathname) ?? null : null;
 
   // /splendor-bot is embedded in an iframe on the RAG Splendor lab page
   if (pathname === "/welcome" || pathname === "/splendor-bot") return null;
@@ -96,79 +65,47 @@ export default function Navbar() {
         style={{ background: "linear-gradient(to bottom, var(--paper) 45%, color-mix(in srgb, var(--paper) 0%, transparent))", opacity: scrolled ? 1 : 0 }}
       />
       <header className={`fixed top-4 left-0 right-0 z-50 flex justify-center pointer-events-none ${homeFont}`}>
-        {/* Desktop floating pill */}
-        <div className="hidden md:block relative pointer-events-auto" onMouseLeave={() => setMenu(null)}>
+        {/* Desktop floating pill: icons only, label appears as a tooltip on hover/focus */}
         <nav
-          className="flex items-center gap-1 px-2 py-2 rounded-full backdrop-blur-xl shadow-sm"
+          className="hidden md:flex pointer-events-auto items-center gap-1 p-1.5 rounded-full backdrop-blur-xl shadow-sm"
           style={{ background: "var(--nav-bg, color-mix(in srgb, var(--surface) 95%, transparent))", border: "1px solid var(--nav-border, var(--line))" }}
         >
-          {navLinks.map(({ href, label }) => {
-            const hasMenu = !!menus[href];
-            const active = pathname === href || (hasMenu && pathname.startsWith(href + "/"));
+          {navLinks.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
             return (
               <Link
                 key={href}
                 href={href}
-                onMouseEnter={() => { setMenu(hasMenu ? href : null); setHovered(null); }}
-                className={`flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 ${
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
+                className={`group relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 ${
                   active
                     ? "bg-[var(--nav-active-bg,var(--ink))] text-[var(--nav-active-fg,var(--paper))]"
-                    : menu === href
-                      ? "bg-[var(--nav-hover,var(--line))] text-[var(--ink)]"
-                      : "text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))]"
+                    : "text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))]"
                 }`}
                 style={active ? { boxShadow: "var(--nav-active-ring, none)" } : undefined}
               >
-                {label}
-                {hasMenu && <ChevronDown size={13} style={{ transform: menu === href ? "rotate(180deg)" : undefined, transition: "transform .2s" }} />}
+                <Icon size={19} strokeWidth={1.75} aria-hidden />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute top-full mt-2.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium opacity-0 -translate-y-0.5 transition-all duration-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
+                  style={{ background: "var(--nav-bg, var(--surface))", color: "var(--ink)", border: "1px solid var(--nav-border, var(--line))", boxShadow: "0 6px 16px rgba(0,0,0,0.12)" }}
+                >
+                  {label}
+                </span>
               </Link>
             );
           })}
           {/* Theme + blueprint toggles: only on pages styled for them (GEIST_PAGES) */}
           {homeFont && (
             <>
-              <span aria-hidden className="mx-1 h-4 w-px shrink-0" style={{ background: "var(--nav-border, var(--line))" }} />
-              <span onMouseEnter={() => setMenu(null)} className="flex gap-0.5">
-                <ThemeToggle className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] transition-colors" />
-                <BlueprintToggle className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] aria-pressed:text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))] transition-colors" />
-              </span>
+              <span aria-hidden className="mx-1 h-5 w-px shrink-0" style={{ background: "var(--nav-border, var(--line))" }} />
+              <ThemeToggle size={18} className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] transition-colors" />
+              <BlueprintToggle size={18} className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] aria-pressed:text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))] transition-colors" />
             </>
           )}
+          <ScrollProgress divider />
         </nav>
-        {menu && menus[menu] && (
-          <div className="absolute left-1/2 -translate-x-1/2" style={{ top: "100%", paddingTop: 8, width: 460 }}>
-          <div
-            className="flex gap-4"
-            style={{ padding: 8, borderRadius: 24, background: "var(--nav-bg, var(--surface))", border: "1px solid var(--nav-border, var(--line))", boxShadow: "0 16px 40px rgba(0,0,0,0.14)" }}
-          >
-            <div className="flex-1 min-w-0">
-              {menus[menu].items.map((it) => (
-                <Link
-                  key={it.href}
-                  href={it.href}
-                  onMouseEnter={() => setHovered(it)}
-                  className="block truncate hover:bg-[var(--nav-hover,var(--line))] transition-colors"
-                  style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)", background: (hovered ?? current ?? menus[menu!].items[0])?.href === it.href ? "var(--nav-hover, var(--line))" : undefined }}
-                >
-                  {it.title}
-                </Link>
-              ))}
-              <div style={{ borderTop: "1px solid var(--nav-border, var(--line))", margin: "6px 12px" }} />
-              <Link href={menu} className="block hover:bg-[var(--nav-hover,var(--line))] transition-colors" style={{ padding: "9px 12px", borderRadius: 14, fontSize: 15, color: "var(--ink)" }}>
-                {menus[menu].all} <Arrow />
-              </Link>
-            </div>
-            {(() => {
-              const shown = hovered ?? current ?? menus[menu].items[0];
-              return shown?.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={shown.image} alt="" style={{ width: 120, height: 120, objectFit: "cover", borderRadius: 16, border: "1px solid var(--nav-border, var(--line))", flexShrink: 0, alignSelf: "flex-start" }} />
-              ) : null;
-            })()}
-          </div>
-          </div>
-        )}
-        </div>
       </header>
 
       {/* Mobile: fixed bar at top, floating pill once scrolled */}
@@ -189,55 +126,76 @@ export default function Navbar() {
             transition: "all .3s",
           }}
         >
-          <div className="flex items-center justify-between" style={{ padding: "8px 16px", minHeight: 56 }}>
-            <Link href="/" className="flex items-center gap-3" style={{ color: "var(--ink)", textDecoration: "none" }}>
-              <span style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", border: "2px solid var(--paper)", display: "block", flexShrink: 0 }}>
+          {/* Once scrolled, the floating pill is narrower: everything steps down a size so the name, page icons
+              and progress ring all fit on a 360px phone (the name truncates as a last resort) */}
+          <div className="flex items-center justify-between" style={{ padding: scrolled ? "6px 10px" : "8px 16px", minHeight: scrolled ? 48 : 56, gap: 8, transition: "padding .3s, min-height .3s" }}>
+            <Link href="/" className="flex items-center" style={{ color: "var(--ink)", textDecoration: "none", gap: scrolled ? 8 : 12, minWidth: 0, transition: "gap .3s" }}>
+              <span style={{ width: scrolled ? 30 : 36, height: scrolled ? 30 : 36, transition: "width .3s, height .3s", borderRadius: "50%", overflow: "hidden", border: "2px solid var(--paper)", display: "block", flexShrink: 0 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ width: "120%", height: "120%", objectFit: "cover", objectPosition: "20% 65%", marginTop: "-10%", display: "block" }} />
               </span>
-              <span style={{ fontFamily: homeFont ? "inherit" : "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontWeight: homeFont ? 500 : undefined, letterSpacing: homeFont ? "-0.02em" : undefined, fontSize: 20, lineHeight: 1, display: "block", paddingTop: 3 }}>Will Booth</span>
+              <span style={{ fontFamily: homeFont ? "inherit" : "AnthropicSerif, 'Anthropic Serif', var(--font-serif)", fontWeight: homeFont ? 500 : undefined, letterSpacing: homeFont ? "-0.02em" : undefined, fontSize: scrolled ? 16 : 20, lineHeight: 1.1, display: "block", paddingTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0, transition: "font-size .3s" }}>Will Booth</span>
             </Link>
-            <div className="flex items-center gap-1">
-              {homeFont && (
-                <>
-                  <ThemeToggle size={20} className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink)]" />
-                  <BlueprintToggle size={20} className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))]" />
-                </>
-              )}
-              <button
-                onClick={() => setMobileOpen((o) => !o)}
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileOpen}
-                style={{ color: "var(--ink)", padding: 6 }}
-              >
-                {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
-          </div>
-          {mobileOpen && (
-            <div style={{ padding: "0 12px 12px" }}>
-              <nav style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                {navLinks.map(({ href, label }, i) => {
-                  const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+            <div className="flex items-center shrink-0">
+              {/* Page icons, as on desktop (the avatar and name are the Home link) */}
+              <nav aria-label="Main" className="flex items-center">
+                {navLinks.filter((l) => l.href !== "/").map(({ href, label, icon: Icon }) => {
+                  const active = pathname === href || pathname.startsWith(href + "/");
                   return (
                     <Link
                       key={href}
                       href={href}
-                      className="flex items-center justify-between"
-                      style={{ padding: "10px 12px", borderRadius: 12, fontSize: 16, color: active ? "var(--ink)" : "var(--ink-mute)", background: active ? "var(--nav-hover, var(--line))" : "transparent" }}
+                      aria-label={label}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+                        active ? "bg-[var(--nav-active-bg,var(--ink))] text-[var(--nav-active-fg,var(--paper))]" : "text-[var(--ink-mute)] active:bg-[var(--nav-hover,var(--line))]"
+                      }`}
+                      style={active ? { boxShadow: "var(--nav-active-ring, none)" } : undefined}
                     >
-                      <span>{String(i + 1).padStart(2, "0")}. {label}</span>
-                      <Arrow />
+                      <Icon size={18} strokeWidth={1.75} aria-hidden />
                     </Link>
                   );
                 })}
               </nav>
+              <ScrollProgress size={20} slot={32} />
               <button
-                onClick={copyEmail}
-                style={{ background: "var(--ink)", color: "var(--paper)", borderRadius: 9999, padding: "8px 16px", fontSize: 12.5, fontWeight: 600, border: 0, margin: "12px 12px 4px" }}
+                type="button"
+                onClick={() => setMobileOpen((o) => !o)}
+                aria-label={mobileOpen ? "Close menu" : "More options"}
+                data-click-sound
+                aria-expanded={mobileOpen}
+                className="flex h-8 w-8 items-center justify-center rounded-full"
+                style={{ color: "var(--ink)", background: mobileOpen ? "var(--nav-hover, var(--line))" : "transparent" }}
               >
-                {copied ? "Copied" : "Copy my email"}
+                {mobileOpen ? <X size={20} /> : <Ellipsis size={20} />}
               </button>
+            </div>
+          </div>
+          {mobileOpen && (
+            // The less-used extras: display options and email, as rows in the desktop pill's style
+            <div className="mnav" data-click-sound style={{ padding: "4px 10px 12px" }}>
+              {homeFont && (
+                <>
+                  <ThemeToggle size={19} withLabel className="mnav-row" />
+                  <BlueprintToggle size={19} withLabel className="mnav-row aria-pressed:text-[var(--ink)]" />
+                  <span aria-hidden style={{ display: "block", height: 1, margin: "8px 14px", background: "var(--nav-border, var(--line))" }} />
+                </>
+              )}
+              <button type="button" onClick={copyEmail} className="mnav-row" style={{ width: "100%" }}>
+                {copied ? <Check size={19} strokeWidth={1.75} aria-hidden /> : <Mail size={19} strokeWidth={1.75} aria-hidden />}
+                {copied ? "Copied to clipboard" : "Copy my email"}
+              </button>
+              <style>{`
+                .mnav { animation: mnav-in .22s cubic-bezier(.2,.8,.3,1); }
+                @keyframes mnav-in { from { opacity: 0; transform: translateY(-6px); } }
+                .mnav-row { display: flex; width: 100%; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 9999px;
+                  font-size: 16px; font-weight: 500; letter-spacing: -0.01em; text-align: left; text-decoration: none;
+                  color: var(--ink-mute); background: transparent; border: 0; cursor: pointer;
+                  transition: background-color .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+                .mnav-row:active { background: var(--nav-hover, var(--line)); color: var(--ink); }
+                .mnav-row.is-active { background: var(--nav-active-bg, var(--ink)); color: var(--nav-active-fg, var(--paper)); box-shadow: var(--nav-active-ring, none); }
+                @media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
+              `}</style>
             </div>
           )}
         </div>

@@ -250,7 +250,7 @@ function PaperArticleCard({ article, heroHeight }: { article: Article; heroHeigh
   const thumb = thumbnailMap[article.slug];
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={`/writing/${article.slug}`}
       className="hover:-translate-y-[3px] hover:shadow-[0_12px_28px_rgba(36,36,36,0.08)] transition-all duration-300"
       style={{
         textDecoration: "none",
@@ -303,7 +303,7 @@ function DefaultArticleCard({ article, heroHeight }: { article: Article; heroHei
 
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={`/writing/${article.slug}`}
       className="hover:-translate-y-[3px] hover:shadow-xl transition-all duration-200"
       style={{ textDecoration: "none", display: "block", height: "100%", borderRadius: 12, overflow: "hidden" }}
     >

@@ -25,7 +25,7 @@ export default function Labs() {
             </p>
           </div>
           <Link
-            href="/lab"
+            href="/playground"
             style={{
               fontSize: 12,
               fontWeight: 500,
@@ -62,7 +62,7 @@ export default function Labs() {
           {projects.map((project, i) => (
             <Link
               key={project.slug}
-              href={`/lab/${project.slug}`}
+              href={`/playground/${project.slug}`}
               style={{
                 flex: 1,
                 background: "#FAFAFA",

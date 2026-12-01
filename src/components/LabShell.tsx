@@ -17,7 +17,7 @@ function slugify(s: string) {
 // built from their <h2>s, and a card for the next lab.
 export default function LabShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isIndex = pathname === "/lab";
+  const isIndex = pathname === "/playground";
   const [items, setItems] = useState<TOCItem[]>([]);
 
   useEffect(() => {
@@ -38,9 +38,13 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
     );
   }, [pathname, isIndex]);
 
-  const idx = labItems.findIndex((x) => pathname === `/lab/${x.slug}`);
+  const idx = labItems.findIndex((x) => pathname === `/playground/${x.slug}`);
   const next = idx >= 0 ? labItems[(idx + 1) % labItems.length] : null;
-  const design = isIndex ? "" : `geist-page gp-case ${geist.variable} ${geistMono.variable}`;
+  const design = `geist-page gp-case ${geist.variable} ${geistMono.variable}`;
+
+  // The index brings its own page (same layout as /projects and /writing); the
+  // legacy .lab-shell rules would restyle its headings and double the top offset.
+  if (isIndex) return <>{children}</>;
 
   return (
     // -mt-20 pulls the paper background up under the layout's top offset
@@ -49,9 +53,9 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
         <ArticleTOC
           key={pathname}
           items={items}
-          backHref="/lab"
-          backLabel="All labs"
-          next={next ? { title: next.title, href: `/lab/${next.slug}` } : null}
+          backHref="/playground"
+          backLabel="Playground"
+          next={next ? { title: next.title, href: `/playground/${next.slug}` } : null}
           nextLabel="Next lab"
         />
       )}
@@ -61,7 +65,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
           <h2 id="next-lab" className="gp-h3" data-toc-skip>
             Next lab
           </h2>
-          <Link href={`/lab/${next.slug}`} className="proj-card is-link cs-next-card" style={{ textDecoration: "none" }}>
+          <Link href={`/playground/${next.slug}`} className="proj-card is-link cs-next-card" style={{ textDecoration: "none" }}>
             <div className="proj-media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={next.image} alt="" />
@@ -73,7 +77,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
           </Link>
         </section>
       )}
-      {!isIndex && <BlueprintOverlay drawing="Lab" />}
+      {!isIndex && <BlueprintOverlay drawing="Playground" />}
     </div>
   );
 }

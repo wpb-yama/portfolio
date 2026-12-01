@@ -7,8 +7,8 @@ const EMAIL = "wpb665@gmail.com";
 const mono = "var(--gp-mono, 'Source Code Pro', ui-monospace, monospace)";
 const links = [
   { href: "/projects", label: "Projects" },
-  { href: "/lab", label: "Lab" },
-  { href: "/articles", label: "Articles" },
+  { href: "/playground", label: "Playground" },
+  { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ];
 
@@ -110,15 +110,16 @@ export default async function LetsTalk() {
           className="grid md:grid-cols-2"
           style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 28, overflow: "hidden" }}
         >
-          <div className="md:border-r" style={{ padding: 28, borderRightColor: "var(--line)" }}>
-            <div style={{ width: 76, height: 76, borderRadius: "50%", overflow: "hidden", position: "relative", border: "2px solid var(--paper)", marginBottom: 16 }}>
+          {/* Centred on mobile, where this sits stacked above the GitHub panel */}
+          <div className="md:border-r text-center md:text-left" style={{ padding: 28, borderRightColor: "var(--line)" }}>
+            <div className="mx-auto md:mx-0" style={{ width: 76, height: 76, borderRadius: "50%", overflow: "hidden", position: "relative", border: "2px solid var(--paper)", marginBottom: 16 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/about_carousel/will2.jpg" alt="Will Booth" style={{ position: "absolute", width: "250%", maxWidth: "none", left: "-72%", top: "-179%", display: "block" }} />
             </div>
             <p style={{ fontFamily: "var(--gp-display, AnthropicSerif, 'Anthropic Serif', var(--font-serif))", fontSize: 26, lineHeight: 1.2, margin: "0 0 16px", color: "var(--ink)" }}>
               Let&apos;s work together.
             </p>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center justify-center md:justify-start gap-5">
               <a
                 href={`mailto:${EMAIL}`}
                 className="hover:opacity-80 transition-opacity"

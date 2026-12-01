@@ -112,18 +112,14 @@
 }
 @media (max-width: 639px) { .geist-page .gp-h2 { font-size: 22px; white-space: nowrap; } }
 .geist-page .ph-name { font-weight: 500; letter-spacing: -0.03em; }
-/* "All projects (7)" etc: sentence case, no arrow */
+/* "All projects (7)" etc: plain muted text beside the section heading that darkens on hover.
+   Vertical padding keeps a comfortable tap target without drawing a box. */
 .geist-page .gp-all {
-  flex-shrink: 0; white-space: nowrap;
-  border: 1px solid var(--line); border-radius: 9999px; padding: 7px 14px;
-  font-size: 13px; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+  flex-shrink: 0; white-space: nowrap; padding: 8px 0;
+  font-size: 14px; font-weight: 500; color: var(--ink-soft); text-decoration: none;
+  transition: color .15s;
 }
-/* The one outcome shown per featured project */
-.geist-page .gp-lead {
-  margin: auto 0 0; padding-top: 14px;
-  font-size: 14px; color: var(--ink-soft);
-}
-.geist-page .gp-lead strong { font-weight: 600; color: var(--ink); }
+.geist-page .gp-all:hover { color: var(--ink); }
 
 /* Labels: sentence-case sans instead of tracked uppercase mono */
 .geist-page .label-mono {
@@ -141,21 +137,24 @@
   .geist-page .proj-grid--3 { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
 }
 
-/* Article rows (components/ArticleList.tsx): /articles and the homepage list */
-.geist-page .gp-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.geist-page .gp-row { border-bottom: 1px solid var(--line); padding: 6px 0; }
+/* One-line intro under a page title (Projects, Playground, Writing) */
+.geist-page .gp-sub { margin: 6px 0 24px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+
+/* Writing rows (components/ArticleList.tsx): /articles and the homepage list.
+   Title with the date underneath; no dividers, no excerpt. Hover dims the other rows. */
+.geist-page .gp-rows { list-style: none; margin: 0; padding: 0; }
 .geist-page .gp-row-link {
-  display: flex; align-items: baseline; gap: 24px;
-  margin: 0 -12px; padding: 14px 12px; border-radius: 14px;
-  text-decoration: none; transition: background-color 0.15s ease;
+  display: flex; flex-direction: column; gap: 4px; /* full width: the whole row is the hover/click target */
+  /* the negative margin lets the hover tint extend past the text, so titles stay aligned with the heading */
+  margin: 0 -14px; padding: 10px 14px; border-radius: 12px;
+  text-decoration: none; transition: opacity 0.2s ease, background-color 0.15s ease;
 }
 .geist-page .gp-row-link:hover { background: var(--nav-hover); }
+.geist-page .gp-rows:has(.gp-row-link:hover) .gp-row-link:not(:hover) { opacity: 0.45; }
 .geist-page .gp-row-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.geist-page .gp-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.geist-page .gp-row-excerpt { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .geist-page .gp-row-date {
-  flex-shrink: 0; white-space: nowrap;
-  font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 14px; color: var(--ink-mute); font-variant-numeric: tabular-nums;
 }
 /* ── Article pages (app/articles/[slug]) ─────────────────────────────────
    Reading first: 17px ink body on a 640px measure (~70 characters a line). */
@@ -240,9 +239,8 @@
 @media (min-width: 768px) {
   .geist-page .gp-year { display: grid; grid-template-columns: 120px 1fr; column-gap: 24px; }
   .geist-page .gp-year + .gp-year { margin-top: 0; }
-  .geist-page .gp-year-label { position: sticky; top: 96px; align-self: start; margin: 0; padding-top: 21px; }
-  /* one continuous rule down the list: only the first group draws a top border */
-  .geist-page .gp-year + .gp-year .gp-rows { border-top: 0; }
+  .geist-page .gp-year-label { position: sticky; top: 96px; align-self: start; margin: 0; padding-top: 11px; }
+  .geist-page .gp-year + .gp-year { margin-top: 24px; }
 }
 
 /* ── Dark theme (.geist-page pages + navbar; see lib/theme.ts) ──────────
@@ -280,9 +278,6 @@
 :root[data-theme="dark"] .geist-page .ph-pill { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); }
 :root[data-theme="dark"] .geist-page .ph-btn { border-color: var(--ink-soft); color: var(--ink); }
 :root[data-theme="dark"] .geist-page .ph-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-@media (hover: hover) {
-  :root[data-theme="dark"] .geist-page .ph-btn:hover { background: var(--ink); color: var(--paper); }
-}
 /* Card shadows need more weight on a dark page */
 :root[data-theme="dark"] .geist-page .proj-card.is-link:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4); }
 /* About > Tools: many logos are black, so keep a light app-icon tile in dark */
@@ -343,6 +338,7 @@
 :root[data-blueprint] .geist-page .ph-avatar { border-color: #fff; background: transparent; box-shadow: none; }
 :root[data-blueprint] .geist-page .ph-c { background: var(--bp); border-color: #fff; }
 :root[data-blueprint] .geist-page .ph-btn { border-color: #fff; color: #fff; }
+:root[data-blueprint] .geist-page .ph-btn[aria-pressed="true"] { background: #fff; color: var(--bp); }
 
 /* Overlay: column grid, inspector box, title block */
 .bp-ui { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
@@ -519,7 +515,6 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.15;
 }
 .lab-shell h1::before { content: "✳"; color: var(--accent); margin-right: 10px; }
-.lab-shell .geist-page h1.gp-h2::before { content: none; } /* the /lab index title uses the new design, no asterisk */
 .lab-shell [class*="bg-[#FAFAFA]"], .lab-shell [style*="background: rgb(250, 250, 248)"], .lab-shell [style*="background: rgb(250, 250, 250)"] {
   background: var(--surface) !important;
 }
@@ -588,9 +583,10 @@ html[data-welcome-cursor-active], html[data-welcome-cursor-active] * { cursor: n
 .shooting-star__head { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
 
 
-/* Homepage Labs: horizontal swipe carousel on mobile */
+/* Homepage Featured projects + Playground: horizontal swipe carousel on mobile */
 @media (max-width: 639px) {
-  .labs-carousel {
+  /* plain selector lists, not :is(): the CSS build dropped .proj-carousel from the :is() version */
+  .labs-carousel, .proj-carousel {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -600,10 +596,27 @@ html[data-welcome-cursor-active], html[data-welcome-cursor-active] * { cursor: n
     scroll-padding-left: 1.5rem;
     scrollbar-width: none;
   }
-  .labs-carousel::-webkit-scrollbar { display: none; }
-  .labs-carousel > .proj-card {
+  .labs-carousel::-webkit-scrollbar, .proj-carousel::-webkit-scrollbar { display: none; }
+  .labs-carousel > .proj-card, .proj-carousel > .proj-card {
     flex: 0 0 82%;
     scroll-snap-align: start;
     height: auto !important;
   }
+}
+
+/* ── Project card → project hero (React <ViewTransition share="project-card">) ── */
+::view-transition-group(.project-card) {
+  animation-duration: .9s;
+  /* spring with a slight overshoot */
+  animation-timing-function: linear(0, .046 4.2%, .153 8.3%, .286 12.5%, .424 16.7%, .553 20.8%, .665 25%, .759 29.2%, .834 33.3%, .891 37.5%, .934 41.7%, .964 45.8%, .985 50%, .998 54.2%, 1.006 58.3%, 1.012 66.7%, 1.009 79.2%, 1.004 91.7%, 1);
+}
+/* Both ends are the same 16:10 card image, so carry the old snapshot all the way (no cross-fade ghosting);
+   object-fit guards against any rounding difference in size */
+::view-transition-old(.project-card),
+::view-transition-new(.project-card) { height: 100%; object-fit: cover; }
+::view-transition-old(.project-card):not(:only-child) { animation: none; }
+::view-transition-new(.project-card):not(:only-child) { animation: none; opacity: 0; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

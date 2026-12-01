@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
 import projects from '@/data/projects';
 import SectionRail from '@/components/SectionRail';
@@ -662,6 +662,8 @@ export default function CaseStudyLayout({ project, embedded = false }) {
   const sections = project.articleSections ?? [];
   const rail = sections.map((s) => ({ id: s.id, text: s.tocLabel ?? s.eyebrow ?? s.heading }));
   const meta = project.metaItems ?? [];
+  const headCard = Boolean(project.cardImage || project.gradient);
+  const showHero = Boolean((project.heroCover ?? project.cardImage) && (project.heroCover || project.launch || !headCard));
   const next = project.nextProject && projects.find((p) => p.slug === project.nextProject.slug);
   // Lead with the strongest two results (their order in the data decides)
   const stats = (project.impactStats ?? []).slice(0, 2);
@@ -680,6 +682,10 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         @media (min-width: 768px) { .cs-zoom-img { max-width: calc(100vw - 32px) !important; } }
         /* Section headings run to the wide column's right edge (keeping the prose's left edge), so fewer wrap */
         @media (min-width: 900px) { .cs-h2 { margin-right: -80px !important; } }
+        .cs-head { display: block; }
+        .cs-head.has-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 40px; align-items: center; }
+        @media (max-width: 720px) { .cs-head.has-card { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+        .cs-head-card { box-shadow: 0 18px 40px -22px rgba(0,0,0,.35); }
         .cs-back { transition: color .2s ease; }
         .cs-back:hover { color: var(--ink) !important; }
         .cs-back-arrow { transition: transform .2s ease; }
@@ -721,15 +727,27 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         }
       `}</style>
       {/* Hero */}
-      <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0', textAlign: 'center' }}>
+      <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0' }}>
         {!embedded && (
           <Link href="/projects" className="cs-back" style={{ fontSize: 14, color: 'var(--ink-soft)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
             <Arrow dir="left" className="cs-back-arrow" />All projects
           </Link>
         )}
-        <h1 className="cs-title" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(32px, 6vw, 41px)', lineHeight: 1.1, color: 'var(--ink)', margin: '0 0 24px', textWrap: 'balance' }}>
-          {project.heroTitle ?? project.title}
-        </h1>
+        {/* Title left, the project's card top-right. The card shares a view-transition name with
+            the card on /projects, so clicking one slides it up here. */}
+        <div className={'cs-head' + (headCard ? ' has-card' : '')}>
+          <h1 className="cs-title" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(32px, 6vw, 41px)', lineHeight: 1.1, color: 'var(--ink)', margin: 0, textWrap: 'balance' }}>
+            {project.heroTitle ?? project.title}
+          </h1>
+          {headCard && (
+            <ViewTransition name={`project-${project.slug}`} share="project-card" default="none">
+              <div className="proj-media cs-head-card" style={{ aspectRatio: '16 / 10', background: project.gradient }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {project.cardImage && <img src={project.cardImage} alt={project.heroAlt ?? ''} />}
+              </div>
+            </ViewTransition>
+          )}
+        </div>
         {/* Facts strip: label/value columns between hairlines */}
         {project.facts?.length > 0 && (
           <dl className="cs-facts" style={{ display: 'grid', gridTemplateColumns: `repeat(${project.facts.length}, minmax(0, 1fr))`, borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', margin: '36px 0 0', textAlign: 'left' }}>
@@ -744,8 +762,9 @@ export default function CaseStudyLayout({ project, embedded = false }) {
       </header>
 
       <div style={{ maxWidth: 888, margin: '0 auto', padding: '0 24px' }}>
-        {/* heroCover overrides the card image on this page only (e.g. when the card image is portrait) */}
-        {(project.heroCover ?? project.cardImage) && (
+        {/* The wide hero only when it adds something the header card doesn't: a different
+            image (heroCover) or a launch button. heroCover overrides the card image on this page only. */}
+        {showHero && (
           <Reveal className="cs-hero" style={{ marginTop: 40, borderRadius: 28, overflow: 'hidden', aspectRatio: '2 / 1', background: project.heroBg ?? 'var(--surface)', position: 'relative' }}>
             {/* heroFit: 'contain' keeps diagrams whole (with heroBg behind); default fills and crops */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -823,10 +842,12 @@ export default function CaseStudyLayout({ project, embedded = false }) {
             <section className="cs-next" aria-labelledby="next-project">
               <h2 id="next-project" className="gp-h3">Next project</h2>
               <Link href={`/projects/${next.slug}`} className="proj-card is-link cs-next-card" style={{ textDecoration: 'none' }}>
-                <div className="proj-media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={next.cardImage} alt="" />
-                </div>
+                <ViewTransition name={`project-${next.slug}`} share="project-card" default="none">
+                  <div className="proj-media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={next.cardImage} alt="" />
+                  </div>
+                </ViewTransition>
                 <div className="cs-next-text">
                   <span className="gp-h3">{next.title}</span>
                   <span className="cs-next-desc">{next.heroDescription ?? next.description}</span>

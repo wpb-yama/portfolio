@@ -16,9 +16,9 @@ import { HB_SESSION_KEY } from "@/lib/heroBuild";
  *   Copy (blue) — text
  *     1. types the name at a small size, then scrubs a font-size handle up to full size
  *     2. clicks the verified badge on
- *     3. types the role line (caret matches the smaller size); the chip frame appears as it types into it
+ *     3. types the role line, then drags a selection box over the chip; letting go snaps its frame on
  *     4. right-clicks the role word → "Add rotation" → the word flips and the role rotation starts
- *     5. pastes the tagline in (⌘ V)
+ *     5. types the tagline out
  *
  * Targets are found by [data-hb=...] hooks in ProfileHero and measured live, so it lines up at any width.
  */
@@ -90,7 +90,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     const chip = q("[data-hb=chip]");
     const handles = qa("[data-hb=chip] .ph-c");
     const spin = q("[data-hb=spin]");
-    const words = qa("[data-hb=tag] .hb-w");
+    const tagChars = qa("[data-hb=tag] .hb-ch");
     const [handA, handB] = qa(".hb-hand");
     const [ringA, ringB] = qa(".hb-ring");
     const file = q(".hb-file");
@@ -99,7 +99,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     const caret = q(".hb-caret");
     const frame = q(".hb-frm");
     const frameLabel = frame.querySelector("b") as HTMLElement;
-    const key = q(".hb-key");
+    const sel = q(".hb-sel");
     const bolt = btn.querySelector("path") as SVGPathElement;
     const boltLen = bolt.getTotalLength();
     const menu = q(".hb-menu");
@@ -110,7 +110,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     gsap.set(photo, { clipPath: "circle(0% at 50% 50%)" });
     gsap.set(placeholder, { opacity: 1 });
     gsap.set(av, { ...off, opacity: GHOST });
-    gsap.set([...nameChars, ...roleChars, ...words, ...handles], { opacity: 0 });
+    gsap.set([...nameChars, ...roleChars, ...tagChars, ...handles], { opacity: 0 });
     gsap.set(chip, { borderColor: "transparent" });
     gsap.set(badge, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" });
     gsap.set(btn, { opacity: 0 });
@@ -119,8 +119,8 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     html.removeAttribute("data-hb");
 
     const all = [
-      nameChars, roleChars, words, handles, menuItems,
-      [photo, placeholder, av, btn, name, badge, chip, spin, handA, handB, ringA, ringB, file, sizePill, caret, menu, frame, key, bolt],
+      nameChars, roleChars, tagChars, handles, menuItems,
+      [photo, placeholder, av, btn, name, badge, chip, spin, handA, handB, ringA, ringB, file, sizePill, caret, menu, frame, sel, bolt],
     ].flat();
     const reset = () => {
       gsap.set(all, { clearProps: "all" });
@@ -198,6 +198,8 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       const nameBoxes = nameChars.map(rel);
       const badgeC = center(rel(badge));
       const roleBoxes = roleChars.map(rel);
+      const chipB = rel(chip);
+      const tagBoxes = tagChars.map(rel);
       const spinC = center(rel(spin));
 
       /* ════ Will: images ════ */
@@ -318,14 +320,29 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       t.set(ringB, { borderColor: COPY.color }, B.at + 0.55);
       B.at += 0.4;
 
-      // 3. type the role line; the chip frame draws on as the caret enters it
-      const inChip = roleChars.map((c) => chip.contains(c));
-      const firstChip = inChip.indexOf(true);
-      const lastChip = inChip.lastIndexOf(true);
-      B.type(roleChars, roleBoxes, 0.04, undefined, (k) => {
-        if (k === firstChip) t.to(chip, { borderColor: COPY.color, duration: 0.15 }, B.at);
-        if (k === lastChip) t.to(handles, { opacity: 1, duration: 0.12, stagger: 0.04 }, B.at + 0.04);
-      });
+      // 3. type the role line, then drag a selection box over the chip; letting go snaps its frame on
+      B.type(roleChars, roleBoxes, 0.04);
+      B.at += 0.25;
+      const pad = 6; // start just outside the chip's top-left, end just outside its bottom-right
+      const from = { x: chipB.x - pad, y: chipB.y - pad };
+      const to = { x: chipB.x + chipB.w + pad, y: chipB.y + chipB.h + pad };
+      B.move(from, 0.4);
+      B.at += 0.08;
+      B.click();
+      t.set(sel, { x: from.x, y: from.y, width: 0, height: 0, opacity: 1 }, B.at);
+      const dragged = { w: 0, h: 0 };
+      t.to(dragged, {
+        w: to.x - from.x, h: to.y - from.y, duration: 0.55, ease: "power2.inOut",
+        onUpdate: () => {
+          sel.style.width = dragged.w + "px";
+          sel.style.height = dragged.h + "px";
+        },
+      }, B.at + 0.03);
+      B.move(to, 0.58);
+      B.click();
+      t.to(chip, { borderColor: COPY.color, duration: 0.12 }, B.at);
+      t.to(handles, { opacity: 1, duration: 0.12, stagger: 0.03 }, B.at + 0.02);
+      t.to(sel, { opacity: 0, duration: 0.18 }, B.at + 0.05);
       B.at += 0.3;
 
       // 4. right-click the role word → "Add rotation"
@@ -354,19 +371,9 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       t.call(startRotation, [], B.at + 0.8);
       B.at += 0.6;
 
-      // 5. paste the tagline in
-      const w0 = rel(words[0]);
-      const pasteP = { x: w0.x + Math.min(w0.w, 40), y: w0.y + w0.h * 0.6 };
-      B.move(pasteP, 0.5);
-      B.at += 0.1;
-      B.click();
-      t.call(() => { key.textContent = "⌘ V"; }, [], B.at);
-      t.fromTo(key, { x: Math.min(pasteP.x + 16, W - 70), y: pasteP.y - 44, opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(3)", immediateRender: false }, B.at);
-      t.to(key, { opacity: 0, y: pasteP.y - 54, duration: 0.22 }, B.at + 0.6);
-      t.fromTo(words, { opacity: 0, x: -10 },
-        { opacity: 1, x: 0, duration: 0.3, stagger: 0.04, ease: "power2.out", immediateRender: false }, B.at + 0.15);
-      B.at += 0.7;
+      // 5. type the tagline out
+      B.type(tagChars, tagBoxes, 0.035);
+      B.at += 0.3;
       B.exit({ x: -80, y: B.here.y + 60 });
 
       t.eventCallback("onComplete", () => {
@@ -407,7 +414,7 @@ export function HeroBuildLayer() {
       <div className="hb-layer" aria-hidden="true">
         <div className="hb-caret" />
         <div className="hb-frm hb-will"><b /></div>
-        <div className="hb-key hb-copy" />
+        <div className="hb-sel hb-copy" />
         <div className="hb-ring hb-will" />
         <div className="hb-ring hb-copy" />
         <div className="hb-menu hb-copy">
@@ -438,7 +445,7 @@ const CSS = `
 html[data-hb="1"] [data-hb=banner] img { clip-path: circle(0% at 50% 50%); }
 html[data-hb="1"] .hb-ph { opacity: 1; }
 html[data-hb="1"] [data-hb=av] { transform: translate(min(36vw, 300px), 28px); opacity: ${GHOST}; }
-html[data-hb="1"] [data-hb=name] .hb-ch, html[data-hb="1"] [data-hb=role] .hb-ch, html[data-hb="1"] [data-hb=tag] .hb-w,
+html[data-hb="1"] [data-hb=name] .hb-ch, html[data-hb="1"] [data-hb=role] .hb-ch, html[data-hb="1"] [data-hb=tag] .hb-ch,
 html[data-hb="1"] [data-hb=chip] .ph-c, html[data-hb="1"] [data-hb=badge], html[data-hb="1"] [data-hb=btn] { opacity: 0; }
 html[data-hb="1"] [data-hb=chip] { border-color: transparent; }
 
@@ -474,8 +481,8 @@ html[data-hb="1"] [data-hb=chip] { border-color: transparent; }
 .hb-frm b { position: absolute; left: 50%; top: calc(100% + 7px); translate: -50% 0; padding: 3px 5px; border-radius: 3px; background: var(--c);
   color: #fff; font: 600 10px/1 "JetBrains Mono", ui-monospace, monospace; white-space: nowrap; }
 .hb-frm b:empty { display: none; }
-.hb-key { position: absolute; left: 0; top: 0; padding: 6px 9px; border-radius: 7px; background: #1C1B21; color: #fff; opacity: 0; white-space: nowrap;
-  font: 700 12px/1 "JetBrains Mono", ui-monospace, monospace; box-shadow: 0 0 0 2px var(--c), 0 6px 16px rgba(0,0,0,.3); }
+/* selection box Copy drags over the chip */
+.hb-sel { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 1px solid var(--c); background: rgba(59,130,246,.1); opacity: 0; box-sizing: border-box; }
 .hb-ring { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
 .hb-menu { position: absolute; left: 0; top: 0; display: grid; width: 170px; padding: 6px; border-radius: 10px; background: #1C1B21; color: #F3EEE3;
   font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.08); opacity: 0; transform-origin: 0 0; }

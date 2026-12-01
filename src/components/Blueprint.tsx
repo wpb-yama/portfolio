@@ -23,7 +23,7 @@ const setBlueprint = (on: boolean) => {
   document.documentElement.toggleAttribute(ATTR, on);
 };
 
-export function BlueprintToggle({ className = "", size = 16 }: { className?: string; size?: number }) {
+export function BlueprintToggle({ className = "", size = 16, withLabel = false }: { className?: string; size?: number; withLabel?: boolean }) {
   const on = useBlueprint();
   return (
     <button
@@ -35,6 +35,7 @@ export function BlueprintToggle({ className = "", size = 16 }: { className?: str
       className={className}
     >
       <DraftingCompass size={size} aria-hidden />
+      {withLabel && <span>{on ? "Exit blueprint view" : "Blueprint view"}</span>}
     </button>
   );
 }

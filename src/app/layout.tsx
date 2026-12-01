@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SitePet from "@/components/SitePet";
+import ClickSound from "@/components/ClickSound";
 import { Analytics } from "@vercel/analytics/next";
 import { HB_PREPAINT_SCRIPT } from "@/lib/heroBuild";
 import { THEME_PREPAINT_SCRIPT } from "@/lib/theme";
@@ -36,6 +37,7 @@ export default function RootLayout({
           {children}
         </div>
         <SitePet />
+        <ClickSound />
         <Analytics />
       </body>
     </html>

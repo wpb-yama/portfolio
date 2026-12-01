@@ -71,6 +71,7 @@ export default function ProfileHero() {
             type="button"
             className="ph-btn"
             data-hb="btn"
+            data-click-sound
             aria-pressed={cartoon}
             aria-label="Toggle cartoon avatar"
             onClick={toggle}
@@ -89,7 +90,6 @@ export default function ProfileHero() {
           </svg>
         </h1>
         <p className="ph-role" data-hb="role">
-          <Chars text="I'm a " />
           <span className="ph-chip" data-hb="chip">
             <Chars text="Senior Product Manager" />
             <i className="ph-c tl" /><i className="ph-c tr" /><i className="ph-c bl" /><i className="ph-c br" />
@@ -100,7 +100,7 @@ export default function ProfileHero() {
         </p>
         <p className="ph-tag" data-hb="tag">
           {TAGLINE.split(" ").map((w, k) => (
-            <Fragment key={k}>{k > 0 && " "}<span className="hb-w">{w}</span></Fragment>
+            <Fragment key={k}>{k > 0 && " "}<span className="hb-w"><Chars text={w} /></span></Fragment>
           ))}
         </p>
       </div>
@@ -148,11 +148,21 @@ export default function ProfileHero() {
         .ph-role b { color: inherit; font-weight: 500; }
         .ph-chip { display: inline-block; margin: 0 .15rem; padding: 2px 6px; border: 1px solid #3b82f6; color: #1a1a1a; }
         .ph-row { justify-content: flex-start; gap: 16px; }
-        .ph-btn { margin-top: clamp(40px, 6vw, 62px); width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: transparent; display: grid; place-items: center; cursor: pointer; color: #222; transition: background .2s, color .2s; }
-        .ph-btn { -webkit-tap-highlight-color: transparent; }
+        .ph-btn { position: relative; margin-top: clamp(40px, 6vw, 62px); width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: transparent; display: grid; place-items: center; cursor: pointer; color: #222; transition: background .2s, color .2s, scale .25s cubic-bezier(.3,1.6,.5,1); -webkit-tap-highlight-color: transparent; }
+        /* 44px hit area around the 32px circle (doesn't change its measured box, which the intro animation uses) */
+        .ph-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+        .ph-btn path { transition: fill .2s, transform .25s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 50%; }
+        /* hover is a light tint plus a yellow, tilted bolt; a solid fill only ever means "on" */
+        @media (hover: hover) {
+          .ph-btn:not([aria-pressed="true"]):hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+          .ph-btn:hover path { fill: #ffd23f; transform: rotate(-10deg); }
+        }
+        /* individual scale property, so it composes with the transform GSAP leaves inline after the intro */
+        .ph-btn:active { scale: .9; transition-duration: .08s; }
         .ph-btn[aria-pressed="true"] { background: #222; color: #fff; }
-        @media (hover: hover) { .ph-btn:hover { background: #222; color: #fff; } }
+        .ph-btn[aria-pressed="true"] path { fill: #ffd23f; }
         .ph-btn:focus:not(:focus-visible) { outline: none; }
+        @media (prefers-reduced-motion: reduce) { .ph-btn, .ph-btn path { transition: background .2s, color .2s, fill .2s; } .ph-btn:hover path { transform: none; } .ph-btn:active { scale: none; } }
         .ph-chip { position: relative; }
         .ph-c { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid #3b82f6; }
         .ph-c.tl { top: -4px; left: -4px; } .ph-c.tr { top: -4px; right: -4px; }

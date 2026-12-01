@@ -5,7 +5,7 @@ export const labItems = [
     title: "Shinkansen",
     tag: "Film · Papercraft",
     description:
-      "A paper bullet train from Tokyo to Hakata, with landmarks folding up as it passes.",
+      "A paper bullet train from Tokyo to Hakata",
     accent: "#1d4e9e",
     image: "/images/labs/shinkansen.jpg",
     video: "/videos/shinkansen-card.mp4",
@@ -16,7 +16,7 @@ export const labItems = [
     title: "Brick Builder",
     tag: "Craft · 3D",
     description:
-      "Photos turned into Lego builds from real single parts, assembled as you scroll.",
+      "Photos turned into real Lego builds",
     accent: "#c4281c",
     image: "/images/labs/lego-builder.png",
     video: "/videos/brick-builder-duck.mp4",
@@ -27,7 +27,7 @@ export const labItems = [
     title: "Sprite Monsters",
     tag: "Games · Pixel Art",
     description:
-      "Ten pocket-dex monsters built from voxels and sprite-stacked layers.",
+      "Ten sprite monsters built from voxels",
     accent: "#d45b35",
     image: "/images/labs/sprite-monsters.png",
     video: "/videos/sprite-monsters-cogsy.mp4",
@@ -38,7 +38,7 @@ export const labItems = [
     title: "Parlay Pilot",
     tag: "Games · Sportsbook",
     description:
-      "Aviator-style Three.js flyer, reskinned for sportsbook.",
+      "Sports themed Aviator style game",
     accent: "#1f6fb2",
     image: "/images/labs/parlay-pilot.png",
     video: "/videos/parlay-pilot-plane.mp4",
@@ -49,7 +49,7 @@ export const labItems = [
     title: "Chicken Road",
     tag: "Games · Casino",
     description:
-      "Casino crash game: cross 8 lanes, cash out in time.",
+      "Casino crash game",
     accent: "#f0c040",
     image: "/images/labs/chicken-road.png",
   },
@@ -59,7 +59,7 @@ export const labItems = [
     title: "Apex Tracker",
     tag: "Tools",
     description:
-      "Live ranked stats and ALGS esports standings.",
+      "Live ranked stats and leaderboards",
     accent: "#CC1A1A",
     image: "/images/labs/apex-legends.png",
   },
@@ -69,7 +69,7 @@ export const labItems = [
     title: "YouTube Tool",
     tag: "Tools",
     description:
-      "Local YouTube video and transcript downloader.",
+      "YouTube video and transcript tool",
     accent: "#E11D48",
     image: "/images/labs/youtube-tool.png",
   },
@@ -79,7 +79,7 @@ export const labItems = [
     title: "Morphing Icons",
     tag: "AI · Craft",
     description:
-      "SVG icons that morph using just three lines.",
+      "SVG icons that morph using just three lines",
     accent: "#3B5BDB",
     image: "/images/labs/morphing-icons.png",
   },
@@ -89,7 +89,7 @@ export const labItems = [
     title: "Netflix Casino",
     tag: "Entertainment",
     description:
-      "Casino UI reimagined with the Netflix experience.",
+      "Casino UI, Netflix style",
     accent: "#C0392B",
     image: "/images/labs/netflix-casino.png",
   },
@@ -99,7 +99,7 @@ export const labItems = [
     title: "Boardgame RAG",
     tag: "AI · Tools",
     description:
-      "Splendor rules chatbot built on RAG.",
+      "Splendor rules chatbot built on RAG",
     accent: "#4338CA",
     image: "/images/labs/splendor-rag.png",
   },
@@ -109,7 +109,7 @@ export const labItems = [
     title: "Adaptive Reward Engine",
     tag: "AI · Tools",
     description:
-      "Bandit-driven personalised rewards in real time.",
+      "Personalised rewards in real time",
     accent: "#7C3AED",
     image: "/images/labs/adaptive-reward-engine.png",
   },

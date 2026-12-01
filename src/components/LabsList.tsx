@@ -12,14 +12,14 @@ export default function LabsList() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="gp-h2">Playground</h2>
-          <Link href="/lab" className="gp-all hover:bg-surface transition-colors">
-            All experiments ({projects.length})
+          <Link href="/playground" className="gp-all">
+            View playground ({projects.length})
           </Link>
         </div>
 
         <div className="labs-carousel grid grid-cols-1 md:grid-cols-3 gap-5">
           {projects.slice(0, INITIAL_COUNT).map((p) => (
-            <Link key={p.slug} href={`/lab/${p.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
+            <Link key={p.slug} href={`/playground/${p.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
               <div className="proj-media" style={{ aspectRatio: "16 / 10", ...(p.video ? { background: "#f4f1ea" } : {}) }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {p.video ? (

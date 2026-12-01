@@ -10,8 +10,8 @@ const EMAIL = "wpb665@gmail.com";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
-  { href: "/lab", label: "Lab" },
-  { href: "/articles", label: "Articles" },
+  { href: "/playground", label: "Playground" },
+  { href: "/writing", label: "Articles" },
   { href: "/about", label: "About" },
 ];
 

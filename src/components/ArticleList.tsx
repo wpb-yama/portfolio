@@ -1,9 +1,11 @@
 import Link from "next/link";
 import articles from "@/data/articles";
+import HoverPreviewList from "@/components/HoverPreviewList";
 
 /*
- * The one article-row pattern, shared by /articles (grouped by year) and the
- * homepage's latest list. Styles: .gp-row* / .gp-year* in globals.css.
+ * The one writing-row pattern, shared by /writing (grouped by year) and the
+ * homepage's latest list: title, date underneath, no dividers; with a mouse,
+ * the hovered article's image shows in a panel on the right (HoverPreviewList). Styles: .gp-row* / .gp-year* in globals.css.
  */
 
 type Article = (typeof articles)[number];
@@ -36,11 +38,8 @@ export function ArticleRow({ article, withYear = false }: { article: Article; wi
   const d = parseArticleDate(article.date);
   return (
     <li className="gp-row">
-      <Link href={`/articles/${article.slug}`} className="gp-row-link">
-        <span className="gp-row-text">
-          <span className="gp-h3">{article.title}</span>
-          <span className="gp-row-excerpt">{article.excerpt}</span>
-        </span>
+      <Link href={`/writing/${article.slug}`} className="gp-row-link" data-preview={article.featuredImage || undefined}>
+        <span className="gp-h3">{article.title}</span>
         <time dateTime={isoDate(d)} className="gp-row-date">
           {shortDate(d, withYear)}
         </time>
@@ -49,7 +48,7 @@ export function ArticleRow({ article, withYear = false }: { article: Article; wi
   );
 }
 
-/** /articles: the archive, with the year in the margin (a heading above each group on mobile). */
+/** /writing: the archive, with the year in the margin (a heading above each group on mobile). */
 export function ArticlesByYear() {
   const years = new Map<number, Article[]>();
   for (const a of visibleArticles) {
@@ -57,6 +56,7 @@ export function ArticlesByYear() {
     years.set(y, [...(years.get(y) ?? []), a]);
   }
   return (
+    <HoverPreviewList images={visibleArticles.map((a) => a.featuredImage)} align="row">
     <div className="gp-years">
       {[...years].map(([year, list]) => (
         <section key={year} className="gp-year" aria-labelledby={`y-${year}`}>
@@ -71,5 +71,6 @@ export function ArticlesByYear() {
         </section>
       ))}
     </div>
+    </HoverPreviewList>
   );
 }
