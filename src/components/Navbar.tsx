@@ -54,7 +54,7 @@ export default function Navbar() {
   const homeFont = GEIST_PAGES.includes(pathname) || GEIST_PREFIXES.some((p) => pathname.startsWith(p)) ? geist.className : "";
 
   // /splendor-bot is embedded in an iframe on the RAG Splendor lab page
-  if (pathname === "/welcome" || pathname === "/splendor-bot") return null;
+  if (pathname === "/splendor-bot") return null;
 
   return (
     <>
