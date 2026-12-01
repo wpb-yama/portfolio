@@ -4,14 +4,32 @@ import { ViewTransition, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 /**
- * Wraps a project card's image in a list (homepage Featured projects, /projects). The image only takes
- * its view-transition name, project-<slug>, at the moment its card is clicked, so it slides into that
- * project page's header card. Until then it has no name: moving between Home and /projects, which both
- * list the same cards, doesn't pair them up and animate one list into the other.
+ * Wraps a project card's image in a list (homepage Featured projects, /projects). The card's image and
+ * the project page's header card share the view-transition name project-<slug>, in both directions:
+ *  - list -> project: the card only takes the name at the moment it is clicked, so it slides up into
+ *    the project page's header card.
+ *  - project -> list: the project page remembers its slug (rememberProject); the matching card in the
+ *    list that mounts next starts out named, so the header image slides back down into its slot.
+ * Otherwise cards have no name: moving between Home and /projects, which both list the same cards,
+ * doesn't pair them up and animate one list into the other.
  */
+
+// Slug of the project page being left; read by the list that mounts next, then cleared.
+let returningFrom: string | null = null;
+
+export function rememberProject(slug: string) {
+  returningFrom = slug;
+}
+
 export default function ProjectCardTransition({ slug, children }: { slug: string; children: React.ReactNode }) {
-  const [named, setNamed] = useState(false);
+  // Named from the first render when coming back from this card's project page, so the
+  // view transition already pairs it with the header card on the page being left.
+  const [named, setNamed] = useState(() => returningFrom === slug);
   const marker = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (returningFrom === slug) returningFrom = null;
+  }, [slug]);
 
   useEffect(() => {
     const card = marker.current?.closest("a");

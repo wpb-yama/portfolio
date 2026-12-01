@@ -24,7 +24,7 @@ const projects = [
     description: "The first white-label free-to-play score predictor — Sky Super 6 mechanics, available to every operator.",
     season: "2025",
     role: "Associate Product Manager",
-    image: "/images/predict6/predict6-thumb1.png",
+    image: "/images/predict6/predict6-card.jpg",
   },
 ];
 

@@ -13,6 +13,21 @@ export default function ProfileHero() {
   const [zap, setZap] = useState(0); // bumps on every toggle to replay the burst
   const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (swapTimer.current) clearTimeout(swapTimer.current); }, []);
+  // Banner film: play unless the visitor prefers reduced motion (and follow that setting if it changes).
+  const vidRef = useRef<HTMLVideoElement>(null);
+  const [vidOn, setVidOn] = useState(false);
+  useEffect(() => {
+    const v = vidRef.current;
+    if (!v) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (mq.matches) { v.pause(); setVidOn(false); }
+      else { v.play().catch(() => {}); }
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const toggle = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { setCartoon((c) => !c); return; }
@@ -36,7 +51,22 @@ export default function ProfileHero() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
         <div className="ph-banner" data-hb="banner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/hero-banner.jpg" alt="" />
+          <img src="/images/hero-loop-poster.jpg" alt="" />
+          {/* Looping film of the print. Sits over the still (which is its first frame), fades in once it is
+              really playing and the intro is done; reduced-motion visitors keep the still and never download it. */}
+          <video
+            ref={vidRef}
+            className={"ph-video" + (vidOn ? " on" : "")}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            onPlaying={() => setVidOn(true)}
+          >
+            <source src="/videos/hero-loop.webm" type="video/webm" />
+            <source src="/videos/hero-loop.mp4" type="video/mp4" />
+          </video>
           {/* Empty image frame the intro cursor drops the banner into (only shown during the intro) */}
           <div className="hb-ph" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -110,7 +140,11 @@ export default function ProfileHero() {
       <style>{`
         @media (min-width: 768px) { .ph-banner { height: clamp(240px, 29vw, 320px) !important; } }
         .ph-banner { height: clamp(130px, 22vw, 240px); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 24px -12px rgba(0,0,0,.35); }
-        .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+        .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; }
+        .ph-banner .ph-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; z-index: 2; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+        .ph-banner .ph-video.on { opacity: 1; }
+        html[data-hb="1"] .ph-banner .ph-video, [data-live="1"] .ph-banner .ph-video { opacity: 0; transition: none; }
+        @media (prefers-reduced-motion: reduce) { .ph-banner .ph-video { display: none; } }
         .ph-row { display: flex; align-items: flex-start; justify-content: space-between; margin-top: calc(clamp(34px, 5vw, 52px) * -1); padding: 0 .5rem 0 clamp(14px, 3vw, 44px); }
         .ph-avatar { width: clamp(80px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; background: #e6e4df; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.18); position: relative; z-index: 2; }
         .ph-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 52%; transform: scale(2.3); transform-origin: 30% 52%; display: block; }
