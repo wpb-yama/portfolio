@@ -26,23 +26,34 @@ export default function AboutPage() {
     <div className={`paper-shell theme-paper geist-page ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-6`}>
 
 
+      {/* Wide screens: every section's heading sits in a narrow left column and its content
+          in the column beside it, so all sections share the same two edges. */}
+      <style>{`
+        @media (min-width: 900px) {
+          .ab-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; }
+          .ab-grid > * { grid-column: 2; }
+          .ab-grid > h2 { grid-column: 1; grid-row: 1 / span 20; align-self: start; margin-bottom: 0 !important; padding-top: 2px; }
+        }
+      `}</style>
+
       {/* ── Photo fan ───────────────────────────────────────────────────────── */}
       <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: "5.5rem" }}>
         <FanCards cards={aboutCards} />
       </div>
 
       {/* ── About ───────────────────────────────────────────────────────────── */}
-      <section style={{ background: "transparent", padding: "2rem 0 3rem" }}>
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div>
+      <section style={{ background: "transparent", padding: "2rem 0" }}>
+        <div className="max-w-[1100px] mx-auto px-6 ab-grid">
           <h2 className="gp-h2" style={{ marginBottom: 16 }}>About me</h2>
+          {/* ~65 characters a line keeps the paragraphs readable */}
+          <div style={{ maxWidth: "65ch" }}>
 
           <p className="text-[15px] text-ink-soft leading-[1.8] mb-5">
-            Based in England, I have 8+ years of experience building and scaling digital products in iGaming, from early‑stage start‑ups to software used by millions.
+            Based in Manchester, I have 8+ years of experience building and scaling digital products in iGaming, from early‑stage start‑ups to software used by millions.
           </p>
 
           <p className="text-[15px] text-ink-soft leading-[1.8] mb-5">
-            Currently, I&apos;m a Senior Product Manager at WA Technology where I&apos;m working with Sportsbooks and Casinos. Prior to iGaming, earlier roles included providing financial advice to high net worth individuals at law firms and banks.
+            Currently, I&apos;m a Senior Product Manager at WA Technology where I&apos;m working with Sportsbooks and Casinos. Before iGaming, I provided financial advice to high net worth individuals at law firms and banks.
           </p>
 
           <p className="text-[15px] text-ink-soft leading-[1.8] mb-5">
@@ -54,7 +65,7 @@ export default function AboutPage() {
 
       <ExperienceList />
 
-      {/* ── Tools ─────────────────────────────────────────────────────────── */}
+      {/* ── Stack ──────────────────────────────────────────────────────────── */}
       <TechStack />
 
       {/* ── What People Say ───────────────────────────────────────────────── */}

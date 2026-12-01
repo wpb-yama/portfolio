@@ -144,15 +144,17 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-8 bg-white">
       <style>{`
         .tm-track { scrollbar-width: none; }
         .tm-track::-webkit-scrollbar { display: none; }
         .tm-card { flex: 0 0 100%; }
         @media (min-width: 768px) { .tm-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
+        /* beside the About page heading column there is room for two */
+        @media (min-width: 900px) { .tm-card { flex: 0 0 calc((100% - ${GAP}px) / 2); } }
       `}</style>
 
-      <div className="max-w-[1100px] mx-auto px-6">
+      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
         <h2 className="gp-h2" style={{ marginBottom: 20 }}>What people say</h2>
 
         <div
@@ -178,14 +180,14 @@ export default function Testimonials() {
                 gap: 16,
               }}
             >
-              <blockquote style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: "var(--ink)" }}>
+              <blockquote style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--ink)" }}>
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
               <figcaption className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={t.avatar}
-                  alt={t.name}
+                  alt=""
                   style={{ width: 32, height: 32, borderRadius: 9999, objectFit: "cover", flexShrink: 0 }}
                 />
                 <div>

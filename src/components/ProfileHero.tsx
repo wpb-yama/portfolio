@@ -14,6 +14,7 @@ export default function ProfileHero() {
   const swapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (swapTimer.current) clearTimeout(swapTimer.current); }, []);
   // Banner film: play unless the visitor prefers reduced motion (and follow that setting if it changes).
+  // While the intro is playing it waits: the intro cursor presses play on the banner instead.
   const vidRef = useRef<HTMLVideoElement>(null);
   const [vidOn, setVidOn] = useState(false);
   useEffect(() => {
@@ -22,7 +23,7 @@ export default function ProfileHero() {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       if (mq.matches) { v.pause(); setVidOn(false); }
-      else { v.play().catch(() => {}); }
+      else if (sectionRef.current?.dataset.live !== "1") { v.play().catch(() => {}); }
     };
     sync();
     mq.addEventListener("change", sync);
@@ -67,6 +68,10 @@ export default function ProfileHero() {
             <source src="/videos/hero-loop.webm" type="video/webm" />
             <source src="/videos/hero-loop.mp4" type="video/mp4" />
           </video>
+          {/* Play button the intro cursor presses to start the film (only shown during the intro) */}
+          <span className="ph-play" data-hb="play" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#fff" /></svg>
+          </span>
           {/* Empty image frame the intro cursor drops the banner into (only shown during the intro) */}
           <div className="hb-ph" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -143,7 +148,8 @@ export default function ProfileHero() {
         .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; }
         .ph-banner .ph-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; z-index: 2; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
         .ph-banner .ph-video.on { opacity: 1; }
-        html[data-hb="1"] .ph-banner .ph-video, [data-live="1"] .ph-banner .ph-video { opacity: 0; transition: none; }
+        html[data-hb="1"] .ph-banner .ph-video { opacity: 0; transition: none; }
+        .ph-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; padding-left: 3px; background: rgba(20, 20, 20, .55); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; }
         @media (prefers-reduced-motion: reduce) { .ph-banner .ph-video { display: none; } }
         .ph-row { display: flex; align-items: flex-start; justify-content: space-between; margin-top: calc(clamp(34px, 5vw, 52px) * -1); padding: 0 .5rem 0 clamp(14px, 3vw, 44px); }
         .ph-avatar { width: clamp(80px, 12vw, 120px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; background: #e6e4df; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.18); position: relative; z-index: 2; }
