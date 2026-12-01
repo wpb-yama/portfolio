@@ -3,14 +3,15 @@ import type { CSSProperties } from "react";
 export type FanCard = { src: string; alt: string; caption?: string; position?: string };
 
 // A hand of photo cards that spreads out from a stacked pile on page load, then lifts a card on hover
-// and shows its caption underneath. Pure CSS: each card's place in the fan comes from --i (its offset
+// (or focuses it, by keyboard or tap) and shows its caption underneath. Pure CSS: each card's place in the fan comes from --i (its offset
 // from the middle card), so it works for any number of cards and needs no client JavaScript.
 export default function FanCards({ cards, className }: { cards: FanCard[]; className?: string }) {
   const mid = (cards.length - 1) / 2;
   return (
     <div className={`fan ${className ?? ""}`} role="list" aria-label="Photos">
       <style>{`
-        .fan { --card-w: 220px; --step: 165px; --rot: 9deg; --arc: 12px;
+        /* --step shrinks on mid-width screens so the five cards never run past the page edge */
+        .fan { --card-w: 220px; --step: clamp(90px, calc((100vw - 48px - var(--card-w)) / 4.6), 165px); --rot: 9deg; --arc: 12px;
           position: relative; height: calc(var(--card-w) * 4 / 3 + 130px); display: flex; justify-content: center; }
         @media (max-width: 640px) { .fan { --card-w: 128px; --step: 50px; --rot: 8deg; --arc: 7px; height: calc(var(--card-w) * 4 / 3 + 96px); } }
 
@@ -22,13 +23,17 @@ export default function FanCards({ cards, className }: { cards: FanCard[]; class
           0% { transform: translateY(36px) rotate(calc(var(--i) * 1.5deg)) scale(.92); opacity: 0; }
           18% { opacity: 1; }
         }
-        .fan-slot:hover { z-index: 50 !important; }
+        .fan-slot:hover, .fan-slot:focus { z-index: 50 !important; }
+        .fan-slot { outline: none; }
 
         .fan-card { width: 100%; height: 100%; border-radius: 18px; overflow: hidden; background: var(--surface);
           border: 6px solid #fff; box-shadow: 0 14px 34px rgba(0, 0, 0, .16), 0 2px 6px rgba(0, 0, 0, .08);
           transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
-        .fan-slot:hover .fan-card { transform: translateY(-16px) scale(1.04); box-shadow: 0 24px 48px rgba(0, 0, 0, .22), 0 4px 10px rgba(0, 0, 0, .1); }
+        .fan-slot:focus-visible .fan-card { outline: 2px solid var(--ink); outline-offset: 3px; }
+        .fan-slot:hover .fan-card, .fan-slot:focus .fan-card { transform: translateY(-16px) scale(1.04); box-shadow: 0 24px 48px rgba(0, 0, 0, .22), 0 4px 10px rgba(0, 0, 0, .1); }
         .fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* Pure white frames glare on the dark page */
+        :root[data-theme="dark"] .fan-card { border-color: #d9d3c8; }
 
         /* Caption sits below the card, counter-rotated so it reads level, and never covers a photo */
         .fan-cap { position: absolute; left: 50%; top: calc(100% + 14px); white-space: nowrap; pointer-events: none;
@@ -36,12 +41,12 @@ export default function FanCards({ cards, className }: { cards: FanCard[]; class
           transition: opacity .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
           background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 500; line-height: 1;
           padding: 8px 12px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
-        .fan-slot:hover .fan-cap { opacity: 1; transform: translateX(-50%) rotate(calc(var(--i) * var(--rot) * -1)) translateY(0); }
+        .fan-slot:hover .fan-cap, .fan-slot:focus .fan-cap { opacity: 1; transform: translateX(-50%) rotate(calc(var(--i) * var(--rot) * -1)) translateY(0); }
 
         @media (prefers-reduced-motion: reduce) { .fan-slot { animation: none; } .fan-card, .fan-cap { transition: none; } }
       `}</style>
       {cards.map((c, i) => (
-        <div key={c.src} role="listitem" className="fan-slot"
+        <div key={c.src} role="listitem" className="fan-slot" tabIndex={0}
           style={{ "--i": i - mid, "--d": Math.abs(i - mid), zIndex: i + 1 } as CSSProperties}>
           <div className="fan-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}

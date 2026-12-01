@@ -280,8 +280,6 @@
 :root[data-theme="dark"] .geist-page .ph-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 /* Card shadows need more weight on a dark page */
 :root[data-theme="dark"] .geist-page .proj-card.is-link:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4); }
-/* About > Tools: many logos are black, so keep a light app-icon tile in dark */
-:root[data-theme="dark"] .geist-page .ts-icon { background: #f2efe9 !important; border-color: transparent !important; }
 
 /* ── Blueprint view (.geist-page pages; components/Blueprint.tsx) ───────────────────
    The page redrawn as a technical drawing: blueprint paper with a 16px/80px grid,

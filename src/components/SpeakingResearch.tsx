@@ -62,15 +62,17 @@ export default function SpeakingResearch() {
   };
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-8 bg-white">
       <style>{`
         .sr-track { scrollbar-width: none; }
         .sr-track::-webkit-scrollbar { display: none; }
         .sr-card { flex: 0 0 calc((100% - ${GAP}px) / 2); }
         @media (min-width: 768px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 3}px) / 4); } }
+        /* beside the About page heading column there is room for three */
+        @media (min-width: 900px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
       `}</style>
 
-      <div className="max-w-[1100px] mx-auto px-6">
+      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
         <h2 className="gp-h2" style={{ marginBottom: 20 }}>Speaking, research &amp; work trips</h2>
 
         <div
@@ -84,7 +86,7 @@ export default function SpeakingResearch() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.image}
-                alt={item.caption}
+                alt=""
                 style={{ width: "100%", aspectRatio: "3 / 2", objectFit: "cover", display: "block", borderRadius: 22 }}
               />
               <figcaption style={{ fontSize: 14, color: "var(--ink)", marginTop: 12 }}>{item.caption}</figcaption>
