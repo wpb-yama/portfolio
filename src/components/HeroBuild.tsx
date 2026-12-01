@@ -104,6 +104,12 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     const boltLen = bolt.getTotalLength();
     const menu = q(".hb-menu");
     const menuItems = qa(".hb-menu > span");
+    const play = q("[data-hb=play]");
+    const film = banner.querySelector("video");
+    const playFilm = () => {
+      if (!film || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      film.play().catch(() => {});
+    };
 
     // Unbuilt state (mirrors the html[data-hb] CSS so nothing jumps when the hook takes over).
     const off = avOffset(window.innerWidth / 100);
@@ -115,12 +121,13 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     gsap.set(badge, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" });
     gsap.set(btn, { opacity: 0 });
     gsap.set(bolt, { strokeDasharray: boltLen, strokeDashoffset: boltLen });
+    gsap.set(play, { opacity: 0, scale: 0.6 });
     root.dataset.live = "1";
     html.removeAttribute("data-hb");
 
     const all = [
       nameChars, roleChars, tagChars, handles, menuItems,
-      [photo, placeholder, av, btn, name, badge, chip, spin, handA, handB, ringA, ringB, file, sizePill, caret, menu, frame, sel, bolt],
+      [photo, placeholder, av, btn, name, badge, chip, spin, handA, handB, ringA, ringB, file, sizePill, caret, menu, frame, sel, bolt, play],
     ].flat();
     const reset = () => {
       gsap.set(all, { clearProps: "all" });
@@ -201,6 +208,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       const chipB = rel(chip);
       const tagBoxes = tagChars.map(rel);
       const spinC = center(rel(spin));
+      const playC = center(rel(play));
 
       /* ════ Will: images ════ */
       const A = track(handA, ringA, { x: W + 60, y: bannerB.y + bannerB.h * 0.8 }, 0);
@@ -217,6 +225,8 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       t.fromTo(photo, { clipPath: `circle(0% at ${cx}% ${cy}%)` },
         { clipPath: `circle(120% at ${cx}% ${cy}%)`, duration: 1.1, ease: "power2.inOut", immediateRender: false }, A.at + 0.1);
       t.to(placeholder, { opacity: 0, duration: 0.5 }, A.at + 0.6);
+      // start fetching the film now so it is ready when play is pressed at the end
+      t.call(() => { if (film) { film.preload = "auto"; film.load(); } }, [], A.at);
       A.at += 1.0;
 
       // 2. drag the avatar into place
@@ -270,6 +280,16 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       A.at += 1.3; // let the flip and burst play out, and the cartoon be seen
       pressBolt();
       A.at += 0.8;
+
+      // 5. press play on the banner: the film starts and fades in over the still
+      t.to(play, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, A.at + 0.2);
+      A.move({ x: playC.x + 2, y: playC.y + 3 }, 0.7);
+      A.at += 0.15;
+      A.click();
+      t.to(play, { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.out" }, A.at);
+      t.call(playFilm, [], A.at + 0.05);
+      t.to(play, { opacity: 0, scale: 1.25, duration: 0.35, ease: "power2.out" }, A.at + 0.25);
+      A.at += 0.6;
       A.exit({ x: W + 60, y: A.here.y - 60 });
 
       /* ════ Copy: text ════ */
@@ -379,6 +399,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       t.eventCallback("onComplete", () => {
         reset();
         startRotation();
+        playFilm(); // no-op if already playing; covers an intro skipped to the end by a resize
       });
       return t;
     };
