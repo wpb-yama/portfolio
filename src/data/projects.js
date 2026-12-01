@@ -1373,7 +1373,7 @@ const projects = [
     duration: '2 Months',
     featured: false,
     gradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
-    cardImage: '/images/predict6/predict6-thumb3.png',
+    cardImage: '/images/predict6/predict6-card.jpg',
     heroCover: '/images/predict6/predict6-thumb2.png',
 
     // ── Slug page fields ─────────────────────────────────────────────────────

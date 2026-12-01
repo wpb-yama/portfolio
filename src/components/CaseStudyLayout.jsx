@@ -8,6 +8,7 @@ import SystemMap from '@/components/SystemMap';
 import Arrow from '@/components/Arrow';
 import BeforeAfter from '@/components/BeforeAfter';
 import { BlueprintOverlay } from '@/components/Blueprint';
+import { rememberProject } from '@/components/ProjectCardTransition';
 import { geist, geistMono } from '@/lib/fonts';
 
 const mono = "var(--font-mono), 'Source Code Pro', ui-monospace, monospace";
@@ -663,6 +664,10 @@ export default function CaseStudyLayout({ project, embedded = false }) {
   const rail = sections.map((s) => ({ id: s.id, text: s.tocLabel ?? s.eyebrow ?? s.heading }));
   const meta = project.metaItems ?? [];
   const headCard = Boolean(project.cardImage || project.gradient);
+  // Leaving this page for a project list slides the header card back into its card there
+  useEffect(() => {
+    if (headCard && !embedded) rememberProject(project.slug);
+  }, [headCard, embedded, project.slug]);
   const showHero = Boolean((project.heroCover ?? project.cardImage) && (project.heroCover || project.launch || !headCard));
   const next = project.nextProject && projects.find((p) => p.slug === project.nextProject.slug);
   // Lead with the strongest two results (their order in the data decides)
