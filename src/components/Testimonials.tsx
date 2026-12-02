@@ -1,5 +1,6 @@
 "use client";
 
+import FrameLines, { FrameRule } from "@/components/FrameLines";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -95,11 +96,13 @@ const testimonials = [
 ];
 
 const GAP = 16;
+const AUTOPLAY_MS = 5000;
 
 export default function Testimonials() {
   const ref = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(testimonials.length);
+  const [paused, setPaused] = useState(false);
 
   const perViewOf = (el: HTMLDivElement) => {
     const card = el.children[0] as HTMLElement;
@@ -130,32 +133,70 @@ export default function Testimonials() {
     el.scrollTo({ left: clamped * perView * step, behavior: "smooth" });
   };
 
+  // Next page every 5s, back to the start after the last. Pauses while hovered or focused and is
+  // off for reduced motion. Re-arms on every page change, so a manual move restarts the clock.
+  useEffect(() => {
+    if (paused || pages < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => goTo(page + 1 >= pages ? 0 : page + 1), AUTOPLAY_MS);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, pages, paused]);
+
+  // Prev / next sit in the heading row, where other sections keep their "All …" link
   const arrow: React.CSSProperties = {
-    width: 28,
-    height: 28,
+    width: 26,
+    height: 26,
+    padding: 0,
+    border: 0,
     borderRadius: 9999,
-    border: "1px solid var(--line)",
-    background: "var(--paper)",
-    color: "var(--ink-mute)",
-    display: "flex",
+    background: "transparent",
+    color: "var(--ink-soft)",
+    display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     cursor: "pointer",
   };
 
   return (
-    <section className="py-8 bg-white">
+    <section style={{ padding: "1.25rem 0 16px", position: "relative" }}>
+      <FrameLines />
       <style>{`
         .tm-track { scrollbar-width: none; }
         .tm-track::-webkit-scrollbar { display: none; }
         .tm-card { flex: 0 0 100%; }
         @media (min-width: 768px) { .tm-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
-        /* beside the About page heading column there is room for two */
-        @media (min-width: 900px) { .tm-card { flex: 0 0 calc((100% - ${GAP}px) / 2); } }
+        /* Flat, like the rest of the page: a hairline on the left instead of a boxed card */
+        .tm-card { margin: 0; scroll-snap-align: start; border-left: 1px solid var(--line); padding: 2px 0 2px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+        .tm-quote { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
+        .tm-av { width: 32px; flex: none; box-sizing: border-box; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+        .tm-av img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+        .tm-nav button { transition: color .15s, background .15s; }
+        .tm-nav button:hover { color: var(--ink) !important; background: var(--surface) !important; }
+        .tm-nav button:disabled { opacity: .35; cursor: default; }
       `}</style>
 
-      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
-        <h2 className="gp-h2" style={{ marginBottom: 20 }}>What people say</h2>
+      <div
+        style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}
+        onPointerEnter={() => setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="gp-h2">What people say</h2>
+          <div className="tm-nav flex items-center gap-1" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink-soft)" }}>
+            <button type="button" aria-label="Previous testimonials" style={arrow} onClick={() => goTo(page - 1)} disabled={page === 0}>
+              <ChevronLeft size={16} />
+            </button>
+            <span aria-live="polite" style={{ minWidth: "3.2em", textAlign: "center", fontVariantNumeric: "tabular-nums" }}>
+              {page + 1} / {pages}
+            </span>
+            <button type="button" aria-label="Next testimonials" style={arrow} onClick={() => goTo(page + 1)} disabled={page >= pages - 1}>
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+        <FrameRule tight />
 
         <div
           ref={ref}
@@ -164,69 +205,22 @@ export default function Testimonials() {
           style={{ display: "flex", gap: GAP, overflowX: "auto", scrollSnapType: "x mandatory" }}
         >
           {testimonials.map((t) => (
-            <figure
-              key={t.name}
-              className="tm-card"
-              style={{
-                margin: 0,
-                scrollSnapAlign: "start",
-                border: "1px solid var(--line)",
-                borderRadius: 22,
-                background: "var(--surface)",
-                padding: 20,
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                gap: 16,
-              }}
-            >
-              <blockquote style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--ink)" }}>
-                &ldquo;{t.quote}&rdquo;
-              </blockquote>
+            <figure key={t.name} className="tm-card">
+              <blockquote className="tm-quote">&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={t.avatar}
-                  alt=""
-                  style={{ width: 32, height: 32, borderRadius: 9999, objectFit: "cover", flexShrink: 0 }}
-                />
+                <div className="tm-av">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.avatar} alt="" />
+                </div>
                 <div>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", margin: 0 }}>{t.name}</p>
-                  <p style={{ fontSize: 12, color: "var(--ink-mute)", margin: "2px 0 0" }}>
+                  <p style={{ fontSize: 14, fontWeight: 500, color: "var(--ink)", margin: 0 }}>{t.name}</p>
+                  <p style={{ fontSize: 13, color: "var(--ink-mute)", margin: "1px 0 0" }}>
                     {t.role}, {t.company}
                   </p>
                 </div>
               </figcaption>
             </figure>
           ))}
-        </div>
-
-        <div className="flex items-center justify-center gap-3" style={{ marginTop: 20 }}>
-          <button type="button" aria-label="Previous" style={arrow} onClick={() => goTo(page - 1)}>
-            <ChevronLeft size={14} />
-          </button>
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: pages }).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Page ${i + 1}`}
-                onClick={() => goTo(i)}
-                style={{
-                  width: 6,
-                  height: 6,
-                  padding: 0,
-                  border: 0,
-                  borderRadius: 9999,
-                  cursor: "pointer",
-                  background: i === page ? "var(--ink)" : "var(--line)",
-                }}
-              />
-            ))}
-          </div>
-          <button type="button" aria-label="Next" style={arrow} onClick={() => goTo(page + 1)}>
-            <ChevronRight size={14} />
-          </button>
         </div>
       </div>
     </section>

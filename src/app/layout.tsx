@@ -6,10 +6,46 @@ import ClickSound from "@/components/ClickSound";
 import { Analytics } from "@vercel/analytics/next";
 import { HB_PREPAINT_SCRIPT } from "@/lib/heroBuild";
 import { THEME_PREPAINT_SCRIPT } from "@/lib/theme";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGE, PERSON, abs } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Will Booth — Senior Product Manager",
-  description: "Personal portfolio of Will Booth, Senior Product Manager.",
+  description: SITE_DESCRIPTION,
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  // Defaults for pages that don't set their own share card (see pageMeta in lib/site.ts)
+  openGraph: { siteName: SITE_NAME, locale: "en_GB", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
+};
+
+// Who the site is about, for search engines and AI agents (on every page; not visible)
+const personLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": abs("/#person"),
+      name: PERSON.name,
+      jobTitle: PERSON.jobTitle,
+      worksFor: { "@type": "Organization", name: PERSON.employer },
+      address: { "@type": "PostalAddress", addressLocality: PERSON.city, addressCountry: PERSON.country },
+      email: `mailto:${PERSON.email}`,
+      image: abs(PERSON.image),
+      url: SITE_URL,
+      sameAs: [PERSON.linkedin, PERSON.github],
+      knowsAbout: ["Product management", "iGaming", "Sportsbook", "Online casino", "AI product development", "Agentic systems", "Personalisation"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": abs("/#website"),
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en-GB",
+      author: { "@id": abs("/#person") },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -31,6 +67,7 @@ export default function RootLayout({
       <body
         className="antialiased bg-background"
       >
+        <JsonLd data={personLd} />
         <Navbar />
         {/* Offset content so it isn't hidden behind the sidebar / top bar */}
         <div className="pt-20">

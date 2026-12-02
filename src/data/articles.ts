@@ -104,7 +104,7 @@ const articles: Article[] = [
 
   {
     slug: "post-code-era",
-    title: "The post-code era: how AI is dismantling the traditional software team",
+    title: "Post-code era: how AI is dismantling the traditional software team",
     excerpt:
       "When writing code stops being the bottleneck, teams change.",
     category: "AI & Tech",

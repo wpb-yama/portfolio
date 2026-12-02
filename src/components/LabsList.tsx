@@ -1,3 +1,4 @@
+import FrameLines, { FrameRule } from "@/components/FrameLines";
 import Link from "next/link";
 import { labItems } from "@/data/labs";
 
@@ -8,14 +9,16 @@ const INITIAL_COUNT = 3;
 export default function LabsList() {
 
   return (
-    <section style={{ padding: "0.5rem 0 3rem", background: "transparent" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+    <section style={{ padding: "1.25rem 0 16px", background: "transparent", position: "relative" }}>
+      <FrameLines />
+      <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
+        <div className="flex items-center justify-between gap-3">
           <h2 className="gp-h2">Playground</h2>
           <Link href="/playground" className="gp-all">
             View playground ({projects.length})
           </Link>
         </div>
+        <FrameRule tight />
 
         <div className="labs-carousel grid grid-cols-1 md:grid-cols-3 gap-5">
           {projects.slice(0, INITIAL_COUNT).map((p) => (
@@ -28,7 +31,7 @@ export default function LabsList() {
                   <img src={p.image} alt="" />
                 )}
               </div>
-              <div style={{ padding: "14px 6px 6px", display: "flex", flexDirection: "column", flex: 1 }}>
+              <div style={{ padding: "14px 0 0", display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3 className="gp-h3" style={{ margin: "0 0 6px" }}>{p.title}</h3>
                 <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-1 lab-sub">
                   {p.summary}

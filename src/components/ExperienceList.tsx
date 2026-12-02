@@ -1,3 +1,5 @@
+import FrameLines, { FrameRule } from "@/components/FrameLines";
+
 // Most recent first. `to: null` means current. `zoom` enlarges a logo that has wide margins in its file.
 const roles: { company: string; title: string; from: number; to: number | null; logo: string; zoom?: number }[] = [
   { company: "WA Technology", title: "Senior Product Manager", from: 2021, to: null, logo: "/images/logos/wa-technology.jpg" },
@@ -8,9 +10,11 @@ const roles: { company: string; title: string; from: number; to: number | null; 
 
 export default function ExperienceList() {
   return (
-    <section className="py-8" style={{ background: "transparent" }}>
-      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
-        <h2 className="gp-h2" style={{ marginBottom: 16 }}>Experience</h2>
+    <section style={{ padding: "1.25rem 0 16px", position: "relative" }}>
+      <FrameLines />
+      <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
+        <h2 className="gp-h2">Experience</h2>
+        <FrameRule tight />
         <div className="flex flex-col" style={{ gap: 20 }}>
           {roles.map((r) => (
             <div key={r.company} className="flex items-center gap-4">
@@ -27,7 +31,7 @@ export default function ExperienceList() {
                 <span style={{ fontSize: 13, color: "var(--ink-mute)" }}>{r.title}</span>
               </div>
               <span style={{ fontSize: 13, color: "var(--ink-mute)", flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>
-                {r.from}–{r.to ?? "now"}
+                {r.from} - {r.to ?? "present"}
               </span>
             </div>
           ))}

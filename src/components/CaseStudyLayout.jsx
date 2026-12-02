@@ -70,7 +70,7 @@ function SpecCard({ spec }) {
             <button type="button" onClick={() => setOpen(null)} aria-label="Close"
               style={{ position: 'absolute', top: 16, right: 18, background: 'none', border: 0, fontSize: 28, lineHeight: 1, cursor: 'pointer', color: 'var(--ink-mute)' }}>×</button>
             <p style={{ ...label, color: 'var(--accent)', margin: '0 0 6px' }}>{entry.tag}</p>
-            <h3 style={{ fontFamily: serif, fontWeight: 400, fontSize: 28, color: 'var(--ink)', margin: '0 0 18px' }}>{entry.title}</h3>
+            <h3 className="cs-display" style={{ fontFamily: serif, fontWeight: 400, fontSize: 28, color: 'var(--ink)', margin: '0 0 18px' }}>{entry.title}</h3>
             {entry.sections.map((s, si) => (
               <div key={si} style={{ marginBottom: 18 }}>
                 <p style={{ ...label, margin: '0 0 8px' }}>{s.heading}</p>
@@ -351,7 +351,7 @@ const READ = { maxWidth: 680, margin: '0 auto' };
 function Block({ b, numbered = true }) {
   if (b.type === 'p') return <p style={body}>{b.text.split('**').map((t, i) => (i % 2 ? <span key={i} style={{ color: 'var(--ink)', fontWeight: 500 }}>{t}</span> : t))}</p>;
   // Framing statement, e.g. a how-might-we.
-  if (b.type === 'statement') return <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 26, lineHeight: 1.3, color: 'var(--ink)', margin: '32px 0', paddingLeft: 20, borderLeft: '2px solid var(--accent)' }}>{b.text}</p>;
+  if (b.type === 'statement') return <p className="cs-display-quote" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 26, lineHeight: 1.3, color: 'var(--ink)', margin: '32px 0', paddingLeft: 20, borderLeft: '2px solid var(--accent)' }}>{b.text}</p>;
   // Two assets side by side with short captions (e.g. before / after).
   if (b.type === 'pair') return (
     <div className="cs-stack" style={{ display: 'grid', gridTemplateColumns: b.stack ? '1fr' : 'repeat(2, 1fr)', gap: b.stack ? 32 : 16, margin: '24px 0' }}>
@@ -384,7 +384,7 @@ function Block({ b, numbered = true }) {
             {it.img && <img src={it.img} alt={it.alt ?? ''} loading="lazy" style={{ display: 'block', width: '100%', aspectRatio: it.ratio ?? '16 / 10', objectFit: 'cover', borderRadius: 12, margin: '0 0 18px' }} />}
             <div style={it.img ? { padding: '0 14px' } : undefined}>
               {it.stat
-                ? <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 34, lineHeight: 1, color: 'var(--accent)', margin: '0 0 16px', whiteSpace: 'nowrap' }}>{it.stat}</p>
+                ? <p className="cs-display" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 34, lineHeight: 1, color: 'var(--accent)', margin: '0 0 16px', whiteSpace: 'nowrap' }}>{it.stat}</p>
                 : <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', color: 'var(--accent)', margin: '0 0 14px' }}>{String(i + 1).padStart(2, '0')}</p>}
               <p style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', color: 'var(--ink)', margin: '0 0 8px', lineHeight: 1.3 }}>{it.title}</p>
               {it.text && <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)', margin: 0 }}>{it.text}</p>}
@@ -397,7 +397,7 @@ function Block({ b, numbered = true }) {
     <ol style={{ listStyle: 'none', padding: 0, margin: '8px 0 32px' }}>
       {b.items.map((it, i) => (
         <li key={i} style={{ display: 'grid', gridTemplateColumns: b.numbered === false ? 'minmax(0, 1fr)' : '36px 1fr', gap: 8, padding: '18px 0', borderTop: '1px solid var(--line)', listStyle: 'none' }}>
-          {b.numbered !== false && <span aria-hidden style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 24, lineHeight: 1, color: 'var(--accent)' }}>{i + 1}</span>}
+          {b.numbered !== false && <span aria-hidden className="cs-display" style={{ fontFamily: serif, fontStyle: 'italic', fontSize: 24, lineHeight: 1, color: 'var(--accent)' }}>{i + 1}</span>}
           <div>
             {it.label && <p style={{ ...caption, color: 'var(--accent)', margin: '0 0 4px' }}>{it.label}</p>}
             <p style={{ fontSize: 18, fontWeight: 500, color: 'var(--ink)', margin: '0 0 6px', lineHeight: 1.3 }}>{it.title}</p>
@@ -570,7 +570,7 @@ function Block({ b, numbered = true }) {
   // A sourced quote, optionally linking the source.
   if (b.type === 'quote') return (
     <figure style={{ ...card, borderRadius: 20, padding: '22px 26px', margin: '28px 0' }}>
-      <blockquote style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 24, lineHeight: 1.35, color: 'var(--ink)', margin: '0 0 12px' }}>“{b.text}”</blockquote>
+      <blockquote className="cs-display-quote" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 24, lineHeight: 1.35, color: 'var(--ink)', margin: '0 0 12px' }}>“{b.text}”</blockquote>
       <figcaption style={{ ...caption, fontWeight: 400 }}>
         {b.url ? <a href={b.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>{b.source}</a> : b.source}
       </figcaption>
@@ -675,15 +675,21 @@ export default function CaseStudyLayout({ project, embedded = false }) {
 
   return (
     <div className={embedded ? 'cs-root' : `cs-root paper-shell theme-paper geist-page gp-case ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-28 pb-20`} style={{ overflowX: 'clip', ...(embedded && { paddingBottom: 48 }) }}>
-      {!embedded && <SectionRail items={rail} next={next} />}
+      {/* no "Next case" in the rail; the next-case card at the end of the page covers it */}
+      {!embedded && <SectionRail items={rail} />}
       {!embedded && <BlueprintOverlay drawing="Case study" />}
 
       <style>{`
         /* Inside a Lab page: beat the legacy .lab-shell h1/h2 overrides and match Next up to the content width */
-        .lab-shell h1.cs-title { font-family: var(--font-serif) !important; font-size: clamp(32px, 6vw, 41px) !important; font-weight: 300 !important; letter-spacing: 0 !important; }
+        .lab-shell h1.cs-title { font-family: var(--font-serif) !important; font-size: clamp(32px, 6vw, 41px) !important; font-weight: 500 !important; letter-spacing: -0.03em !important; }
         .lab-shell h1.cs-title::before { content: none !important; }
-        .lab-shell h2.cs-h2 { font-family: var(--font-serif) !important; font-size: 34px !important; font-weight: 300 !important; letter-spacing: 0 !important; }
+        .lab-shell h2.cs-h2 { font-family: var(--font-serif) !important; font-size: 30px !important; font-weight: 500 !important; letter-spacing: -0.03em !important; }
         .lab-shell .lab-next { max-width: 888px !important; }
+        /* The homepage's type (--font-serif is the sans on .geist-page): titles, headings, stats and
+           numbers upright and medium like .gp-h2; statements and quotes upright and regular. */
+        .cs-root .cs-title, .cs-root .cs-h2, .cs-root .cs-display { font-style: normal !important; font-weight: 500 !important; letter-spacing: -0.03em !important; }
+        .cs-root .cs-h2 { font-size: 30px !important; line-height: 1.2 !important; }
+        .cs-root .cs-display-quote { font-style: normal !important; font-weight: 400 !important; letter-spacing: -0.01em !important; font-size: 21px !important; line-height: 1.45 !important; }
         @media (min-width: 768px) { .cs-zoom-img { max-width: calc(100vw - 32px) !important; } }
         /* Section headings run to the wide column's right edge (keeping the prose's left edge), so fewer wrap */
         @media (min-width: 900px) { .cs-h2 { margin-right: -80px !important; } }
@@ -810,7 +816,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
             )}
             {stats.map((s, i) => (
               <div key={i} style={{ background: 'var(--paper)', padding: '22px 26px 24px' }}>
-                <p style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1, whiteSpace: 'nowrap', color: 'var(--accent)', margin: '0 0 14px' }}><CountUp value={s.value} /></p>
+                <p className="cs-display" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(26px, 7vw, 32px)', lineHeight: 1, whiteSpace: 'nowrap', color: 'var(--accent)', margin: '0 0 14px' }}><CountUp value={s.value} /></p>
                 <p style={{ fontSize: 14, lineHeight: 1.45, color: 'var(--ink-soft)', margin: 0 }}>{s.label}</p>
               </div>
             ))}

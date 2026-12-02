@@ -1,5 +1,6 @@
 "use client";
 
+import FrameLines, { FrameRule } from "@/components/FrameLines";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -62,18 +63,18 @@ export default function SpeakingResearch() {
   };
 
   return (
-    <section className="py-8 bg-white">
+    <section style={{ padding: "1.25rem 0 16px", position: "relative" }}>
+      <FrameLines />
       <style>{`
         .sr-track { scrollbar-width: none; }
         .sr-track::-webkit-scrollbar { display: none; }
         .sr-card { flex: 0 0 calc((100% - ${GAP}px) / 2); }
         @media (min-width: 768px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 3}px) / 4); } }
-        /* beside the About page heading column there is room for three */
-        @media (min-width: 900px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
       `}</style>
 
-      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
-        <h2 className="gp-h2" style={{ marginBottom: 20 }}>Speaking, research &amp; work trips</h2>
+      <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
+        <h2 className="gp-h2">Speaking, research &amp; work trips</h2>
+        <FrameRule tight />
 
         <div
           ref={ref}

@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Ellipsis, X, House, Briefcase, FlaskConical, Newspaper, User, Mail, Check, type LucideIcon } from "lucide-react";
+import { House, Briefcase, FlaskConical, Newspaper, User, type LucideIcon } from "lucide-react";
 import { geist } from "@/lib/fonts";
-import ThemeToggle from "@/components/ThemeToggle";
-import { BlueprintToggle } from "@/components/Blueprint";
+// Blueprint toggle hidden from the nav for now (re-add the import and the two buttons below to bring it back)
+// import { BlueprintToggle } from "@/components/Blueprint";
 import ScrollProgress from "@/components/ScrollProgress";
 
 const navLinks: { href: string; label: string; icon: LucideIcon }[] = [
@@ -20,13 +20,8 @@ const navLinks: { href: string; label: string; icon: LucideIcon }[] = [
 const GEIST_PAGES = ["/", "/about", "/playground", "/projects", "/writing"];
 const GEIST_PREFIXES = ["/writing/", "/projects/", "/playground/"]; // article pages, case studies, lab write-ups
 
-const EMAIL = "wpb665@gmail.com";
-const mono = "'Source Code Pro', ui-monospace, monospace";
-
 export default function Navbar() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -34,21 +29,6 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  }
-
-  // Close on route change; lock page scroll while open
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
 
   // Pages on the new design (Geist, dark mode, blueprint) — see .geist-page in globals.css
   const homeFont = GEIST_PAGES.includes(pathname) || GEIST_PREFIXES.some((p) => pathname.startsWith(p)) ? geist.className : "";
@@ -96,14 +76,9 @@ export default function Navbar() {
               </Link>
             );
           })}
-          {/* Theme + blueprint toggles: only on pages styled for them (GEIST_PAGES) */}
-          {homeFont && (
-            <>
-              <span aria-hidden className="mx-1 h-5 w-px shrink-0" style={{ background: "var(--nav-border, var(--line))" }} />
-              <ThemeToggle size={18} className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] transition-colors" />
-              <BlueprintToggle size={18} className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] aria-pressed:text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))] transition-colors" />
-            </>
-          )}
+          {/* No theme toggle in the nav: the light/dark switch lives in the homepage hero (ProfileHero).
+              Blueprint toggle is hidden too:
+              <BlueprintToggle size={18} className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--ink-mute)] hover:text-[var(--ink)] hover:bg-[var(--nav-hover,var(--line))] aria-pressed:text-[var(--ink)] aria-pressed:bg-[var(--nav-hover,var(--line))] transition-colors" /> */}
           <ScrollProgress divider />
         </nav>
       </header>
@@ -116,7 +91,7 @@ export default function Navbar() {
         <div
           style={{
             borderRadius: scrolled ? 28 : 0,
-            background: scrolled || mobileOpen ? "var(--nav-bg, color-mix(in srgb, var(--surface) 92%, transparent))" : "var(--paper)",
+            background: scrolled ?"var(--nav-bg, color-mix(in srgb, var(--surface) 92%, transparent))" : "var(--paper)",
             backdropFilter: scrolled ? "blur(12px)" : undefined,
             borderTop: scrolled ? "1px solid var(--nav-border, var(--line))" : "1px solid transparent",
             borderLeft: scrolled ? "1px solid var(--nav-border, var(--line))" : "1px solid transparent",
@@ -158,46 +133,8 @@ export default function Navbar() {
                 })}
               </nav>
               <ScrollProgress size={20} slot={32} />
-              <button
-                type="button"
-                onClick={() => setMobileOpen((o) => !o)}
-                aria-label={mobileOpen ? "Close menu" : "More options"}
-                data-click-sound
-                aria-expanded={mobileOpen}
-                className="flex h-8 w-8 items-center justify-center rounded-full"
-                style={{ color: "var(--ink)", background: mobileOpen ? "var(--nav-hover, var(--line))" : "transparent" }}
-              >
-                {mobileOpen ? <X size={20} /> : <Ellipsis size={20} />}
-              </button>
             </div>
           </div>
-          {mobileOpen && (
-            // The less-used extras: display options and email, as rows in the desktop pill's style
-            <div className="mnav" data-click-sound style={{ padding: "4px 10px 12px" }}>
-              {homeFont && (
-                <>
-                  <ThemeToggle size={19} withLabel className="mnav-row" />
-                  <BlueprintToggle size={19} withLabel className="mnav-row aria-pressed:text-[var(--ink)]" />
-                  <span aria-hidden style={{ display: "block", height: 1, margin: "8px 14px", background: "var(--nav-border, var(--line))" }} />
-                </>
-              )}
-              <button type="button" onClick={copyEmail} className="mnav-row" style={{ width: "100%" }}>
-                {copied ? <Check size={19} strokeWidth={1.75} aria-hidden /> : <Mail size={19} strokeWidth={1.75} aria-hidden />}
-                {copied ? "Copied to clipboard" : "Copy my email"}
-              </button>
-              <style>{`
-                .mnav { animation: mnav-in .22s cubic-bezier(.2,.8,.3,1); }
-                @keyframes mnav-in { from { opacity: 0; transform: translateY(-6px); } }
-                .mnav-row { display: flex; width: 100%; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 9999px;
-                  font-size: 16px; font-weight: 500; letter-spacing: -0.01em; text-align: left; text-decoration: none;
-                  color: var(--ink-mute); background: transparent; border: 0; cursor: pointer;
-                  transition: background-color .15s, color .15s; -webkit-tap-highlight-color: transparent; }
-                .mnav-row:active { background: var(--nav-hover, var(--line)); color: var(--ink); }
-                .mnav-row.is-active { background: var(--nav-active-bg, var(--ink)); color: var(--nav-active-fg, var(--paper)); box-shadow: var(--nav-active-ring, none); }
-                @media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
-              `}</style>
-            </div>
-          )}
         </div>
       </div>
     </>

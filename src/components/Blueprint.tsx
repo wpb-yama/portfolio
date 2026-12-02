@@ -113,7 +113,7 @@ export function BlueprintOverlay({ drawing = "Homepage" }: { drawing?: string })
   if (!on) return null;
   return (
     <div data-bp-ui aria-hidden className="bp-ui">
-      {/* Matches the real layout: 1100 max, 24 side padding; 3 cards = 4 columns each */}
+      {/* Matches the real layout: 864 max, 24 side padding; 3 cards = 4 columns each */}
       <div className="bp-cols">
         <div className="bp-cols-inner">
           {Array.from({ length: 12 }, (_, i) => (
@@ -133,7 +133,7 @@ export function BlueprintOverlay({ drawing = "Homepage" }: { drawing?: string })
         <dt>Grid</dt>
         <dd>12 col, 20 gutter</dd>
         <dt>Max width</dt>
-        <dd>1100</dd>
+        <dd>864</dd>
         <dt>Viewport</dt>
         <dd ref={viewportRef} />
         <dt>Exit</dt>

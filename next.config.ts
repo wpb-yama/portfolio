@@ -17,7 +17,13 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return {
+      // world.willbooth.dev serves the pixel-art town at its root. beforeFiles, because
+      // the normal homepage would otherwise match "/" first.
+      beforeFiles: [
+        { source: '/', has: [{ type: 'host', value: 'world.willbooth.dev' }], destination: '/world' },
+      ],
+      afterFiles: [
       {
         source: '/lab/sprite-monsters/app',
         destination: '/lab/sprite-monsters/app/index.html',
@@ -38,7 +44,8 @@ const nextConfig: NextConfig = {
         source: '/lab/apex-legends/app/:path*',
         destination: '/lab/apex-legends/app/index.html',
       },
-    ]
+      ],
+    };
   },
 };
 

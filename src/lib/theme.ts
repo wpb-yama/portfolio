@@ -17,10 +17,20 @@ export function getTheme(): Theme {
 }
 
 export function setTheme(t: Theme) {
-  document.documentElement.setAttribute("data-theme", t);
-  try {
-    localStorage.setItem(THEME_KEY, t);
-  } catch {}
+  const apply = () => {
+    document.documentElement.setAttribute("data-theme", t);
+    try {
+      localStorage.setItem(THEME_KEY, t);
+    } catch {}
+  };
+  // Crossfade the whole page between themes (a 0.3s view transition; globals.css sets the timing and
+  // turns it off for reduced motion). Browsers without view transitions just switch.
+  const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+  if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    doc.startViewTransition(apply);
+  } else {
+    apply();
+  }
 }
 
 /** Follow system changes until the visitor picks a theme themselves. */

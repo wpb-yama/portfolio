@@ -8,6 +8,7 @@ const projects = [
     hideHeroBanner: true,
     sectionGap: 100,
     title: 'Social Proofing the Casino',
+    cardSummary: "Live win feeds that drive play", // short line under the title on /projects
     description: 'Two lobby widgets, Recent Winners and Major Winners, that show real wins as they happen and take players from a win straight into the same game.',
     heroTitle: 'Social proofing the casino: recent and major winners',
     category: ['B2B', 'AI'],
@@ -151,6 +152,7 @@ const projects = [
     hideHeroBanner: true,
     sectionGap: 100,
     title: 'Casino Rebuild',
+    cardSummary: "A B2B casino rebuilt in one month", // short line under the title on /projects
     description: 'A B2B casino rebuilt end to end in one month: a new React front end, a CMS to run it, and eight new lobby widgets.',
     heroTitle: 'Rebuilding a casino in one month',
     category: ['B2B', 'AI'],
@@ -442,6 +444,7 @@ const projects = [
     hideHeroBanner: true,
     sectionGap: 100,
     title: 'Sportsbook Rebuild',
+    cardSummary: "A legacy sportsbook rebuilt in React", // short line under the title on /projects
     description: 'A legacy Sportsbook rebuilt on a modern React front end in one month, designed around how Turkish players bet: live-first, on mobile, under pressure to trust the product.',
     heroTitle: 'Rebuilding a sportsbook in one month',
     category: ['B2B', 'AI'],
@@ -687,6 +690,7 @@ const projects = [
     hideHeroBanner: true,
     imagesBelowImpact: ['/images/pickem/main1_new.png', '/images/pickem/betplaced2.png'],
     title: "Pick'em",
+    cardSummary: "Player props built from scratch", // short line under the title on /projects
     description: "A B2B 'More or Less' player props sportsbook built from scratch, shipped via casino aggregator and live under 12 months.",
     heroTitle: "Pick'em: a sportsbook for a different generation",
     type: 'Sportsbook Innovation (Supplier)',
@@ -1079,6 +1083,7 @@ const projects = [
     hideHeroBanner: true,
     imagesBelowImpact: ['/images/reveals/reveal_1.png', '/images/reveals/reveal_2.png'],
     title: 'Reveals',
+    cardSummary: "Gacha rewards for daily logins", // short line under the title on /projects
     description: "Using Gacha mechanics and an AI-powered personalisation loop to build user loyalty and increase daily logins.",
     heroTitle: "Reveals: a daily free-to-play sports game and AI reward engine",
     category: ['B2B', 'AI'],
@@ -1086,7 +1091,7 @@ const projects = [
     duration: '3 Months',
     featured: false,
     gradient: 'linear-gradient(135deg, #f7971e 0%, #e040fb 100%)',
-    cardImage: '/images/reveals/messi_art.jpg',
+    cardImage: '/images/reveals/reveals-card.jpg',
 
     // ── Slug page fields ─────────────────────────────────────────────────────
     tags: ['B2B', 'AI', 'Engagement', '2024'],
@@ -1366,6 +1371,7 @@ const projects = [
     hideFloatingTOC: true,
     sectionGap: 100,
     title: 'Predict 6',
+    cardSummary: "Free weekly score predictions", // short line under the title on /projects
     heroTitle: 'Predict 6: a free-to-play weekly jackpot for any operator',
     description: "Driving mass-market acquisition through the 'Dream Outcome' and zero-friction weekly score prediction.",
     category: ['B2B', 'Zero-to-One'],
@@ -1574,6 +1580,7 @@ const projects = [
     hideHeroBanner: true,
     hideFloatingTOC: true,
     title: 'SIGAP Reporting',
+    cardSummary: "Automated reporting for Brazil", // short line under the title on /projects
     heroTitle: "SIGAP Reporting: automated compliance for Brazil's betting deadline",
     description: 'Automated regulatory reporting bridge for Brazil\'s 2025 betting compliance deadline.',
     category: ['B2B', 'Compliance'],

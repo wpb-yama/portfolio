@@ -7,6 +7,11 @@ import Arrow from "@/components/Arrow";
 import { ArticleRow } from "@/components/ArticleList";
 import { BlueprintOverlay } from "@/components/Blueprint";
 import { geist, geistMono } from "@/lib/fonts";
+import { parseArticleDate } from "@/components/ArticleList";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta, abs, OG_IMAGE } from "@/lib/site";
+
+const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 // ── Static params ──────────────────────────────────────────────────────────────
 
@@ -22,7 +27,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = articles.find((a) => a.slug === slug);
   if (!article) return {};
-  return { title: `${article.title} — Will Booth` };
+  return {
+    title: `${article.title} — Will Booth`,
+    // Description, canonical and share card: read by crawlers and link previews, not shown on the page
+    ...pageMeta({
+      title: article.title,
+      description: article.excerpt,
+      path: `/writing/${article.slug}`,
+      image: article.featuredImage ?? OG_IMAGE,
+      type: "article",
+      publishedTime: ymd(parseArticleDate(article.date)),
+    }),
+  };
 }
 
 // ── Body renderer (styles: .gp-article in globals.css) ─────────────────────────
@@ -117,6 +133,20 @@ export default async function ArticlePage({
         nextLabel="Next article"
       />
 
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: article.title,
+          description: article.excerpt,
+          datePublished: ymd(parseArticleDate(article.date)),
+          url: abs(`/writing/${article.slug}`),
+          image: abs(article.featuredImage ?? OG_IMAGE),
+          inLanguage: "en-GB",
+          author: { "@id": abs("/#person") },
+          publisher: { "@id": abs("/#person") },
+        }}
+      />
       <article className="ga-col">
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <header className="ga-header">
