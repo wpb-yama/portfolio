@@ -1,5 +1,6 @@
 "use client";
 
+import FrameLines from "@/components/FrameLines";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -62,7 +63,8 @@ export default function SpeakingResearch() {
   };
 
   return (
-    <section className="py-8 bg-white">
+    <section className="gp-framed py-8">
+      <FrameLines />
       <style>{`
         .sr-track { scrollbar-width: none; }
         .sr-track::-webkit-scrollbar { display: none; }
@@ -72,7 +74,7 @@ export default function SpeakingResearch() {
         @media (min-width: 900px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
       `}</style>
 
-      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
+      <div className="max-w-[864px] mx-auto px-6 ab-grid">
         <h2 className="gp-h2" style={{ marginBottom: 20 }}>Speaking, research &amp; work trips</h2>
 
         <div

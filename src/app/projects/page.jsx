@@ -5,6 +5,7 @@ import Link from 'next/link';
 import projects from '@/data/projects';
 import { geist, geistMono } from '@/lib/fonts';
 import { BlueprintOverlay } from '@/components/Blueprint';
+import FrameLines, { FrameRule } from '@/components/FrameLines';
 
 function ProjectCard({ project }) {
   return (
@@ -18,9 +19,12 @@ function ProjectCard({ project }) {
           )}
         </div>
       </ProjectCardTransition>
-      <div style={{ padding: '14px 6px 6px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-        <h2 className="gp-h3" style={{ margin: '0 0 12px', flex: 1 }}>{project.title}</h2>
-        <div className="label-mono">{[project.season, project.duration?.toLowerCase()].filter(Boolean).join(', ')}</div>
+      <div style={{ padding: '14px 0 0', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        <h2 className="gp-h3" style={{ margin: '0 0 6px' }}>{project.title}</h2>
+        {/* one-line summary (cardSummary in data/projects.js) */}
+        <p style={{ fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.5, margin: 0 }}>
+          {project.cardSummary ?? project.description}
+        </p>
       </div>
     </Link>
   );
@@ -31,15 +35,20 @@ export default function ProjectsPage() {
     <>
       {/* -mt-20 pulls the paper background up under the layout's top offset */}
       <main className={`theme-paper geist-page ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-6`}>
-        <div className="max-w-[1100px] mx-auto px-6 py-12 md:pt-20">
-          <h1 className="gp-h2">Projects</h1>
-          <p className="gp-sub">Selected projects and products I&apos;ve built.</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pb-20">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+        {/* dashed guide lines framing the section, as on the homepage */}
+        <section className="gp-framed mt-12 md:mt-20 mb-20 py-7">
+          <FrameLines bottom />
+          <div className="max-w-[864px] mx-auto px-6">
+            <h1 className="gp-h2">Projects</h1>
+            <p className="gp-sub">Selected projects and products I&apos;ve built.</p>
+            <FrameRule tight />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {projects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
           </div>
-        </div>
+        </section>
         <BlueprintOverlay drawing="Projects" />
       </main>
     </>

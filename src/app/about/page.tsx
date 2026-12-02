@@ -2,13 +2,11 @@
 
 
 import SpeakingResearch from "@/components/SpeakingResearch";
-import ExperienceList from "@/components/ExperienceList";
-import TechStack from "@/components/TechStack";
-import Testimonials from "@/components/Testimonials";
 import LetsTalk from "@/components/LetsTalk";
 import FanCards, { type FanCard } from "@/components/FanCards";
 import { geist, geistMono } from "@/lib/fonts";
 import { BlueprintOverlay } from "@/components/Blueprint";
+import FrameLines from "@/components/FrameLines";
 
 // Photos for the fan at the top of the page, left to right. Add new ones here.
 const aboutCards: FanCard[] = [
@@ -37,13 +35,14 @@ export default function AboutPage() {
       `}</style>
 
       {/* ── Photo fan ───────────────────────────────────────────────────────── */}
-      <div className="max-w-[1100px] mx-auto px-6" style={{ paddingTop: "5.5rem" }}>
+      <div className="max-w-[864px] mx-auto px-6" style={{ paddingTop: "5.5rem" }}>
         <FanCards cards={aboutCards} />
       </div>
 
       {/* ── About ───────────────────────────────────────────────────────────── */}
-      <section style={{ background: "transparent", padding: "2rem 0" }}>
-        <div className="max-w-[1100px] mx-auto px-6 ab-grid">
+      <section className="gp-framed" style={{ background: "transparent", padding: "2rem 0", marginTop: "2rem" }}>
+        <FrameLines />
+        <div className="max-w-[864px] mx-auto px-6 ab-grid">
           <h2 className="gp-h2" style={{ marginBottom: 16 }}>About me</h2>
           {/* ~65 characters a line keeps the paragraphs readable */}
           <div style={{ maxWidth: "65ch" }}>
@@ -62,14 +61,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <ExperienceList />
-
-      {/* ── Stack ──────────────────────────────────────────────────────────── */}
-      <TechStack />
-
-      {/* ── What People Say ───────────────────────────────────────────────── */}
-      <Testimonials />
 
       {/* ── Speaking, Research & Work Trips ───────────────────────────────── */}
       <SpeakingResearch />

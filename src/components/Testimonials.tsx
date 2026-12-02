@@ -1,5 +1,6 @@
 "use client";
 
+import FrameLines, { FrameRule } from "@/components/FrameLines";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -95,11 +96,13 @@ const testimonials = [
 ];
 
 const GAP = 16;
+const AUTOPLAY_MS = 5000;
 
 export default function Testimonials() {
   const ref = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(testimonials.length);
+  const [paused, setPaused] = useState(false);
 
   const perViewOf = (el: HTMLDivElement) => {
     const card = el.children[0] as HTMLElement;
@@ -130,6 +133,15 @@ export default function Testimonials() {
     el.scrollTo({ left: clamped * perView * step, behavior: "smooth" });
   };
 
+  // Next page every 5s, back to the start after the last. Pauses while hovered or focused and is
+  // off for reduced motion. Re-arms on every page change, so a manual move restarts the clock.
+  useEffect(() => {
+    if (paused || pages < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => goTo(page + 1 >= pages ? 0 : page + 1), AUTOPLAY_MS);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, pages, paused]);
+
   const arrow: React.CSSProperties = {
     width: 28,
     height: 28,
@@ -144,18 +156,24 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-8 bg-white">
+    <section style={{ padding: "1.25rem 0 16px", position: "relative" }}>
+      <FrameLines />
       <style>{`
         .tm-track { scrollbar-width: none; }
         .tm-track::-webkit-scrollbar { display: none; }
         .tm-card { flex: 0 0 100%; }
         @media (min-width: 768px) { .tm-card { flex: 0 0 calc((100% - ${GAP * 2}px) / 3); } }
-        /* beside the About page heading column there is room for two */
-        @media (min-width: 900px) { .tm-card { flex: 0 0 calc((100% - ${GAP}px) / 2); } }
       `}</style>
 
-      <div className="max-w-[1100px] mx-auto px-6 ab-grid">
-        <h2 className="gp-h2" style={{ marginBottom: 20 }}>What people say</h2>
+      <div
+        style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}
+        onPointerEnter={() => setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <h2 className="gp-h2">What people say</h2>
+        <FrameRule tight />
 
         <div
           ref={ref}
@@ -171,16 +189,16 @@ export default function Testimonials() {
                 margin: 0,
                 scrollSnapAlign: "start",
                 border: "1px solid var(--line)",
-                borderRadius: 22,
+                borderRadius: 18,
                 background: "var(--surface)",
-                padding: 20,
+                padding: 16,
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
-                gap: 16,
+                gap: 14,
               }}
             >
-              <blockquote style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--ink)" }}>
+              <blockquote style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--ink)" }}>
                 &ldquo;{t.quote}&rdquo;
               </blockquote>
               <figcaption className="flex items-center gap-3">
@@ -188,7 +206,7 @@ export default function Testimonials() {
                 <img
                   src={t.avatar}
                   alt=""
-                  style={{ width: 32, height: 32, borderRadius: 9999, objectFit: "cover", flexShrink: 0 }}
+                  style={{ width: 28, height: 28, borderRadius: 9999, objectFit: "cover", flexShrink: 0 }}
                 />
                 <div>
                   <p style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", margin: 0 }}>{t.name}</p>

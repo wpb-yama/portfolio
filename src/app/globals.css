@@ -67,12 +67,12 @@
 /* New design (.geist-page: homepage + about): Geist type and a lighter warm background.
    :has() lets the page background, body and navbar pick up the colour too. */
 :root:has(.geist-page) {
-  --paper: #f4f2ef;
-  --background: #f4f2ef;
+  --paper: #ffffff;
+  --background: #ffffff;
   /* muted text: warm grey that passes 4.5:1 on the page and cards (#8A8A8A was ~3.1:1) */
   --ink-mute: #706b64;
   /* navbar colours; Navbar.tsx falls back to --surface / --line on other pages */
-  --nav-bg: #f4f2ef;
+  --nav-bg: #ffffff;
   --nav-border: #dfdcd6;
   /* selected = raised card-coloured pill; hover / open menu / highlighted row = faint ink tint */
   --nav-active-bg: #fbfaf8;
@@ -101,21 +101,21 @@
   --accent: #A8325A;
 }
 
-/* Type scale: name 44 / section 24 / card 18 / body 15 */
+/* Type scale: name 20 / section 20 / card 16 / body 15 */
 .geist-page .gp-h2 {
-  font-size: 24px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1;
+  font-size: 20px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1;
   color: var(--ink); margin: 0;
 }
 .geist-page .gp-h3 {
-  font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2;
+  font-size: 16px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2;
   color: var(--ink); margin: 0;
 }
-@media (max-width: 639px) { .geist-page .gp-h2 { font-size: 22px; white-space: nowrap; } }
+@media (max-width: 639px) { .geist-page .gp-h2 { white-space: nowrap; } }
 .geist-page .ph-name { font-weight: 500; letter-spacing: -0.03em; }
 /* "All projects (7)" etc: plain muted text beside the section heading that darkens on hover.
    Vertical padding keeps a comfortable tap target without drawing a box. */
 .geist-page .gp-all {
-  flex-shrink: 0; white-space: nowrap; padding: 8px 0;
+  flex-shrink: 0; white-space: nowrap; padding: 4px 0;
   font-size: 14px; font-weight: 500; color: var(--ink-soft); text-decoration: none;
   transition: color .15s;
 }
@@ -131,6 +131,19 @@
 
 /* Hover: just the lift; no image zoom (the cards have no hover label) */
 .geist-page .proj-card.is-link:hover .proj-media > :is(img, video) { transform: none; }
+
+/* Grid cards: no card box. The image gets a thin frame (page-coloured gap, then a hairline)
+   and the title + description sit underneath on the page. A ring, not padding, so inline
+   media backgrounds and the card-to-hero view transition are untouched.
+   The horizontal "next project" cards (.cs-next-card) keep their box. */
+.geist-page .proj-card:not(.cs-next-card) { background: transparent; border: 0; padding: 0; border-radius: 0; }
+.geist-page .proj-card.is-link:not(.cs-next-card):hover { box-shadow: none; }
+.geist-page .proj-card:not(.cs-next-card) .proj-media { border-radius: 12px; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--line); }
+.geist-page .proj-card.is-link:not(.cs-next-card):hover .proj-media { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink-mute); }
+/* the frame sits 5px outside the image: keep it clear of the mobile carousels' scroll clip */
+@media (max-width: 639px) {
+  .geist-page .labs-carousel, .geist-page .proj-carousel { padding-top: 6px; margin-top: -6px; padding-left: calc(1.5rem + 5px); scroll-padding-left: calc(1.5rem + 5px); }
+}
 
 /* Three cards per row from tablet up, so there's no orphan in a 2-column row */
 @media (min-width: 768px) {
@@ -273,13 +286,11 @@
 :root[data-theme="dark"] .geist-page .ph-role { color: var(--ink-mute); }
 :root[data-theme="dark"] .geist-page .ph-chip { color: var(--ink); }
 :root[data-theme="dark"] .geist-page .ph-tag { color: var(--ink-soft); }
-:root[data-theme="dark"] .geist-page .ph-avatar { border-color: var(--paper); background: #2a2723; }
+:root[data-theme="dark"] .geist-page .ph-avatar { background: #2a2723; }
 :root[data-theme="dark"] .geist-page .ph-c { background: var(--paper); }
 :root[data-theme="dark"] .geist-page .ph-pill { border-color: rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); }
-:root[data-theme="dark"] .geist-page .ph-btn { border-color: var(--ink-soft); color: var(--ink); }
-:root[data-theme="dark"] .geist-page .ph-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 /* Card shadows need more weight on a dark page */
-:root[data-theme="dark"] .geist-page .proj-card.is-link:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4); }
+:root[data-theme="dark"] .geist-page .proj-card.is-link.cs-next-card:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4); }
 
 /* ── Blueprint view (.geist-page pages; components/Blueprint.tsx) ───────────────────
    The page redrawn as a technical drawing: blueprint paper with a 16px/80px grid,
@@ -333,16 +344,15 @@
 :root[data-blueprint] .geist-page .ph-role { color: var(--ink-mute); }
 :root[data-blueprint] .geist-page .ph-chip { color: var(--ink); border-color: #fff; border-style: dashed; }
 :root[data-blueprint] .geist-page .ph-tag { color: var(--ink-soft); }
-:root[data-blueprint] .geist-page .ph-avatar { border-color: #fff; background: transparent; box-shadow: none; }
+:root[data-blueprint] .geist-page .ph-avatar { background: transparent; box-shadow: none; }
+:root[data-blueprint] .geist-page .ph-av { border-color: #fff; background: transparent; }
 :root[data-blueprint] .geist-page .ph-c { background: var(--bp); border-color: #fff; }
-:root[data-blueprint] .geist-page .ph-btn { border-color: #fff; color: #fff; }
-:root[data-blueprint] .geist-page .ph-btn[aria-pressed="true"] { background: #fff; color: var(--bp); }
 
 /* Overlay: column grid, inspector box, title block */
 .bp-ui { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
 .bp-cols { position: absolute; inset: 0; display: flex; justify-content: center; }
 .bp-cols-inner {
-  width: 100%; max-width: 1100px; height: 100%; padding: 0 1.5rem;
+  width: 100%; max-width: 864px; height: 100%; padding: 0 1.5rem;
   display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px;
 }
 .bp-cols-inner span { background: rgba(255, 255, 255, 0.04); border-inline: 1px solid rgba(255, 255, 255, 0.12); }
@@ -446,7 +456,6 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 .proj-card.is-link:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(36, 36, 36, 0.08); }
-.proj-desc { min-height: 3em; }
 .proj-media { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--surface-strong); }
 .proj-media > img, .proj-media > video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
 .proj-card.is-link:hover .proj-media > img, .proj-card.is-link:hover .proj-media > video { transform: scale(1.03); }
@@ -618,3 +627,63 @@ html[data-welcome-cursor-active], html[data-welcome-cursor-active] * { cursor: n
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ── Homepage guide lines (components/FrameLines.tsx) ──────────────────
+   Faint dashed lines framing each section, as on the reference site: 3px dash / 10px gap,
+   drifting one 26px cycle every 3s. Verticals sit 16px outside the 816px content
+   (864px container less its 24px side padding). */
+.gp-frame {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  --gf-c: rgba(113, 113, 122, 0.28);
+  --gf-p: rgba(113, 113, 122, 0.6);
+  --gf-x: calc(max(0px, (100% - 864px) / 2) + 8px);
+}
+.gf-h {
+  position: absolute; left: 0; right: 0; height: 1px;
+  background-image: linear-gradient(to right, var(--gf-c) 3px, transparent 3px);
+  background-size: 13px 1px; background-repeat: repeat-x;
+  animation: gf-x 3s linear infinite;
+}
+.gf-top { top: 0; }
+.gf-bottom { bottom: 0; }
+.gf-v {
+  position: absolute; top: 0; bottom: 0; width: 1px;
+  background-image: linear-gradient(to bottom, var(--gf-c) 3px, transparent 3px);
+  background-size: 1px 13px; background-repeat: repeat-y;
+  animation: gf-y 3s linear infinite;
+}
+.gf-l { left: var(--gf-x); }
+.gf-r { right: var(--gf-x); }
+/* "+" where lines cross: an 11px cross on a small page-coloured pad that hides the dashes under it */
+.gf-plus {
+  position: absolute; width: 17px; height: 17px; margin: -8px 0 0 -8px;
+  background:
+    linear-gradient(var(--gf-p), var(--gf-p)) center / 11px 1px no-repeat,
+    linear-gradient(var(--gf-p), var(--gf-p)) center / 1px 11px no-repeat,
+    var(--paper);
+}
+.gf-tl, .gf-tr { top: 0; }
+.gf-bl, .gf-br { top: 100%; }
+.gf-tl, .gf-bl { left: calc(var(--gf-x) + 0.5px); }
+.gf-tr, .gf-br { left: calc(100% - var(--gf-x) - 0.5px); }
+@keyframes gf-x { to { background-position: 26px 0; } }
+@keyframes gf-y { to { background-position: 0 26px; } }
+@media (prefers-reduced-motion: reduce) { .gf-h, .gf-v { animation: none; } }
+:root[data-theme="dark"] .gp-frame { --gf-c: rgba(255, 255, 255, 0.14); --gf-p: rgba(255, 255, 255, 0.4); }
+/* line between a section's title row and its content (FrameRule): the wrapper stays in the flow and
+   un-positioned, so its absolutely placed line keeps that vertical spot but spans the whole section */
+.gf-rule { height: 1px; margin: 20px 0; --gf-c: rgba(113, 113, 122, 0.28); --gf-p: rgba(113, 113, 122, 0.6); --gf-x: calc(max(0px, (100% - 864px) / 2) + 8px); }
+.gf-rule > .gf-h { left: 0; right: 0; }
+.gf-rule > .gf-plus { margin-top: -8px; }
+.gf-rule.gf-tight { margin: 12px 0 16px; }
+.gf-rl { left: calc(var(--gf-x) + 0.5px); }
+.gf-rr { left: calc(100% - var(--gf-x) - 0.5px); }
+:root[data-theme="dark"] .gf-rule { --gf-c: rgba(255, 255, 255, 0.14); --gf-p: rgba(255, 255, 255, 0.4); }
+:root[data-blueprint] .gp-frame { display: none; }
+:root[data-blueprint] .gf-rule > * { display: none; }
+/* in the card sections the lines sit behind the content, so mobile carousel cards scroll over them.
+   (Not the hero: a stacking context there would trap the intro animation layer.) */
+section:has(.proj-carousel), section:has(.labs-carousel) { isolation: isolate; }
+section:has(.proj-carousel) > .gp-frame, section:has(.labs-carousel) > .gp-frame { z-index: -1; }
+/* inner pages: a section carrying FrameLines (positioned so the lines and FrameRule span it) */
+.gp-framed { position: relative; }

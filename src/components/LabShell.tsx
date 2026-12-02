@@ -45,6 +45,9 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
   // The index brings its own page (same layout as /projects and /writing); the
   // legacy .lab-shell rules would restyle its headings and double the top offset.
   if (isIndex) return <>{children}</>;
+  // A lab's own product pages and apps (e.g. /playground/touchline/app) bring
+  // their own full-screen design; only the write-up itself gets the shell.
+  if (pathname.split("/").filter(Boolean).length > 2) return <>{children}</>;
 
   return (
     // -mt-20 pulls the paper background up under the layout's top offset

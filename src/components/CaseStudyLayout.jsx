@@ -675,7 +675,8 @@ export default function CaseStudyLayout({ project, embedded = false }) {
 
   return (
     <div className={embedded ? 'cs-root' : `cs-root paper-shell theme-paper geist-page gp-case ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-28 pb-20`} style={{ overflowX: 'clip', ...(embedded && { paddingBottom: 48 }) }}>
-      {!embedded && <SectionRail items={rail} next={next} />}
+      {/* no "Next case" in the rail; the next-case card at the end of the page covers it */}
+      {!embedded && <SectionRail items={rail} />}
       {!embedded && <BlueprintOverlay drawing="Case study" />}
 
       <style>{`

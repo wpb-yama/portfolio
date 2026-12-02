@@ -1,3 +1,4 @@
+import FrameLines, { FrameRule } from "@/components/FrameLines";
 import ProjectCardTransition from "@/components/ProjectCardTransition";
 import Link from "next/link";
 import projects from "@/data/projects";
@@ -9,23 +10,16 @@ const media: Record<string, string> = {
   "sportsbook-rebuild": "/images/sportsbook/messi_ronaldo.jpg",
   // Video kept for later use: "/videos/pickem-1.webm"
   pickem: "/images/pickem/pickem-card.jpg",
-  reveals: "/images/reveals/messi_art.jpg",
+  reveals: "/images/reveals/reveals-card.jpg",
 };
 
-// Card-specific descriptions (project data keeps the longer versions)
-const descriptions: Record<string, string> = {
-  "social-proofing-the-casino": "Live and biggest wins that drive players into play",
-  "casino-rebuild": "A B2B casino rebuilt end to end in one month",
-  "sportsbook-rebuild": "A B2B sportsbook rebuilt in one month",
-  pickem: "A B2B 'More or Less' player props sportsbook",
-  reveals: "AI-powered personalisation to increase DAU",
-};
 
 type Project = {
   slug: string;
   gradient?: string;
   title: string;
   description: string;
+  cardSummary?: string;
   type?: string;
   category?: string[];
   duration?: string;
@@ -52,14 +46,16 @@ function Media({ src, title }: { src: string; title: string }) {
 
 export default function FeaturedProjectsList() {
   return (
-    <section style={{ padding: "3rem 0" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
-        <div className="mb-5 flex items-center justify-between gap-3">
+    <section style={{ padding: "1.25rem 0 16px", position: "relative" }}>
+      <FrameLines />
+      <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
+        <div className="flex items-center justify-between gap-3">
           <h2 className="gp-h2">Featured projects</h2>
           <Link href="/projects" className="gp-all">
             All projects ({(projects as Project[]).length})
           </Link>
         </div>
+        <FrameRule tight />
 
         <div className="proj-grid proj-grid--3 proj-carousel">
           {featured.map((p) => (
@@ -75,11 +71,11 @@ export default function FeaturedProjectsList() {
                 </div>
               </ProjectCardTransition>
 
-              <div className="flex items-start justify-between gap-3" style={{ marginTop: 16 }}>
+              <div className="flex items-start justify-between gap-3" style={{ marginTop: 14 }}>
                 <h3 className="gp-h3">{p.title}</h3>
               </div>
-              <p className="proj-desc" style={{ fontSize: 15, lineHeight: 1.5, color: "var(--ink-soft)", margin: "6px 0 0" }}>
-                {descriptions[p.slug] ?? p.description}
+              <p style={{ fontSize: 15, lineHeight: 1.5, color: "var(--ink-soft)", margin: "6px 0 0" }}>
+                {p.cardSummary ?? p.description}
               </p>
 
             </Link>

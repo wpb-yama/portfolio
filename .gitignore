@@ -42,3 +42,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# bet-recommender pipeline
+/scripts/bet-recs/.venv/
+/scripts/bet-recs/data/
+__pycache__/
+
+# touchline pipeline
+/scripts/touchline/.cache/

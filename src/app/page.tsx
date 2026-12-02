@@ -5,6 +5,9 @@ import FeaturedProjectsList from "@/components/FeaturedProjectsList";
 import LabsList from "@/components/LabsList";
 import LatestArticles from "@/components/LatestArticles";
 import LetsTalk from "@/components/LetsTalk";
+import TechStack from "@/components/TechStack";
+import ExperienceList from "@/components/ExperienceList";
+import Testimonials from "@/components/Testimonials";
 import { geist, geistMono } from "@/lib/fonts";
 import { BlueprintOverlay } from "@/components/Blueprint";
 
@@ -20,6 +23,9 @@ export default function Home() {
         <FeaturedProjectsList />
         <LabsList />
         <LatestArticles />
+        <ExperienceList />
+        <TechStack />
+        <Testimonials />
         <LetsTalk />
         <BlueprintOverlay />
       </main>

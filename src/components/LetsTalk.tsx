@@ -1,3 +1,4 @@
+import FrameLines from "@/components/FrameLines";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import { getContributions, GITHUB_USER, type Contributions } from "@/lib/github";
@@ -104,8 +105,9 @@ function GithubPanel({ data }: { data: Contributions }) {
 export default async function LetsTalk() {
   const data = await getContributions();
   return (
-    <section style={{ padding: "2rem 0 3rem" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 1.5rem" }}>
+    <section style={{ padding: "1.25rem 0 16px", position: "relative" }}>
+      <FrameLines bottom />
+      <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
         <div
           className="grid md:grid-cols-2"
           style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 28, overflow: "hidden" }}

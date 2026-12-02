@@ -90,7 +90,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     const chip = q("[data-hb=chip]");
     const handles = qa("[data-hb=chip] .ph-c");
     const spin = q("[data-hb=spin]");
-    const tagChars = qa("[data-hb=tag] .hb-ch");
+    const fx = q(".ph-fx"); // drifting blossom canvas over the banner (optional)
     const [handA, handB] = qa(".hb-hand");
     const [ringA, ringB] = qa(".hb-ring");
     const file = q(".hb-file");
@@ -116,18 +116,21 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
     gsap.set(photo, { clipPath: "circle(0% at 50% 50%)" });
     gsap.set(placeholder, { opacity: 1 });
     gsap.set(av, { ...off, opacity: GHOST });
-    gsap.set([...nameChars, ...roleChars, ...tagChars, ...handles], { opacity: 0 });
+    gsap.set([...nameChars, ...roleChars, ...handles], { opacity: 0 });
     gsap.set(chip, { borderColor: "transparent" });
     gsap.set(badge, { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" });
     gsap.set(btn, { opacity: 0 });
     gsap.set(bolt, { strokeDasharray: boltLen, strokeDashoffset: boltLen });
     gsap.set(play, { opacity: 0, scale: 0.6 });
+    // petals wait for the photo to be dropped in
+    if (fx) gsap.set(fx, { opacity: 0 });
     root.dataset.live = "1";
     html.removeAttribute("data-hb");
 
     const all = [
-      nameChars, roleChars, tagChars, handles, menuItems,
+      nameChars, roleChars, handles, menuItems,
       [photo, placeholder, av, btn, name, badge, chip, spin, handA, handB, ringA, ringB, file, sizePill, caret, menu, frame, sel, bolt, play],
+      fx ? [fx] : [],
     ].flat();
     const reset = () => {
       gsap.set(all, { clearProps: "all" });
@@ -206,7 +209,6 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       const badgeC = center(rel(badge));
       const roleBoxes = roleChars.map(rel);
       const chipB = rel(chip);
-      const tagBoxes = tagChars.map(rel);
       const spinC = center(rel(spin));
       const playC = center(rel(play));
 
@@ -225,6 +227,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       t.fromTo(photo, { clipPath: `circle(0% at ${cx}% ${cy}%)` },
         { clipPath: `circle(120% at ${cx}% ${cy}%)`, duration: 1.1, ease: "power2.inOut", immediateRender: false }, A.at + 0.1);
       t.to(placeholder, { opacity: 0, duration: 0.5 }, A.at + 0.6);
+      if (fx) t.to(fx, { opacity: 1, duration: 1.2, ease: "power1.out" }, A.at + 0.7);
       // start fetching the film now so it is ready when play is pressed at the end
       t.call(() => { if (film) { film.preload = "auto"; film.load(); } }, [], A.at);
       A.at += 1.0;
@@ -246,7 +249,10 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       A.at += 0.3;
 
       // 3. draw the lightning button with the ellipse tool; the bolt then sketches itself in
-      const btnB = rel(btn);
+      // The button sits inside the avatar, which is still at its start offset while we measure here;
+      // shift back by that offset so the cursor draws and clicks the bolt where it ends up.
+      const btnAt = rel(btn);
+      const btnB = { ...btnAt, x: btnAt.x - off.x, y: btnAt.y - off.y };
       const btnC = center(btnB);
       A.move({ x: btnB.x, y: btnB.y }, 0.45);
       A.at += 0.1;
@@ -282,14 +288,17 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       A.at += 0.8;
 
       // 5. press play on the banner: the film starts and fades in over the still
-      t.to(play, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, A.at + 0.2);
-      A.move({ x: playC.x + 2, y: playC.y + 3 }, 0.7);
-      A.at += 0.15;
-      A.click();
-      t.to(play, { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.out" }, A.at);
-      t.call(playFilm, [], A.at + 0.05);
-      t.to(play, { opacity: 0, scale: 1.25, duration: 0.35, ease: "power2.out" }, A.at + 0.25);
-      A.at += 0.6;
+      //    (skipped when the banner has no film)
+      if (film) {
+        t.to(play, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, A.at + 0.2);
+        A.move({ x: playC.x + 2, y: playC.y + 3 }, 0.7);
+        A.at += 0.15;
+        A.click();
+        t.to(play, { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.out" }, A.at);
+        t.call(playFilm, [], A.at + 0.05);
+        t.to(play, { opacity: 0, scale: 1.25, duration: 0.35, ease: "power2.out" }, A.at + 0.25);
+        A.at += 0.6;
+      }
       A.exit({ x: W + 60, y: A.here.y - 60 });
 
       /* ════ Copy: text ════ */
@@ -391,8 +400,7 @@ export function useHeroBuild(rootRef: RefObject<HTMLElement | null>, onRotate: (
       t.call(startRotation, [], B.at + 0.8);
       B.at += 0.6;
 
-      // 5. type the tagline out
-      B.type(tagChars, tagBoxes, 0.035);
+      // (the intro line and Send Email button under the avatar row are static, not part of the build)
       B.at += 0.3;
       B.exit({ x: -80, y: B.here.y + 60 });
 
@@ -466,7 +474,7 @@ const CSS = `
 html[data-hb="1"] [data-hb=banner] img { clip-path: circle(0% at 50% 50%); }
 html[data-hb="1"] .hb-ph { opacity: 1; }
 html[data-hb="1"] [data-hb=av] { transform: translate(min(36vw, 300px), 28px); opacity: ${GHOST}; }
-html[data-hb="1"] [data-hb=name] .hb-ch, html[data-hb="1"] [data-hb=role] .hb-ch, html[data-hb="1"] [data-hb=tag] .hb-ch,
+html[data-hb="1"] [data-hb=name] .hb-ch, html[data-hb="1"] [data-hb=role] .hb-ch,
 html[data-hb="1"] [data-hb=chip] .ph-c, html[data-hb="1"] [data-hb=badge], html[data-hb="1"] [data-hb=btn] { opacity: 0; }
 html[data-hb="1"] [data-hb=chip] { border-color: transparent; }
 
