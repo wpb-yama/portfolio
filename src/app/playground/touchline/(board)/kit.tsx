@@ -3,7 +3,7 @@
 // Shared pieces for the Touchline site and app: the printed pitch, magnets and
 // marker strokes. Coordinates are StatsBomb's 120 x 80 pitch, with the passing
 // side attacking left to right.
-import type { ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { S, type Moment, type Pt } from "../shared";
 
 export { S };
@@ -108,11 +108,11 @@ export function MomentBoard({ m, draw = false, notes = true, label, fit = true, 
   const nPlayers = m.frame.teammates.length + m.frame.opponents.length;
   const linesAt = draw ? 120 + nPlayers * 35 : 0;
   const pctOf = (p: number) => `${Math.round(p * 100)}%`;
-  const ns = 3.6 * Math.max(s, 0.62); // notes shrink less than magnets, so they stay legible
-  const playedNote = notePlace(m.start, m.played.at, v);
-  const onNote = notePlace(m.start, m.best.at, v);
+  const [ref, ns] = useNoteSize(v);
+  const playedText = `${pctOf(m.played.p)} played`, onText = `${pctOf(m.best.p)} on`;
+  const { played: playedNote, on: onNote } = placeNotes(m, v, ns, playedText, onText);
   return (
-    <svg viewBox={`${r2(v.x)} ${r2(v.y)} ${r2(v.w)} ${r2(v.h)}`} role="img" style={{ display: "block", width: "100%", height: "auto" }}
+    <svg ref={ref} viewBox={`${r2(v.x)} ${r2(v.y)} ${r2(v.w)} ${r2(v.h)}`} role="img" style={{ display: "block", width: "100%", height: "auto" }}
       aria-label={label ?? `${m.passer} at ${m.clock}: the ball played (${pctOf(m.played.p)} to arrive) and the ball that was on (${pctOf(m.best.p)})`}>
       <style>{ANIM}</style>
       <PitchPrint />
@@ -125,8 +125,8 @@ export function MomentBoard({ m, draw = false, notes = true, label, fit = true, 
         className={draw ? "tb-fadein" : undefined} style={draw ? { animationDelay: `${linesAt + 1500}ms` } : undefined} />
       {notes && (
         <>
-          <Note at={playedNote.at} anchor={playedNote.anchor} size={ns} delay={draw ? linesAt + 600 : undefined}>{pctOf(m.played.p)} played</Note>
-          <Note at={onNote.at} anchor={onNote.anchor} size={ns} color="var(--tb-red)" delay={draw ? linesAt + 1600 : undefined}>{pctOf(m.best.p)} on</Note>
+          <Note at={playedNote.at} anchor={playedNote.anchor} size={ns} delay={draw ? linesAt + 600 : undefined}>{playedText}</Note>
+          <Note at={onNote.at} anchor={onNote.anchor} size={ns} color="var(--tb-red)" delay={draw ? linesAt + 1600 : undefined}>{onText}</Note>
         </>
       )}
     </svg>
@@ -172,6 +172,93 @@ export function notePlace(from: Pt, to: Pt, v: View): { at: Pt; anchor: "start" 
   x = Math.min(Math.max(x, v.x + m + (anchor === "start" ? 0 : 10 * v.s)), v.x + v.w - m - (anchor === "end" ? 0 : 10 * v.s));
   y = Math.min(Math.max(y, v.y + 4 * v.s), v.y + v.h - m);
   return { at: [r2(x), r2(y)], anchor };
+}
+
+// ---------------------------------------------------------------- notes
+
+/** Notes never render smaller than this on screen, however far the board zooms out. */
+const MIN_NOTE_PX = 13;
+
+/**
+ * Note size in board units. Starts from the zoom level, then, once the board's
+ * on-screen width is known, grows so a note is at least MIN_NOTE_PX tall.
+ * The first render (server and client) uses the zoom-only size, so hydration matches.
+ */
+export function useNoteSize(v: View): [(el: SVGSVGElement | null) => void, number] {
+  const [px, setPx] = useState<number | null>(null);
+  const ref = useCallback((el: SVGSVGElement | null) => {
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setPx(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const base = 3.6 * Math.max(v.s, 0.62);
+  return [ref, px ? r2(Math.max(base, (MIN_NOTE_PX * v.w) / px)) : base];
+}
+
+type Anchor = "start" | "middle" | "end";
+type Placed = { at: Pt; anchor: Anchor };
+type Box = { x0: number; x1: number; y0: number; y1: number };
+
+// The handwriting face runs wide; this overestimates a little on purpose.
+const noteBox = (p: Placed, text: string, size: number): Box => {
+  const w = text.length * 0.55 * size;
+  const x0 = p.anchor === "start" ? p.at[0] : p.anchor === "middle" ? p.at[0] - w / 2 : p.at[0] - w;
+  return { x0, x1: x0 + w, y0: p.at[1] - 0.8 * size, y1: p.at[1] + 0.25 * size };
+};
+const dot = (c: Pt, r: number): Box => ({ x0: c[0] - r, x1: c[0] + r, y0: c[1] - r, y1: c[1] + r });
+const hits = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+/** A line as a row of small boxes, so a note can be kept off the stroke itself. */
+const lineBoxes = (a: Pt, b: Pt, r: number): Box[] =>
+  Array.from({ length: 9 }, (_, i) => dot([a[0] + ((b[0] - a[0]) * (i + 1)) / 10, a[1] + ((b[1] - a[1]) * (i + 1)) / 10], r));
+
+function inView(p: Placed, text: string, size: number, v: View): Placed {
+  const b = noteBox(p, text, size);
+  const m = 1.5 * v.s;
+  let dx = 0, dy = 0;
+  if (b.x0 < v.x + m) dx = v.x + m - b.x0; else if (b.x1 > v.x + v.w - m) dx = v.x + v.w - m - b.x1;
+  if (b.y0 < v.y + m) dy = v.y + m - b.y0; else if (b.y1 > v.y + v.h - m) dy = v.y + v.h - m - b.y1;
+  return { at: [r2(p.at[0] + dx), r2(p.at[1] + dy)], anchor: p.anchor };
+}
+
+/** Places around a tip: past it along the line first, then the four sides. */
+function candidates(from: Pt, tip: Pt, size: number, v: View): Placed[] {
+  const g = 2.6 * v.s + 0.4 * size;
+  return [
+    notePlace(from, tip, v),
+    { at: [tip[0], tip[1] + g + 0.8 * size], anchor: "middle" },
+    { at: [tip[0], tip[1] - g], anchor: "middle" },
+    { at: [tip[0] + g, tip[1] + 0.3 * size], anchor: "start" },
+    { at: [tip[0] - g, tip[1] + 0.3 * size], anchor: "end" },
+  ];
+}
+
+/**
+ * Where the "played" and "on" notes go. Each tries the spots around its line's
+ * tip and takes the first that stays clear of the passer, the red ring, both
+ * strokes, the other magnets and the other note; if none is clear, the one with fewest clashes.
+ */
+export function placeNotes(m: Moment, v: View, size: number, playedText: string, onText: string): { played: Placed; on: Placed } {
+  const r = 2.2 * v.s;
+  const passer = dot(m.start, 3.2 * v.s);
+  const ring = dot(m.best.at, 3.4 * v.s);
+  const red = lineBoxes(m.start, m.best.at, r);
+  const black = lineBoxes(m.start, m.played.at, r * 0.8);
+  const players = [...m.frame.opponents, ...m.frame.teammates.map((t) => t.at)].map((p) => dot(p, 1.6 * v.s));
+  const choose = (cands: Placed[], text: string, avoid: Box[]) => {
+    let best = inView(cands[0], text, size, v), fewest = Infinity;
+    for (const c of cands) {
+      const p = inView(c, text, size, v);
+      const n = avoid.filter((o) => hits(noteBox(p, text, size), o)).length;
+      if (n < fewest) { fewest = n; best = p; }
+      if (n === 0) break;
+    }
+    return best;
+  };
+  const on = choose(candidates(m.start, m.best.at, size, v), onText, [passer, ...black, ...players]);
+  const played = choose(candidates(m.start, m.played.at, size, v), playedText,
+    [passer, ring, noteBox(on, onText, size), ...red, ...players]);
+  return { played, on };
 }
 
 /** Split an answer into text and citation ids. Handles [12] and [12, 40]. */

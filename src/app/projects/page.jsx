@@ -1,11 +1,17 @@
-'use client';
-
 import ProjectCardTransition from '@/components/ProjectCardTransition';
 import Link from 'next/link';
 import projects from '@/data/projects';
 import { geist, geistMono } from '@/lib/fonts';
 import { BlueprintOverlay } from '@/components/Blueprint';
 import FrameLines, { FrameRule } from '@/components/FrameLines';
+import { pageMeta } from '@/lib/site';
+
+// Read by crawlers and link previews only; the tab keeps the site title
+export const metadata = pageMeta({
+  title: 'Projects — Will Booth',
+  description: 'Case studies of products Will Booth has led in iGaming: casino and sportsbook rebuilds, live win feeds, player props, gacha rewards, score predictions and regulatory reporting.',
+  path: '/projects',
+});
 
 function ProjectCard({ project }) {
   return (

@@ -5,11 +5,15 @@ import FeaturedProjectsList from "@/components/FeaturedProjectsList";
 import LabsList from "@/components/LabsList";
 import LatestArticles from "@/components/LatestArticles";
 import LetsTalk from "@/components/LetsTalk";
-import TechStack from "@/components/TechStack";
 import ExperienceList from "@/components/ExperienceList";
 import Testimonials from "@/components/Testimonials";
+import GithubActivity from "@/components/GithubActivity";
 import { geist, geistMono } from "@/lib/fonts";
 import { BlueprintOverlay } from "@/components/Blueprint";
+import { pageMeta, SITE_DESCRIPTION } from "@/lib/site";
+
+// Read by crawlers and link previews only; the tab keeps the site title
+export const metadata = pageMeta({ title: "Will Booth — Senior Product Manager", description: SITE_DESCRIPTION, path: "/" });
 
 export default function Home() {
   return (
@@ -24,8 +28,8 @@ export default function Home() {
         <LabsList />
         <LatestArticles />
         <ExperienceList />
-        <TechStack />
         <Testimonials />
+        <GithubActivity />
         <LetsTalk />
         <BlueprintOverlay />
       </main>

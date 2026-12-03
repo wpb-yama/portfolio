@@ -22,6 +22,8 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isIndex) return;
+    // Read the rendered headings on the next frame, once the page's DOM is in place.
+    const frame = requestAnimationFrame(() => {
     const heads = Array.from(document.querySelectorAll<HTMLElement>(".lab-shell h2:not([data-toc-skip])"));
     const used = new Set<string>();
     setItems(
@@ -36,6 +38,8 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
         return { id, text: h.dataset.toc || label || (h.textContent ?? ""), level: 2 as const };
       })
     );
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pathname, isIndex]);
 
   const idx = labItems.findIndex((x) => pathname === `/playground/${x.slug}`);
@@ -57,9 +61,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
           key={pathname}
           items={items}
           backHref="/playground"
-          backLabel="Playground"
-          next={next ? { title: next.title, href: `/playground/${next.slug}` } : null}
-          nextLabel="Next lab"
+          backLabel="All playground"
         />
       )}
       {children}

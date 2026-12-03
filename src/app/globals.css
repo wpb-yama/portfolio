@@ -223,10 +223,8 @@
 .gp-article .ga-next { margin-top: 56px; }
 .gp-article .ga-next > h2 { margin-bottom: 14px; }
 /* ── Case studies (components/CaseStudyLayout.jsx) ──────────────────────
-   New design, with one deliberate second family: the light italic serif stays for
-   case-study titles, section headings, statements and the headline stats. */
-.gp-case { --font-serif: 'Gelica', 'Newsreader', Georgia, 'Times New Roman', serif; }
-.gp-case :is(.cs-title, .cs-h2) { letter-spacing: 0; }
+   Same type as the homepage: .geist-page points --font-serif at the sans, and
+   CaseStudyLayout sets titles, headings and stats upright and medium. */
 .gp-case .cs-next > h2 { margin: 0 0 14px; font-family: var(--font-sans); }
 .gp-case .cs-next-card { flex-direction: row; align-items: center; gap: 24px; }
 .gp-case .cs-next-card .proj-media { flex: 0 0 42%; aspect-ratio: 16 / 10; }
@@ -530,7 +528,7 @@ h1, h2, h3, h4, h5, h6 {
 .lab-shell [style*="color: rgb(28, 28, 28)"] { color: var(--ink); }
 .lab-shell [style*="color: rgb(170, 170, 170)"], .lab-shell [style*="color: rgb(136, 136, 136)"] { color: var(--ink-mute); }
 .lab-shell [style*="color: rgb(85, 85, 85)"], .lab-shell [style*="color: rgb(102, 102, 102)"] { color: var(--ink-soft); }
-.lab-shell h2 { font-family: var(--font-serif) !important; font-size: 1.75rem; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--ink) !important; }
+.lab-shell h2 { font-family: var(--font-serif) !important; font-size: 1.75rem; font-weight: 500 !important; letter-spacing: -0.03em !important; color: var(--ink) !important; }
 .lab-shell .cs-next > h2 { font-family: var(--font-sans) !important; font-weight: 500 !important; letter-spacing: -0.02em !important; } /* "Next lab": a UI heading, not a section heading */
 .lab-shell h1 { font-size: 24px !important; font-family: "Roobert", "Manrope", Arial, Helvetica, sans-serif !important; font-weight: 400 !important; letter-spacing: -0.025em !important; }
 .lab-shell [style*="padding-top: 24px"] { padding-top: 40px !important; }
@@ -675,7 +673,7 @@ html[data-welcome-cursor-active], html[data-welcome-cursor-active] * { cursor: n
 .gf-rule { height: 1px; margin: 20px 0; --gf-c: rgba(113, 113, 122, 0.28); --gf-p: rgba(113, 113, 122, 0.6); --gf-x: calc(max(0px, (100% - 864px) / 2) + 8px); }
 .gf-rule > .gf-h { left: 0; right: 0; }
 .gf-rule > .gf-plus { margin-top: -8px; }
-.gf-rule.gf-tight { margin: 12px 0 16px; }
+.gf-rule.gf-tight { margin: 20px 0 16px; } /* 20px above = the section's 1.25rem top padding, so the title sits centred between the lines */
 .gf-rl { left: calc(var(--gf-x) + 0.5px); }
 .gf-rr { left: calc(100% - var(--gf-x) - 0.5px); }
 :root[data-theme="dark"] .gf-rule { --gf-c: rgba(255, 255, 255, 0.14); --gf-p: rgba(255, 255, 255, 0.4); }

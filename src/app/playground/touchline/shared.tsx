@@ -102,7 +102,7 @@ export function Seg<T extends string>({ value, options, onChange, label }: { val
 }
 
 export const STYLES = `
-  .tl-demo { --tl-turf: color-mix(in srgb, #2f6b3f 14%, var(--paper)); --tl-chalk: color-mix(in srgb, var(--ink) 38%, transparent); --tl-played: var(--ink); --tl-opp: #b4483c;
+  .tl-demo { --tl-turf: color-mix(in srgb, #2f6b3f 14%, var(--paper)); --tl-chalk: color-mix(in srgb, var(--ink) 38%, transparent); --tl-played: var(--ink); --tl-opp: #b4483c; --tl-eng: #ffffff; --tl-fra: #1f4fc4;
     border: 1px solid var(--line); border-radius: 24px; background: var(--surface); padding: 18px; }
   .tl-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
   .tl-col { display: grid; gap: 14px; align-content: start; min-width: 0; }

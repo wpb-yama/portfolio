@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { MarkerLine, Magnet, r2, Note, PitchPrint, S, notePlace, opponentOf, teamFill, teamRing, viewFor, type Moment } from "../kit";
-import { NOTE_SIZE, placeNotes } from "./boardNotes";
+import { MarkerLine, Magnet, r2, Note, PitchPrint, S, placeNotes, useNoteSize, opponentOf, teamFill, teamRing, viewFor, type Moment } from "../kit";
 import { factById, pct, theZone, threat } from "./data";
 
 // The kit's drawing sequence drops every magnet one by one, which is right for
@@ -33,9 +32,10 @@ function TapeBoard({ m, animate }: { m: Moment; animate: boolean }) {
   const s = v.s;
   const opp = opponentOf(m.team);
   const playedText = `${pct(m.played.p)} played`, onText = `${pct(m.best.p)} on`;
-  const notes = placeNotes(m, v, playedText, onText, notePlace);
+  const [ref, ns] = useNoteSize(v);
+  const notes = placeNotes(m, v, ns, playedText, onText);
   return (
-    <svg className={animate ? "tba-redraw" : undefined} viewBox={`${r2(v.x)} ${r2(v.y)} ${r2(v.w)} ${r2(v.h)}`} role="img" style={{ display: "block", width: "100%", height: "auto" }}
+    <svg ref={ref} className={animate ? "tba-redraw" : undefined} viewBox={`${r2(v.x)} ${r2(v.y)} ${r2(v.w)} ${r2(v.h)}`} role="img" style={{ display: "block", width: "100%", height: "auto" }}
       aria-label={`${m.passer} at ${m.clock}: the ball played (${pct(m.played.p)} to arrive) and the ball that was on (${pct(m.best.p)})`}>
       {animate && <style>{REDRAW_CSS}</style>}
       <PitchPrint />
@@ -46,8 +46,8 @@ function TapeBoard({ m, animate }: { m: Moment; animate: boolean }) {
       <MarkerLine from={m.start} to={m.best.at} color="var(--tb-red)" draw={animate} delay={250} width={1 * s} scale={s} />
       <circle cx={m.best.at[0]} cy={m.best.at[1]} r={2.9 * s} fill="none" stroke="var(--tb-red)" strokeWidth={0.5 * s}
         className={animate ? "tb-fadein" : undefined} style={animate ? { animationDelay: "850ms" } : undefined} />
-      <Note at={notes.played.at} anchor={notes.played.anchor} size={NOTE_SIZE * Math.max(s, 0.62)} delay={animate ? 300 : undefined}>{playedText}</Note>
-      <Note at={notes.on.at} anchor={notes.on.anchor} size={NOTE_SIZE * Math.max(s, 0.62)} color="var(--tb-red)" delay={animate ? 900 : undefined}>{onText}</Note>
+      <Note at={notes.played.at} anchor={notes.played.anchor} size={ns} delay={animate ? 300 : undefined}>{playedText}</Note>
+      <Note at={notes.on.at} anchor={notes.on.anchor} size={ns} color="var(--tb-red)" delay={animate ? 900 : undefined}>{onText}</Note>
     </svg>
   );
 }

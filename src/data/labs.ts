@@ -6,7 +6,7 @@ export const labItems = [
     tag: "AI · Football",
     description:
       "Match analysis with a memory for dates",
-    accent: "#c2410c",
+    accent: "#d2312b",
     image: "/images/labs/touchline.svg",
   },
   {
@@ -110,8 +110,8 @@ export const labItems = [
     tag: "Entertainment",
     description:
       "Casino UI, Netflix style",
-    accent: "#C0392B",
-    image: "/images/labs/netflix-casino.png",
+    accent: "#207E73",
+    image: "/images/labs/netflix-casino-zeus.jpg",
   },
   {
     slug: "splendor-rag",

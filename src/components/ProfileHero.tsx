@@ -4,8 +4,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Chars, HeroBuildLayer, useHeroBuild } from "@/components/HeroBuild";
 import FrameLines, { FrameRule } from "@/components/FrameLines";
 import ThemeToggle from "@/components/ThemeToggle";
+import EmailButton from "@/components/EmailButton";
 
-const EMAIL = "wpb665@gmail.com";
 const ROLES = ["Product Leader", "Strategist", "AI Builder", "Growth Lead"];
 // Intro line under the avatar row; **…** marks bold words.
 const TAGLINE =
@@ -87,7 +87,7 @@ export default function ProfileHero() {
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="M21 15l-3.1-3.1a2 2 0 00-2.8 0L6 21" />
             </svg>
-            <span>Drop image here</span>
+            <span data-t="Drop image here" />
           </div>
           {/* Drifting blossom specks over the print (desktop only) */}
           <BannerFx />
@@ -130,7 +130,7 @@ export default function ProfileHero() {
           </button>
           </div>
           <div className="ph-id">
-            <h1 className="ph-name" data-hb="name">
+            <h1 className="ph-name" data-hb="name" aria-label="Will Booth">
               <span><Chars text="Will Booth" /></span>
               <svg data-hb="badge" width="22" height="22" viewBox="0 0 24 24" aria-label="Verified">
                 <path fill="#1d9bf0" d="M12 1l2.6 2 3.3-.2 1.2 3 3 1.2-.2 3.3L23 12l-2.1 2.6.2 3.3-3 1.2-1.2 3-3.3-.2L12 23l-2.6-2.1-3.3.2-1.2-3-3-1.2.2-3.3L1 12l2.1-2.6-.2-3.3 3-1.2 1.2-3 3.3.2z" />
@@ -158,20 +158,7 @@ export default function ProfileHero() {
         <p className="ph-tag">
           {TAG_PARTS.map((part, k) => (k % 2 ? <b key={k}>{part}</b> : <Fragment key={k}>{part}</Fragment>))}
         </p>
-        {/* Envelope swaps for a paper plane on hover */}
-        <a href={`mailto:${EMAIL}`} className="ph-cta">
-          <span className="ph-cta-ic" aria-hidden="true">
-            <svg className="ph-cta-mail" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            <svg className="ph-cta-send" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M14.5 21.7a.5.5 0 0 0 .9 0L22 2.7a.5.5 0 0 0-.7-.6L2.3 8.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z" />
-              <path d="m21.9 2.1-10.9 10.9" />
-            </svg>
-          </span>
-          Send Email
-        </a>
+        <EmailButton style={{ marginTop: 16 }} />
       </div>
 
       <HeroBuildLayer />
@@ -187,8 +174,8 @@ export default function ProfileHero() {
         .ph-fx.on { opacity: 1; } /* fades in shortly after load (the intro animates it in itself) */
         html[data-hb="1"] .ph-fx { opacity: 0; transition: none; }
         @media (max-width: 767px) { .ph-fx { display: none; } }
-        .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; }
-        .ph-banner .ph-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; z-index: 2; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+        .ph-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+        .ph-banner .ph-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; z-index: 2; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
         .ph-banner .ph-video.on { opacity: 1; }
         html[data-hb="1"] .ph-banner .ph-video { opacity: 0; transition: none; }
         .ph-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; z-index: 3; display: flex; align-items: center; justify-content: center; padding-left: 3px; background: rgba(20, 20, 20, .55); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; }
@@ -264,19 +251,6 @@ export default function ProfileHero() {
         @keyframes ph-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .ph-tag { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.6; color: #333; }
         .ph-tag b { font-weight: 600; color: var(--ink, #1a1a1a); }
-        /* "Send Email": small dark gradient button with a hairline ring; the envelope swaps for a plane on hover */
-        .ph-cta { position: relative; display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; height: 34px; padding: 0 13px 0 11px; border-radius: 7px; background: linear-gradient(to bottom, #52525b, #18181b 50%, #000); box-shadow: 0 0 0 1px #78716c, 0 1px 2px rgba(0,0,0,.18); color: #fafafa; font-size: 13px; font-weight: 300; letter-spacing: .01em; text-decoration: none; transition: filter .2s, box-shadow .2s, transform .1s; }
-        .ph-cta:hover { filter: brightness(1.25); box-shadow: 0 0 0 1px #a8a29e, 0 4px 12px rgba(0,0,0,.22); }
-        .ph-cta:active { transform: translateY(1px); }
-        .ph-cta:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
-        .ph-cta-ic { position: relative; width: 16px; height: 16px; display: inline-grid; place-items: center; }
-        .ph-cta-ic svg { position: absolute; transition: opacity .2s ease-out, transform .2s ease-out; }
-        .ph-cta-send { opacity: 0; transform: scale(.5); }
-        .ph-cta:hover .ph-cta-mail, .ph-cta:focus-visible .ph-cta-mail { opacity: 0; transform: scale(.5); }
-        .ph-cta:hover .ph-cta-send, .ph-cta:focus-visible .ph-cta-send { opacity: 1; transform: scale(1); }
-        /* dark mode: the same button inverted (light gradient, dark text) so it stands out on the dark page */
-        :root[data-theme="dark"] .ph-cta { background: linear-gradient(to bottom, #ffffff, #e4e4e7 50%, #d4d4d8); color: #18181b; box-shadow: 0 0 0 1px #a1a1aa, 0 1px 2px rgba(0,0,0,.4); }
-        :root[data-theme="dark"] .ph-cta:hover { filter: brightness(1.06); box-shadow: 0 0 0 1px #e4e4e7, 0 4px 14px rgba(0,0,0,.5); }
         @media (prefers-reduced-motion: reduce) { .ph-swap { animation: none; } }
       `}</style>
     </section>

@@ -447,21 +447,21 @@ export function HeroBuildLayer() {
         <div className="hb-ring hb-will" />
         <div className="hb-ring hb-copy" />
         <div className="hb-menu hb-copy">
-          {MENU.map((m) => <span key={m}>{m}</span>)}
+          {MENU.map((m) => <span key={m} data-t={m} />)}
         </div>
 
         <div className="hb-hand hb-will">
-          <div className="hb-hg"><Arrow /><span className="hb-tag">{WILL.name}</span></div>
+          <div className="hb-hg"><Arrow /><span className="hb-tag" data-t={WILL.name} /></div>
           <div className="hb-file">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/hero-banner.jpg" alt="" />
-            <span>hero-banner.jpg</span>
+            <span data-t="hero-banner.jpg" />
           </div>
         </div>
 
         <div className="hb-hand hb-copy">
-          <div className="hb-hg"><Arrow /><span className="hb-tag">{COPY.name}</span></div>
-          <div className="hb-size"><i>Aa</i> Size <b>18</b></div>
+          <div className="hb-hg"><Arrow /><span className="hb-tag" data-t={COPY.name} /></div>
+          <div className="hb-size"><i data-t="Aa" /><span data-t="Size " /><b /></div>
         </div>
       </div>
       <style>{CSS}</style>
@@ -470,6 +470,10 @@ export function HeroBuildLayer() {
 }
 
 const CSS = `
+/* The intro's labels are drawn from data-t by CSS, so they show on screen but stay out of the page's
+   text (what search engines, AI agents and copy-paste read). The size number is filled in by the script. */
+.hb-layer [data-t]::before, .hb-ph [data-t]::before { content: attr(data-t); }
+.hb-size span { white-space: pre; }
 /* Pre-paint "unbuilt" state, set by the inline <head> script until the hook takes over */
 html[data-hb="1"] [data-hb=banner] img { clip-path: circle(0% at 50% 50%); }
 html[data-hb="1"] .hb-ph { opacity: 1; }

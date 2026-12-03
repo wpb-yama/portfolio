@@ -2,6 +2,14 @@ import { geist, geistMono } from "@/lib/fonts";
 import { ArticlesByYear } from "@/components/ArticleList";
 import { BlueprintOverlay } from "@/components/Blueprint";
 import FrameLines, { FrameRule } from "@/components/FrameLines";
+import { pageMeta } from "@/lib/site";
+
+// Read by crawlers and link previews only; the tab keeps the site title
+export const metadata = pageMeta({
+  title: "Writing — Will Booth",
+  description: "Articles by Will Booth on product management, AI and building software: outcome-led roadmaps, churn, gacha design, and how AI is changing product teams.",
+  path: "/writing",
+});
 
 export default function ArticlesPage() {
   return (

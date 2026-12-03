@@ -1,12 +1,18 @@
-
-
-
+import TechStack from "@/components/TechStack";
 import SpeakingResearch from "@/components/SpeakingResearch";
 import LetsTalk from "@/components/LetsTalk";
 import FanCards, { type FanCard } from "@/components/FanCards";
 import { geist, geistMono } from "@/lib/fonts";
 import { BlueprintOverlay } from "@/components/Blueprint";
-import FrameLines from "@/components/FrameLines";
+import FrameLines, { FrameRule } from "@/components/FrameLines";
+import { pageMeta } from "@/lib/site";
+
+// Read by crawlers and link previews only; the tab keeps the site title
+export const metadata = pageMeta({
+  title: "About Will Booth",
+  description: "Will Booth is a Senior Product Manager at WA Technology in Manchester with 8+ years in iGaming, specialising in AI-personalised user journeys, agentic systems and API-driven products.",
+  path: "/about",
+});
 
 // Photos for the fan at the top of the page, left to right. Add new ones here.
 const aboutCards: FanCard[] = [
@@ -24,26 +30,17 @@ export default function AboutPage() {
     <div className={`paper-shell theme-paper geist-page ${geist.variable} ${geistMono.variable} min-h-screen -mt-20 pt-6`}>
 
 
-      {/* Wide screens: every section's heading sits in a narrow left column and its content
-          in the column beside it, so all sections share the same two edges. */}
-      <style>{`
-        @media (min-width: 900px) {
-          .ab-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; }
-          .ab-grid > * { grid-column: 2; }
-          .ab-grid > h2 { grid-column: 1; grid-row: 1 / span 20; align-self: start; margin-bottom: 0 !important; padding-top: 2px; }
-        }
-      `}</style>
-
       {/* ── Photo fan ───────────────────────────────────────────────────────── */}
       <div className="max-w-[864px] mx-auto px-6" style={{ paddingTop: "5.5rem" }}>
         <FanCards cards={aboutCards} />
       </div>
 
       {/* ── About ───────────────────────────────────────────────────────────── */}
-      <section className="gp-framed" style={{ background: "transparent", padding: "2rem 0", marginTop: "2rem" }}>
+      <section style={{ padding: "1.25rem 0 16px", marginTop: "2rem", position: "relative" }}>
         <FrameLines />
-        <div className="max-w-[864px] mx-auto px-6 ab-grid">
-          <h2 className="gp-h2" style={{ marginBottom: 16 }}>About me</h2>
+        <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
+          <h2 className="gp-h2">About me</h2>
+          <FrameRule tight />
           {/* ~65 characters a line keeps the paragraphs readable */}
           <div style={{ maxWidth: "65ch" }}>
 
@@ -55,7 +52,7 @@ export default function AboutPage() {
             Currently, I&apos;m a Senior Product Manager at WA Technology where I&apos;m working with Sportsbooks and Casinos. Before iGaming, I provided financial advice to high net worth individuals at law firms and banks.
           </p>
 
-          <p className="text-[15px] text-ink-soft leading-[1.8] mb-5">
+          <p className="text-[15px] text-ink-soft leading-[1.8] mb-0">
             I specialise in using AI to personalise user journeys, building agentic systems that keep teams efficient, and shipping API-driven products built to scale.
           </p>
           </div>
@@ -64,6 +61,9 @@ export default function AboutPage() {
 
       {/* ── Speaking, Research & Work Trips ───────────────────────────────── */}
       <SpeakingResearch />
+
+      {/* ── Stack (tools I build with) ──────────────────────────────────────── */}
+      <TechStack />
 
       {/* ── Contact ────────────────────────────────────────────────────────── */}
       <LetsTalk />

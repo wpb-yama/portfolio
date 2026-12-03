@@ -27,7 +27,7 @@ const engCompletion = eng("pass_completion");
 const lab = {
   title: "Touchline",
   heroTitle: "An analyst with a memory for dates",
-  accent: "#c2410c",
+  accent: "#d2312b",
   category: ["AI", "Football", "Data"],
   season: "December 2026",
   heroDescription:
@@ -53,7 +53,7 @@ const lab = {
       eyebrow: "The tape",
       heading: `${f.with_frame} passes in, ${session.moments.length} moments out.`,
       blocks: [
-        { type: "p", text: "Pick a moment. The dashed line is the ball that was played. The orange line is the best ball that was on, judged on where every visible player was standing at the moment of the pass. The shading is how dangerous each part of the pitch is." },
+        { type: "p", text: "Pick a moment. The dashed line is the ball that was played. The red line is the best ball that was on, judged on where every visible player was standing at the moment of the pass. The shading is how dangerous each part of the pitch is." },
         { type: "node", node: <TapeDemo /> },
         { type: "caption", text: "Player positions are StatsBomb 360 freeze frames: everyone in the broadcast camera's view when the ball was struck. The dashed outline is that view." },
         { type: "p", text: `The last one is the clearest. At ${sterling.clock}, with England chasing the game, ${sterling.passer} had a teammate in the ${sterling.best.zone} with a ${Math.round(sterling.best.p * 100)}% chance of reaching him. The ball he chose had ${Math.round(sterling.played.p * 100)}%.` },

@@ -4,6 +4,9 @@ import { useState } from "react";
 import { Demo, mono, Panel, Pitch, pct, S, Seg, type Moment } from "./shared";
 
 const factText = (id: number) => S.facts.find((f) => f.id === id)?.text;
+// Magnets in kit colours: England white, France blue.
+const kit = (team: string) => (team === "France" ? "var(--tl-fra)" : "var(--tl-eng)");
+const other = (team: string) => (team === "France" ? "England" : "France");
 
 function Arrow({ from, to, color, dashed, id }: { from: [number, number]; to: [number, number]; color: string; dashed?: boolean; id: string }) {
   return (
@@ -24,8 +27,8 @@ function MomentPitch({ m }: { m: Moment }) {
   return (
     <Pitch heat={0.32} label={`${m.passer} at ${m.clock}: the pass played and the pass that was on`}>
       <polygon points={poly} fill="var(--paper)" opacity={0.35} stroke="var(--tl-chalk)" strokeWidth={0.2} strokeDasharray="0.8 0.8" />
-      {m.frame.opponents.map((o, i) => <circle key={`o${i}`} cx={o[0]} cy={o[1]} r={1.15} fill="var(--tl-opp)" />)}
-      {m.frame.teammates.map((t, i) => <circle key={`t${i}`} cx={t.at[0]} cy={t.at[1]} r={1.15} fill="var(--paper)" stroke="var(--ink)" strokeWidth={0.35} />)}
+      {m.frame.opponents.map((o, i) => <circle key={`o${i}`} cx={o[0]} cy={o[1]} r={1.15} fill={kit(other(m.team))} stroke="var(--ink)" strokeWidth={0.3} />)}
+      {m.frame.teammates.map((t, i) => <circle key={`t${i}`} cx={t.at[0]} cy={t.at[1]} r={1.15} fill={kit(m.team)} stroke="var(--ink)" strokeWidth={0.3} />)}
       <Arrow id={`pl${m.id}`} from={m.start} to={m.played.at} color="var(--tl-played)" dashed />
       <Arrow id={`on${m.id}`} from={m.start} to={m.best.at} color="var(--accent)" />
       <circle cx={m.best.at[0]} cy={m.best.at[1]} r={2.2} fill="none" stroke="var(--accent)" strokeWidth={0.45} />
@@ -44,8 +47,8 @@ function Legend() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 14px", fontSize: 12, color: "var(--ink-mute)", marginTop: 10 }}>
       {item(dot("var(--ink)"), "Passer")}
-      {item(dot("var(--paper)", "var(--ink)"), "Teammates")}
-      {item(dot("var(--tl-opp)"), "Opponents")}
+      {item(dot("var(--tl-eng)", "var(--ink)"), "England")}
+      {item(dot("var(--tl-fra)", "var(--ink)"), "France")}
       {item(line("var(--ink)", true), "Ball played")}
       {item(line("var(--accent)"), "Ball that was on")}
     </div>
