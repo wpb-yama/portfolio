@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import projects from '@/data/projects';
+import { labItems } from '@/data/labs';
 import SectionRail from '@/components/SectionRail';
 import SystemMap from '@/components/SystemMap';
 import Arrow from '@/components/Arrow';
@@ -663,12 +665,20 @@ export default function CaseStudyLayout({ project, embedded = false }) {
   const sections = project.articleSections ?? [];
   const rail = sections.map((s) => ({ id: s.id, text: s.tocLabel ?? s.eyebrow ?? s.heading }));
   const meta = project.metaItems ?? [];
-  const headCard = Boolean(project.cardImage || project.gradient);
+  // A playground write-up (embedded) takes its header card from its card on /playground
+  const pathname = usePathname();
+  const lab = embedded ? labItems.find((x) => pathname === `/playground/${x.slug}`) : null;
+  const cardImage = project.cardImage ?? lab?.image;
+  const cardVideo = project.cardImage ? undefined : lab?.video;
+  const headCard = Boolean(cardImage || project.gradient);
   // Leaving this page for a project list slides the header card back into its card there
+  // (a playground write-up as lab-<slug>, the name its card on /playground uses)
+  const cardKey = lab ? `lab-${lab.slug}` : project.slug;
   useEffect(() => {
-    if (headCard && !embedded) rememberProject(project.slug);
-  }, [headCard, embedded, project.slug]);
-  const showHero = Boolean((project.heroCover ?? project.cardImage) && (project.heroCover || project.launch || !headCard));
+    if (headCard && (!embedded || lab)) rememberProject(cardKey);
+  }, [headCard, embedded, lab, cardKey]);
+  // Playground write-ups (embedded) have no wide hero or launch banner: the header card is enough
+  const showHero = !embedded && Boolean((project.heroCover ?? cardImage) && (project.heroCover || project.launch || !headCard));
   const next = project.nextProject && projects.find((p) => p.slug === project.nextProject.slug);
   // Lead with the strongest two results (their order in the data decides)
   const stats = (project.impactStats ?? []).slice(0, 2);
@@ -739,22 +749,36 @@ export default function CaseStudyLayout({ project, embedded = false }) {
       `}</style>
       {/* Hero */}
       <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0' }}>
-        {!embedded && (
-          <Link href="/projects" className="cs-back" style={{ fontSize: 14, color: 'var(--ink-soft)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
-            <Arrow dir="left" className="cs-back-arrow" />All projects
+        {(!embedded || lab) && (
+          <Link href={lab ? '/playground' : '/projects'} className="cs-back" style={{ fontSize: 14, color: 'var(--ink-soft)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
+            <Arrow dir="left" className="cs-back-arrow" />{lab ? 'All playground' : 'All projects'}
           </Link>
         )}
         {/* Title left, the project's card top-right. The card shares a view-transition name with
             the card on /projects, so clicking one slides it up here. */}
         <div className={'cs-head' + (headCard ? ' has-card' : '')}>
-          <h1 className="cs-title" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(32px, 6vw, 41px)', lineHeight: 1.1, color: 'var(--ink)', margin: 0, textWrap: 'balance' }}>
-            {project.heroTitle ?? project.title}
-          </h1>
+          <div>
+            <h1 className="cs-title" style={{ fontFamily: serif, fontStyle: 'italic', fontWeight: 300, fontSize: 'clamp(32px, 6vw, 41px)', lineHeight: 1.1, color: 'var(--ink)', margin: 0, textWrap: 'balance' }}>
+              {project.heroTitle ?? project.title}
+            </h1>
+            {/* headerLink: { href, label }: a button under the title that opens the thing itself in a new tab */}
+            {project.headerLink && (
+              <a href={project.headerLink.href} target="_blank" rel="noopener noreferrer" className="cs-head-link" aria-label={`${project.headerLink.label} (opens in a new tab)`}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8, margin: '24px 0 0', padding: '10px 18px', borderRadius: 999, background: 'var(--accent)', color: '#fff', fontSize: 15, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                {project.headerLink.label} <Arrow dir="up-right" />
+              </a>
+            )}
+          </div>
           {headCard && (
-            <ViewTransition name={`project-${project.slug}`} share="project-card" default="none">
+            <ViewTransition name={`project-${cardKey}`} share="project-card" default="none">
               <div className="proj-media cs-head-card" style={{ aspectRatio: '16 / 10', background: project.gradient }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {project.cardImage && <img src={project.cardImage} alt={project.heroAlt ?? ''} />}
+                {/* A lab whose /playground card is a looping video plays the same video here */}
+                {cardVideo ? (
+                  <video src={cardVideo} poster={cardImage} autoPlay loop muted playsInline preload="auto" className="lab-vid" />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  cardImage && <img src={cardImage} alt={project.heroAlt ?? ''} />
+                )}
               </div>
             </ViewTransition>
           )}
@@ -779,7 +803,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           <Reveal className="cs-hero" style={{ marginTop: 40, borderRadius: 28, overflow: 'hidden', aspectRatio: '2 / 1', background: project.heroBg ?? 'var(--surface)', position: 'relative' }}>
             {/* heroFit: 'contain' keeps diagrams whole (with heroBg behind); default fills and crops */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.heroCover ?? project.cardImage} alt={project.launch ? project.launch.alt ?? '' : project.heroAlt ?? ''} style={{ width: '100%', height: '100%', objectFit: project.heroFit ?? 'cover', objectPosition: project.heroPosition ?? 'center', padding: project.heroFit === 'contain' ? 24 : 0, boxSizing: 'border-box', display: 'block' }} />
+            <img src={project.heroCover ?? cardImage} alt={project.launch ? project.launch.alt ?? '' : project.heroAlt ?? ''} style={{ width: '100%', height: '100%', objectFit: project.heroFit ?? 'cover', objectPosition: project.heroPosition ?? 'center', padding: project.heroFit === 'contain' ? 24 : 0, boxSizing: 'border-box', display: 'block' }} />
             {project.launch && (
               <a href={project.launch.href} target="_blank" rel="noopener noreferrer" className="cs-launch" aria-label={`${project.launch.label} (opens in a new tab)`}
                 style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, padding: 20, textDecoration: 'none', background: 'linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0) 45%)' }}>
@@ -791,7 +815,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
             )}
           </Reveal>
         )}
-        {project.launch?.secondary && (
+        {!embedded && project.launch?.secondary && (
           <p style={{ textAlign: 'center', margin: '12px 0 0', fontSize: 14 }}>
             <a href={project.launch.secondary.href} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ink-soft)', textDecoration: 'underline' }}>{project.launch.secondary.label} <Arrow dir="up-right" /></a>
           </p>

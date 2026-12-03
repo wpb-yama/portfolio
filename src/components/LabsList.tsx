@@ -1,5 +1,6 @@
 import FrameLines, { FrameRule } from "@/components/FrameLines";
 import Link from "next/link";
+import ProjectCardTransition from "@/components/ProjectCardTransition";
 import { labItems } from "@/data/labs";
 
 const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, video: (l as { video?: string }).video, date: l.date, summary: l.description, tag: l.tag }));
@@ -23,6 +24,8 @@ export default function LabsList() {
         <div className="labs-carousel grid grid-cols-1 md:grid-cols-3 gap-5">
           {projects.slice(0, INITIAL_COUNT).map((p) => (
             <Link key={p.slug} href={`/playground/${p.slug}`} className="proj-card is-link" style={{ textDecoration: "none", height: "100%" }}>
+              {/* Slides up into the write-up's header card when clicked (same name as on /playground) */}
+              <ProjectCardTransition slug={`lab-${p.slug}`}>
               <div className="proj-media" style={{ aspectRatio: "16 / 10", ...(p.video ? { background: "#f4f1ea" } : {}) }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {p.video ? (
@@ -31,6 +34,7 @@ export default function LabsList() {
                   <img src={p.image} alt="" />
                 )}
               </div>
+              </ProjectCardTransition>
               <div style={{ padding: "14px 0 0", display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3 className="gp-h3" style={{ margin: "0 0 6px" }}>{p.title}</h3>
                 <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-1 lab-sub">

@@ -1,0 +1,95 @@
+{
+  "models": [
+    {
+      "model": "popular",
+      "hit_rate": 0.06076944877426669,
+      "any_hit": 0.4034292192149639,
+      "recall": 0.2349072144395294,
+      "ndcg": 0.07572053422736862,
+      "sports_in_list": 3.376930707099334,
+      "hit_rate_thin": 0.07025862068965517,
+      "hit_rate_regular": 0.0602772395289909
+    },
+    {
+      "model": "rules",
+      "hit_rate": 0.09881677766756412,
+      "any_hit": 0.589273062207737,
+      "recall": 0.3833707546727088,
+      "ndcg": 0.15107680050344177,
+      "sports_in_list": 1.2618676491426952,
+      "hit_rate_thin": 0.07887931034482759,
+      "hit_rate_regular": 0.09985094648978984
+    },
+    {
+      "model": "rules_cf",
+      "hit_rate": 0.09872467053988948,
+      "any_hit": 0.5890605072977185,
+      "recall": 0.3831723578016819,
+      "ndcg": 0.15150228464116242,
+      "sports_in_list": 1.2493269094516084,
+      "hit_rate_thin": 0.07830459770114942,
+      "hit_rate_regular": 0.09978387241019526
+    },
+    {
+      "model": "ranker",
+      "hit_rate": 0.1279297151764206,
+      "any_hit": 0.6981011761371688,
+      "recall": 0.48865936071166205,
+      "ndcg": 0.20440162316049215,
+      "sports_in_list": 1.8155023381040103,
+      "hit_rate_thin": 0.10272988505747127,
+      "hit_rate_regular": 0.12923684602772395
+    },
+    {
+      "model": "ranker_slip",
+      "hit_rate": 0.1213475981295168,
+      "any_hit": 0.6846393651693354,
+      "recall": 0.46971098608615863,
+      "ndcg": 0.19947227223593067,
+      "sports_in_list": 2.3513532662604506,
+      "hit_rate_thin": 0.09870689655172414,
+      "hit_rate_regular": 0.122521985392756
+    },
+    {
+      "model": "oracle",
+      "hit_rate": 0.14370128949978747,
+      "any_hit": 0.7392659770440697,
+      "recall": 0.5370574153594633,
+      "ndcg": 0.2565720704085562,
+      "sports_in_list": 2.1909451608332153,
+      "hit_rate_thin": 0.14109195402298852,
+      "hit_rate_regular": 0.1438366373528097
+    }
+  ],
+  "cf_weight": 1.0,
+  "candidate_recall": 0.678671785708521,
+  "candidate_size": 194.61286665721977,
+  "test_groups": 14114,
+  "ranker": {
+    "train_rows": 1859397,
+    "train_groups": 9644,
+    "valid_groups": 3287,
+    "best_iter": 277
+  },
+  "feature_groups": {
+    "Starts soon": 0.22603747154362513,
+    "Popular right now": 0.14861623014957548,
+    "Your teams": 0.1260451612650527,
+    "How often you bet": 0.10903311310228672,
+    "Your odds range": 0.10434386846843277,
+    "Your sports": 0.09754676350205045,
+    "Players like you": 0.07333366708134491,
+    "Your competitions": 0.0516059804828344,
+    "Your markets": 0.03329904193840449,
+    "Team form": 0.018841922542814284,
+    "Rule-based score": 0.011296779923578672
+  },
+  "sim": {
+    "players": 3000,
+    "slips": 160475,
+    "legs": 305956,
+    "events": 5036,
+    "selections": 46739,
+    "history_days": 90
+  }
+}

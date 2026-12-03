@@ -16,6 +16,7 @@ const lab = {
   season: "March 2026",
   heroCover: "/images/labs/heroes/netflix-casino-zeus.jpg",
   heroPosition: "center",
+  headerLink: { href: "/lab/netflix-casino/lobby.html", label: "Open Casino" },
   launch: {
     href: "/lab/netflix-casino/lobby.html",
     label: "Open the lobby",

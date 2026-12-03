@@ -61,9 +61,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
           key={pathname}
           items={items}
           backHref="/playground"
-          backLabel="Playground"
-          next={next ? { title: next.title, href: `/playground/${next.slug}` } : null}
-          nextLabel="Next lab"
+          backLabel="All playground"
         />
       )}
       {children}

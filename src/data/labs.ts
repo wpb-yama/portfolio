@@ -1,5 +1,25 @@
 export const labItems = [
   {
+    slug: "touchline",
+    date: "December 2026",
+    title: "Touchline",
+    tag: "AI · Football",
+    description:
+      "Match analysis with a memory for dates",
+    accent: "#d2312b",
+    image: "/images/labs/touchline.svg",
+  },
+  {
+    slug: "bet-recommender",
+    date: "December 2026",
+    title: "Bet Recommender",
+    tag: "AI · Sportsbook",
+    description:
+      "Personalised bets from betting history",
+    accent: "#0f7b5f",
+    image: "/images/labs/bet-recommender.png",
+  },
+  {
     slug: "shinkansen",
     date: "November 2026",
     title: "Shinkansen",
