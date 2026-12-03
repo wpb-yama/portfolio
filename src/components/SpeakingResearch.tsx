@@ -49,14 +49,16 @@ export default function SpeakingResearch() {
     el.scrollTo({ left: clamped * perView * step, behavior: "smooth" });
   };
 
+  // Prev / next sit in the heading row, matching Testimonials
   const arrow: React.CSSProperties = {
-    width: 28,
-    height: 28,
+    width: 26,
+    height: 26,
+    padding: 0,
+    border: 0,
     borderRadius: 9999,
-    border: "1px solid var(--line)",
-    background: "var(--paper)",
-    color: "var(--ink-mute)",
-    display: "flex",
+    background: "transparent",
+    color: "var(--ink-soft)",
+    display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     cursor: "pointer",
@@ -70,10 +72,27 @@ export default function SpeakingResearch() {
         .sr-track::-webkit-scrollbar { display: none; }
         .sr-card { flex: 0 0 calc((100% - ${GAP}px) / 2); }
         @media (min-width: 768px) { .sr-card { flex: 0 0 calc((100% - ${GAP * 3}px) / 4); } }
+        .sr-nav button { transition: color .15s, background .15s; }
+        .sr-nav button:hover { color: var(--ink) !important; background: var(--surface) !important; }
+        .sr-nav button:disabled { opacity: .35; cursor: default; }
       `}</style>
 
       <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
-        <h2 className="gp-h2">Speaking, research &amp; work trips</h2>
+        <div className="flex items-center justify-between gap-3">
+          {/* long title: allowed to wrap on mobile so it doesn't push the nav off-screen */}
+          <h2 className="gp-h2" style={{ whiteSpace: "normal", minWidth: 0 }}>Speaking, research &amp; work trips</h2>
+          <div className="sr-nav flex items-center gap-1" style={{ fontSize: 14, fontWeight: 500, color: "var(--ink-soft)" }}>
+            <button type="button" aria-label="Previous photos" style={arrow} onClick={() => goTo(page - 1)} disabled={page === 0}>
+              <ChevronLeft size={16} />
+            </button>
+            <span aria-live="polite" style={{ minWidth: "3.2em", textAlign: "center", fontVariantNumeric: "tabular-nums" }}>
+              {page + 1} / {pages}
+            </span>
+            <button type="button" aria-label="Next photos" style={arrow} onClick={() => goTo(page + 1)} disabled={page >= pages - 1}>
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
         <FrameRule tight />
 
         <div
@@ -95,33 +114,6 @@ export default function SpeakingResearch() {
           ))}
         </div>
 
-        <div className="flex items-center justify-center gap-3" style={{ marginTop: 20 }}>
-          <button type="button" aria-label="Previous" style={arrow} onClick={() => goTo(page - 1)}>
-            <ChevronLeft size={14} />
-          </button>
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: pages }).map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Page ${i + 1}`}
-                onClick={() => goTo(i)}
-                style={{
-                  width: 6,
-                  height: 6,
-                  padding: 0,
-                  border: 0,
-                  borderRadius: 9999,
-                  cursor: "pointer",
-                  background: i === page ? "var(--ink)" : "var(--line)",
-                }}
-              />
-            ))}
-          </div>
-          <button type="button" aria-label="Next" style={arrow} onClick={() => goTo(page + 1)}>
-            <ChevronRight size={14} />
-          </button>
-        </div>
       </div>
     </section>
   );

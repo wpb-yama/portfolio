@@ -50,3 +50,8 @@ __pycache__/
 
 # touchline pipeline
 /scripts/touchline/.cache/
+
+# local agent / video tooling
+/.agents/
+/skills-lock.json
+/video-src/

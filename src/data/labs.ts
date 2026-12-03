@@ -90,8 +90,8 @@ export const labItems = [
     tag: "Entertainment",
     description:
       "Casino UI, Netflix style",
-    accent: "#C0392B",
-    image: "/images/labs/netflix-casino.png",
+    accent: "#207E73",
+    image: "/images/labs/netflix-casino-zeus.jpg",
   },
   {
     slug: "splendor-rag",

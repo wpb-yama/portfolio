@@ -4,27 +4,25 @@ import CaseStudyLayout from "@/components/CaseStudyLayout";
 export const metadata: Metadata = {
   title: "Netflix Casino | Will Booth",
   description:
-    "A proof-of-concept casino lobby redesign built to look and feel like Netflix: content discovery, personalisation, parallax hero, and a playable Mines game.",
+    "A proof-of-concept casino lobby redesign built to look and feel like Netflix: game trailers in the hero and curated rows of games.",
 };
 
 // Rendered by the shared case-study layout; LabShell supplies the contents rail and Next up.
 const lab = {
   title: "Netflix Casino",
   heroTitle: "Netflix Casino: a casino lobby that feels like Netflix",
-  accent: "#C0392B",
+  accent: "#207E73",
   category: ["Entertainment", "Concept"],
   season: "March 2026",
-  heroCover: "/images/labs/heroes/netflix-casino.jpg",
-  heroPosition: "left center",
+  heroCover: "/images/labs/heroes/netflix-casino-zeus.jpg",
+  heroPosition: "center",
   launch: {
     href: "/lab/netflix-casino/lobby.html",
     label: "Open the lobby",
     note: "Concept · opens in a new tab",
-    alt: "The Netflix Casino lobby, with Aviator as the featured game",
-    secondary: { href: "/lab/netflix-casino/mines.html", label: "Or play the Mines game" },
-  },
+    alt: "Zeus's glowing eyes, from the Gates of Olympus trailer that opens the lobby",  },
   heroDescription:
-    "A proof-of-concept lobby redesign that borrows Netflix's playbook: content discovery, personalisation, a parallax hero, and a playable Mines game.",
+    "A proof-of-concept lobby redesign that borrows Netflix's playbook: game trailers in the hero and curated rows of games.",
   articleSections: [
     {
       id: "problem",
@@ -41,9 +39,9 @@ const lab = {
       blocks: [
         { type: "p", text: "Netflix solves discovery at scale with a small set of proven patterns. This prototype applies the same playbook to an iGaming lobby." },
         { type: "points", items: [
-          { title: "A full-bleed hero", text: "Puts the best content front and centre." },
-          { title: "Horizontal rows", text: "Create rhythm without overwhelming." },
-          { title: "Personalisation signals", text: "Small cues that make the lobby feel curated." },
+          { title: "A trailer-led hero", text: "Game trailers play in turn, so the lobby opens like a streaming service rather than a grid." },
+          { title: "Horizontal rows", text: "Square thumbnails with the game and provider underneath create rhythm without overwhelming." },
+          { title: "One design system", text: "Colours, type and components all come from one set of design tokens, so every screen reads as one product." },
         ] },
       ],
     },
@@ -60,7 +58,7 @@ const lab = {
             </div>
           ),
         },
-        { type: "caption", text: "Scroll and interact freely. Click Play Now on Mines to open the game." },
+        { type: "caption", text: "Scroll and interact freely." },
       ],
     },
   ],

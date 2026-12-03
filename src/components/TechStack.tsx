@@ -34,7 +34,7 @@ export default function TechStack() {
         :root[data-theme="dark"] .geist-page .ts-mono { filter: invert(1); }
       `}</style>
       <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
-        <h2 className="gp-h2">Stack</h2>
+        <h2 className="gp-h2">Tech Stack</h2>
         <FrameRule tight />
 
         <ul className="flex flex-wrap" style={{ listStyle: "none", padding: 0, margin: 0, gap: 8 }}>

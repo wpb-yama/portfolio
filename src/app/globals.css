@@ -673,7 +673,7 @@ html[data-welcome-cursor-active], html[data-welcome-cursor-active] * { cursor: n
 .gf-rule { height: 1px; margin: 20px 0; --gf-c: rgba(113, 113, 122, 0.28); --gf-p: rgba(113, 113, 122, 0.6); --gf-x: calc(max(0px, (100% - 864px) / 2) + 8px); }
 .gf-rule > .gf-h { left: 0; right: 0; }
 .gf-rule > .gf-plus { margin-top: -8px; }
-.gf-rule.gf-tight { margin: 12px 0 16px; }
+.gf-rule.gf-tight { margin: 20px 0 16px; } /* 20px above = the section's 1.25rem top padding, so the title sits centred between the lines */
 .gf-rl { left: calc(var(--gf-x) + 0.5px); }
 .gf-rr { left: calc(100% - var(--gf-x) - 0.5px); }
 :root[data-theme="dark"] .gf-rule { --gf-c: rgba(255, 255, 255, 0.14); --gf-p: rgba(255, 255, 255, 0.4); }
