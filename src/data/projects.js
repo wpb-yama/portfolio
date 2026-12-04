@@ -61,7 +61,7 @@ const projects = [
         heading: 'Every win builds trust.',
         blocks: [
           { type: 'p', text: 'A live carousel of real wins streams across the lobby, giving players something to scroll. Tap any win to see the bet behind it, then play the same game in one tap.' },
-          { type: 'video', full: true, src: '/videos/recent-winners-1440p.mp4', mobileSrc: '/videos/recent-winners-720p.mp4', poster: '/images/social-proofing/recent-winners-poster.jpg', alt: 'Recent Winners: a live feed of wins, the bet details sheet and one-tap play' },
+          { type: 'video', full: true, src: '/videos/recent-winners-v2-1440p.mp4', mobileSrc: '/videos/recent-winners-v2-720p.mp4', poster: '/images/social-proofing/recent-winners-v2-poster.jpg', alt: 'Recent Winners: players winning, gathered into a live carousel in the lobby, the bet behind a win and one-tap play' },
           { type: 'caption', text: 'Recent Winners, from the live feed to the game. Amounts are placeholder data.' },
           { type: 'h3', text: 'How it works' },
           { type: 'points', items: [
@@ -84,8 +84,8 @@ const projects = [
         heading: 'Big wins, front and centre.',
         blocks: [
           { type: 'p', text: 'One showcase for the biggest wins. The top win leads the lobby with a replay of the spin that landed it, and the rest snap into view as players swipe. From the replay, one tap opens the same game.' },
-          { type: 'video', full: true, src: '/videos/major-winners-1440p.mp4', mobileSrc: '/videos/major-winners-720p.mp4', poster: '/images/social-proofing/major-winners-poster.jpg', alt: 'Major Winners: swiping the biggest wins, watching a replay and opening the game' },
-          { type: 'caption', text: 'Major Winners, from the showcase to the replay to the game. Amounts are placeholder data.' },
+          { type: 'video', full: true, src: '/videos/major-winners-v2-1440p.mp4', mobileSrc: '/videos/major-winners-v2-720p.mp4', poster: '/images/social-proofing/major-winners-v2-poster.jpg', alt: 'Major Winners: a wall of wins filtered down to the biggest, a real winning spin on replay and opening the game' },
+          { type: 'caption', text: 'Major Winners, from the showcase to the replay to the game. The replay is a real winning spin; other amounts are placeholder data.' },
           { type: 'h3', text: 'How it works' },
           { type: 'points', items: [
             { title: 'Swipe through the biggest wins', text: 'The top win stays featured; the rest snap into view.' },
