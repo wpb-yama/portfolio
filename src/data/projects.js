@@ -15,7 +15,7 @@ const projects = [
     season: 'November 2026',
     featured: true,
     gradient: 'linear-gradient(135deg, #a16207 0%, #422006 100%)',
-    cardImage: '/images/social-proofing/social_proof.jpg',
+    cardImage: '/images/social-proofing/social_proofing.jpg',
     heroAlt: 'Recent Winners and Major Winners in the mobile casino lobby',
 
     // ── Slug page fields ─────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ const projects = [
     duration: '1 Month',
     featured: false,
     gradient: 'linear-gradient(135deg, #f12711 0%, #f5af19 100%)',
-    cardImage: '/images/casino-rebuild/casino_rebuild.jpg',
+    cardImage: '/images/casino-rebuild/casino_rebuild_card.jpg',
 
     // ── Slug page fields ─────────────────────────────────────────────────────
     tags: ['B2B', 'AI', 'Casino', '2026'],
@@ -437,7 +437,7 @@ const projects = [
   {
     // ── Bento grid fields ────────────────────────────────────────────────────
     slug: 'sportsbook-rebuild',
-    cardImage: '/images/sportsbook/messi_ronaldo.jpg',
+    cardImage: '/images/sportsbook/sports_rebuild.jpg',
     accent: '#0F766E',
     hideFloatingTOC: true,
     hideHeroGrid: true,

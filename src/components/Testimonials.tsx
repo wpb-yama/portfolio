@@ -103,6 +103,16 @@ export default function Testimonials() {
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(testimonials.length);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  // Autoplay only runs while the section is on screen, so it starts on page 1 when scrolled to
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const perViewOf = (el: HTMLDivElement) => {
     const card = el.children[0] as HTMLElement;
@@ -136,11 +146,11 @@ export default function Testimonials() {
   // Next page every 5s, back to the start after the last. Pauses while hovered or focused and is
   // off for reduced motion. Re-arms on every page change, so a manual move restarts the clock.
   useEffect(() => {
-    if (paused || pages < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!inView || paused || pages < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setTimeout(() => goTo(page + 1 >= pages ? 0 : page + 1), AUTOPLAY_MS);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, pages, paused]);
+  }, [page, pages, paused, inView]);
 
   // Prev / next sit in the heading row, where other sections keep their "All …" link
   const arrow: React.CSSProperties = {

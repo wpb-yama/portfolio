@@ -5,9 +5,9 @@ import projects from "@/data/projects";
 
 // Card media (video/image) per project slug
 const media: Record<string, string> = {
-  "social-proofing-the-casino": "/images/social-proofing/social_proof.jpg",
-  "casino-rebuild": "/images/casino-rebuild/casino_rebuild.jpg",
-  "sportsbook-rebuild": "/images/sportsbook/messi_ronaldo.jpg",
+  "social-proofing-the-casino": "/images/social-proofing/social_proofing.jpg",
+  "casino-rebuild": "/images/casino-rebuild/casino_rebuild_card.jpg",
+  "sportsbook-rebuild": "/images/sportsbook/sports_rebuild.jpg",
   // Video kept for later use: "/videos/pickem-1.webm"
   pickem: "/images/pickem/pickem-card.jpg",
   reveals: "/images/reveals/reveals-card.jpg",

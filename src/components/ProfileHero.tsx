@@ -245,6 +245,16 @@ export default function ProfileHero() {
         .ph-c.tl { top: -4px; left: -4px; } .ph-c.tr { top: -4px; right: -4px; }
         .ph-c.bl { bottom: -4px; left: -4px; } .ph-c.br { bottom: -4px; right: -4px; }
         @media (max-width: 480px) { .ph-role { font-size: 15px; } .ph-chip { padding: 1px 5px; white-space: nowrap; } .geist-page .ph-name { font-size: 20px; } }
+        /* Phones: keep "Senior Product Manager & …" on one line beside the avatar. Smaller avatar, theme toggle
+           floats top-right so the role can run under it, and the text scales with the screen
+           (the line is ~20.4x its font size wide; 124px = page padding + avatar + gap). */
+        @media (max-width: 480px) {
+          .ph-row { position: relative; gap: 12px; }
+          .ph-av { --av: 64px; }
+          .ph-theme { position: absolute; top: 0; right: 0; }
+          .ph-role { white-space: nowrap; font-size: min(15px, calc((100vw - 124px) / 21)); }
+          .ph-chip { margin: 0 .3em 0 0; }
+        }
         .ph-swap { display: inline-block; white-space: nowrap; animation: ph-in .45s ease-out; }
         @keyframes ph-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .ph-tag { margin: 0; font-size: 16px; font-weight: 300; line-height: 1.6; color: #333; }

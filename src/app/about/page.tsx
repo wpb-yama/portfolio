@@ -68,6 +68,28 @@ export default function AboutPage() {
         <div style={{ maxWidth: 864, margin: "0 auto", padding: "0 1.5rem" }}>
           <h2 className="gp-h2">Outside of Work</h2>
           <FrameRule tight />
+          {/* 日本語 shows "Japanese" in a small tooltip on hover/focus */}
+          <style>{`
+            .ab-jp { position: relative; cursor: help; border-bottom: 1px dotted currentColor; }
+            .ab-jp::after {
+              content: attr(data-en); position: absolute; left: 50%; bottom: calc(100% + 6px);
+              transform: translate(-50%, 4px); padding: 3px 8px; border-radius: 6px;
+              background: var(--ink, #1a1a1a); color: var(--paper, #fff);
+              font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap;
+              opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease;
+            }
+            .ab-jp:hover::after, .ab-jp:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+          `}</style>
+          <div className="ab-body" style={{ marginBottom: "1.5rem" }}>
+            <p>
+              Outside of work, I&apos;m learning{" "}
+              <b className="ab-jp" data-en="Japanese" lang="ja" aria-label="Japanese" tabIndex={0}>日本語</b>
+              {" "}and hoping to pass the <b>JLPT N2</b> in <b>2027</b>. When I&apos;m not studying, you&apos;ll usually find me <b>hiking</b>, watching <b>anime</b> or playing <b>board games</b>.
+            </p>
+            <p>
+              I work <b>remotely</b>, so I get to <b>travel a lot</b>. A few snaps from recent trips are below.
+            </p>
+          </div>
           <FanCards cards={aboutCards} size="sm" />
         </div>
       </section>
