@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { labItems } from "@/data/labs";
+import { listedLabs as labItems } from "@/data/labs";
 import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
 import { BlueprintOverlay } from "@/components/Blueprint";
 import { geist, geistMono } from "@/lib/fonts";

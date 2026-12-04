@@ -37,8 +37,8 @@ export default function SitePet() {
       return;
     }
 
-    const W = 44;
-    const H = 56;
+    const W = 36;
+    const H = 46;
     let x = 80;
     let y = window.innerHeight; // viewport y of the pet's feet
     let vy = 0;
@@ -149,13 +149,13 @@ export default function SitePet() {
       ref={root}
       aria-hidden="true"
       data-state="walk"
-      style={{ position: "fixed", left: 0, top: 0, width: 44, height: 56, zIndex: 70, pointerEvents: "none", willChange: "transform" }}
+      style={{ position: "fixed", left: 0, top: 0, width: 36, height: 46, zIndex: 70, pointerEvents: "none", willChange: "transform" }}
     >
       {msg && <div className="pet-bubble" role="status">{msg}</div>}
       <button ref={hitRef} type="button" className="pet-hit" aria-label="Poke the pet" />
       <div className="pet-flip">
         <div className="pet-body">
-          <svg width="44" height="56" viewBox="0 0 44 56" fill="none" style={{ display: "block", overflow: "visible" }}>
+          <svg width="36" height="46" viewBox="0 0 44 56" fill="none" style={{ display: "block", overflow: "visible" }}>
             <ellipse cx="22" cy="54" rx="14" ry="1.8" fill="#242424" opacity="0.16" />
             <g className="pet-leg pet-leg-a"><rect x="11" y="42" width="8" height="10" rx="3" fill="#B85C3C" /></g>
             <g className="pet-leg pet-leg-b"><rect x="25" y="42" width="8" height="10" rx="3" fill="#B85C3C" /></g>

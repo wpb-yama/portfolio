@@ -1,5 +1,15 @@
 export const labItems = [
   {
+    slug: "nfl-pricing",
+    date: "December 2026",
+    title: "NFL Pricing",
+    tag: "AI · Sports pricing",
+    description:
+      "Every game and player prop priced as a probability",
+    accent: "#24508c",
+    image: "/images/labs/nfl-pricing.jpg",
+  },
+  {
     slug: "touchline",
     date: "December 2026",
     title: "Touchline",
@@ -8,6 +18,8 @@ export const labItems = [
       "Match analysis with a memory for dates",
     accent: "#d2312b",
     image: "/images/labs/touchline.svg",
+    // unlisted until it has been revisited: its pages still work by direct link
+    hidden: true,
   },
   {
     slug: "bet-recommender",
@@ -17,7 +29,7 @@ export const labItems = [
     description:
       "Personalised bets from betting history",
     accent: "#0f7b5f",
-    image: "/images/labs/bet-recommender.png",
+    image: "/images/labs/bet-recommender.jpg",
   },
   {
     slug: "shinkansen",
@@ -135,3 +147,6 @@ export const labItems = [
   },
 ];
 
+
+/** The playground entries that are listed (homepage, /playground, search, world map, "next" links). */
+export const listedLabs = labItems.filter((l) => !l.hidden);

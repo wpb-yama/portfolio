@@ -124,8 +124,9 @@ export default function ProfileHero() {
             aria-label="Toggle cartoon avatar"
             onClick={toggle}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
-              <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+            {/* lucide "zap", drawn like the moon/sun of the theme toggle */}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
             </svg>
           </button>
           </div>
@@ -224,23 +225,20 @@ export default function ProfileHero() {
         .ph-role { margin: 4px 0 0; line-height: 1.3; font-size: 16px; color: #777; }
         .ph-role b { color: inherit; font-weight: 500; }
         .ph-chip { display: inline-block; margin: 0 .15rem; padding: 2px 6px; border: 1px solid #3b82f6; color: #1a1a1a; }
-        /* Bare bolt icon on the avatar's corner: white fill + ink outline so it reads on the photo and the page */
-        .ph-btn { position: absolute; right: -9px; bottom: -9px; z-index: 4; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; color: #222; transition: background .2s, color .2s, scale .25s cubic-bezier(.3,1.6,.5,1); -webkit-tap-highlight-color: transparent; }
-        /* 44px hit area around the 32px circle (doesn't change its measured box, which the intro animation uses) */
-        .ph-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
-        .ph-btn svg { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.35)); }
-        .ph-btn path { fill: #fff; transition: fill .2s, transform .25s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 50%; }
-        /* hover is a light tint plus a yellow, tilted bolt; a solid fill only ever means "on" */
-        @media (hover: hover) {
-          .ph-btn:hover path { fill: #ffd23f; transform: rotate(-10deg); }
-        }
+        /* Bare bolt icon on the avatar's corner, drawn like the theme toggle's moon/sun (outline in muted ink, no fill or shadow) */
+        .ph-btn { position: absolute; right: -9px; bottom: -9px; z-index: 4; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; color: var(--ink-mute, #777); transition: color .2s, scale .25s cubic-bezier(.3,1.6,.5,1); -webkit-tap-highlight-color: transparent; }
+        /* 44px hit area around the 26px circle (doesn't change its measured box, which the intro animation uses) */
+        .ph-btn::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+        .ph-btn path { fill: transparent; transition: fill .2s; }
+        /* hover only darkens the bolt (no movement); a yellow fill means "on" */
+        @media (hover: hover) { .ph-btn:hover { color: var(--ink, #1a1a1a); } }
         /* individual scale property, so it composes with the transform GSAP leaves inline after the intro */
         .ph-btn:active { scale: .9; transition-duration: .08s; }
+        @media (prefers-reduced-motion: reduce) { .ph-btn:active { scale: none; } }
+        .ph-btn[aria-pressed="true"] { color: #e0a100; }
         .ph-btn[aria-pressed="true"] path { fill: #ffd23f; }
         .ph-btn:focus:not(:focus-visible) { outline: none; }
-        @media (prefers-reduced-motion: reduce) { .ph-btn, .ph-btn path { transition: background .2s, color .2s, fill .2s; } .ph-btn:hover path { transform: none; } .ph-btn:active { scale: none; } }
-        /* the button now sits on the print: keep it a solid chip in the dark and blueprint themes too */
-
+        .ph-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
 
         .ph-chip { position: relative; }
         .ph-c { position: absolute; width: 7px; height: 7px; background: #fff; border: 1px solid #3b82f6; }

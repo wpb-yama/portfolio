@@ -1,0 +1,498 @@
+{
+ "games": {
+  "naive": {
+   "ll_win": [
+    0.6935,
+    0.6807,
+    0.7059
+   ],
+   "ll_cover": [
+    0.7802,
+    0.7238,
+    0.8389
+   ],
+   "ll_over": [
+    0.7544,
+    0.7125,
+    0.7984
+   ],
+   "mae_margin": [
+    10.8166,
+    9.644,
+    12.0248
+   ],
+   "mae_total": [
+    11.4293,
+    10.0994,
+    12.713
+   ]
+  },
+  "model": {
+   "ll_win": [
+    0.6201,
+    0.5828,
+    0.6609
+   ],
+   "ll_cover": [
+    0.7133,
+    0.685,
+    0.7428
+   ],
+   "ll_over": [
+    0.7117,
+    0.6823,
+    0.7387
+   ],
+   "mae_margin": [
+    9.6477,
+    8.6142,
+    10.7849
+   ],
+   "mae_total": [
+    10.8549,
+    9.7195,
+    12.0804
+   ],
+   "n": 179
+  },
+  "market": {
+   "ll_win": [
+    0.6094,
+    0.5569,
+    0.6642
+   ],
+   "ll_cover": [
+    0.693,
+    0.6892,
+    0.6967
+   ],
+   "ll_over": [
+    0.6935,
+    0.6905,
+    0.6966
+   ],
+   "mae_margin": [
+    9.3101,
+    8.2345,
+    10.3799
+   ],
+   "mae_total": [
+    10.4553,
+    9.3156,
+    11.6733
+   ]
+  },
+  "anchored": {
+   "ll_win": [
+    0.6063,
+    0.5549,
+    0.6604
+   ],
+   "ll_cover": [
+    0.6909,
+    0.6851,
+    0.6967
+   ],
+   "ll_over": [
+    0.6965,
+    0.6889,
+    0.7042
+   ]
+  },
+  "anchored_vs_market": {
+   "ll_win": [
+    -0.0031,
+    -0.0073,
+    0.0012
+   ],
+   "ll_cover": [
+    -0.002,
+    -0.0067,
+    0.0026
+   ],
+   "ll_over": [
+    0.0029,
+    -0.004,
+    0.0098
+   ]
+  },
+  "model_weight": {
+   "win": 0.052,
+   "cover": 0.095,
+   "over": 0.194
+  },
+  "weather_lift_total": {
+   "val": [
+    -0.097,
+    -0.361,
+    0.171
+   ],
+   "test": [
+    -0.319,
+    -0.726,
+    0.064
+   ]
+  }
+ },
+ "props": {
+  "pass_yds": {
+   "n": 346,
+   "ll_base": 0.6661,
+   "ll_model": 0.6488,
+   "diff": [
+    -0.0173,
+    -0.0471,
+    0.0102
+   ],
+   "mae_base": 62.58,
+   "mae_model": 58.23
+  },
+  "rush_yds": {
+   "n": 1234,
+   "ll_base": 0.6461,
+   "ll_model": 0.6351,
+   "diff": [
+    -0.011,
+    -0.026,
+    0.0048
+   ],
+   "mae_base": 18.86,
+   "mae_model": 18.4
+  },
+  "rec_yds": {
+   "n": 3584,
+   "ll_base": 0.6442,
+   "ll_model": 0.6346,
+   "diff": [
+    -0.0095,
+    -0.0171,
+    -0.0022
+   ],
+   "mae_base": 16.38,
+   "mae_model": 16.17
+  },
+  "receptions": {
+   "n": 3584,
+   "ll_base": 0.6655,
+   "ll_model": 0.6409,
+   "diff": [
+    -0.0246,
+    -0.0338,
+    -0.0152
+   ],
+   "mae_base": 1.25,
+   "mae_model": 1.21
+  },
+  "anytime_td": {
+   "n": 4005,
+   "ll_base": 0.4377,
+   "ll_model": 0.4151,
+   "diff": [
+    -0.0226,
+    -0.0293,
+    -0.0161
+   ],
+   "mae_base": 0.32,
+   "mae_model": 0.31
+  }
+ },
+ "claude": {
+  "independent": {
+   "games": {
+    "win": {
+     "claude": 0.6269,
+     "ml": 0.6201,
+     "market": 0.6094,
+     "claude_minus_market": [
+      0.0176,
+      -0.0063,
+      0.0394
+     ]
+    },
+    "cover": {
+     "claude": 0.7279,
+     "ml": 0.7133,
+     "market": 0.693,
+     "claude_minus_market": [
+      0.0349,
+      0.0007,
+      0.0704
+     ]
+    },
+    "over": {
+     "claude": 0.7303,
+     "ml": 0.7117,
+     "market": 0.6935,
+     "claude_minus_market": [
+      0.0368,
+      0.0112,
+      0.0632
+     ]
+    }
+   },
+   "props": {
+    "pass_yds": {
+     "claude": 0.6664,
+     "ml": 0.6488,
+     "claude_minus_ml": [
+      0.0176,
+      -0.0117,
+      0.0447
+     ]
+    },
+    "rush_yds": {
+     "claude": 0.6375,
+     "ml": 0.6509,
+     "claude_minus_ml": [
+      -0.0134,
+      -0.0317,
+      0.005
+     ]
+    },
+    "rec_yds": {
+     "claude": 0.6739,
+     "ml": 0.6641,
+     "claude_minus_ml": [
+      0.0098,
+      -0.0046,
+      0.0238
+     ]
+    },
+    "receptions": {
+     "claude": 0.6822,
+     "ml": 0.6682,
+     "claude_minus_ml": [
+      0.0141,
+      0.0029,
+      0.0246
+     ]
+    },
+    "anytime_td": {
+     "claude": 0.558,
+     "ml": 0.5502,
+     "claude_minus_ml": [
+      0.0078,
+      0.0003,
+      0.0152
+     ]
+    }
+   }
+  },
+  "adjuster": {
+   "games": {
+    "win": {
+     "claude": 0.6225,
+     "ml": 0.6201,
+     "market": 0.6094,
+     "claude_minus_market": [
+      0.0131,
+      -0.0109,
+      0.0373
+     ]
+    },
+    "cover": {
+     "claude": 0.7141,
+     "ml": 0.7133,
+     "market": 0.693,
+     "claude_minus_market": [
+      0.0211,
+      -0.0073,
+      0.0485
+     ]
+    },
+    "over": {
+     "claude": 0.7143,
+     "ml": 0.7117,
+     "market": 0.6935,
+     "claude_minus_market": [
+      0.0207,
+      -0.0007,
+      0.0442
+     ]
+    }
+   },
+   "props": {
+    "pass_yds": {
+     "claude": 0.6434,
+     "ml": 0.6488,
+     "claude_minus_ml": [
+      -0.0053,
+      -0.0251,
+      0.0135
+     ]
+    },
+    "rush_yds": {
+     "claude": 0.6455,
+     "ml": 0.6509,
+     "claude_minus_ml": [
+      -0.0054,
+      -0.0126,
+      0.001
+     ]
+    },
+    "rec_yds": {
+     "claude": 0.6602,
+     "ml": 0.6641,
+     "claude_minus_ml": [
+      -0.0039,
+      -0.0098,
+      0.0015
+     ]
+    },
+    "receptions": {
+     "claude": 0.6679,
+     "ml": 0.6682,
+     "claude_minus_ml": [
+      -0.0003,
+      -0.0044,
+      0.0034
+     ]
+    },
+    "anytime_td": {
+     "claude": 0.5526,
+     "ml": 0.5502,
+     "claude_minus_ml": [
+      0.0025,
+      -0.0005,
+      0.0054
+     ]
+    }
+   }
+  }
+ },
+ "sources": {
+  "props": {
+   "pass_yds": "ml+sim",
+   "rush_yds": "ml+sim",
+   "rec_yds": "ml+sim",
+   "receptions": "ml+sim",
+   "anytime_td": "ml"
+  },
+  "claude_mode": "adjuster",
+  "claude_markets": {
+   "pass_yds": true,
+   "rush_yds": true,
+   "rec_yds": true,
+   "receptions": true,
+   "anytime_td": false
+  },
+  "claude_confirm": {
+   "pass_yds": [
+    -0.001,
+    -0.008,
+    0.0062
+   ],
+   "rush_yds": [
+    -0.0027,
+    -0.0083,
+    0.003
+   ],
+   "rec_yds": [
+    -0.001,
+    -0.0047,
+    0.0027
+   ],
+   "receptions": [
+    -0.0024,
+    -0.0056,
+    0.0007
+   ],
+   "anytime_td": [
+    0.0007,
+    -0.0018,
+    0.003
+   ]
+  },
+  "sim_confirm": {
+   "pass_yds": [
+    -0.002,
+    -0.0139,
+    0.0097
+   ],
+   "rush_yds": [
+    -0.0053,
+    -0.0134,
+    0.0027
+   ],
+   "rec_yds": [
+    -0.0054,
+    -0.0089,
+    -0.0018
+   ],
+   "receptions": [
+    -0.0015,
+    -0.0053,
+    0.0022
+   ],
+   "anytime_td": [
+    -0.0001,
+    -0.0029,
+    0.0033
+   ]
+  }
+ },
+ "main_lines": {
+  "anytime_td": {
+   "n": 1432,
+   "mean_p": 0.2938,
+   "actual_rate": 0.2961,
+   "logloss": 0.5502
+  },
+  "moneyline": {
+   "n": 178,
+   "mean_p": 0.5415,
+   "actual_rate": 0.5112,
+   "logloss": 0.6078
+  },
+  "pass_yds": {
+   "n": 346,
+   "mean_p": 0.5,
+   "actual_rate": 0.5,
+   "logloss": 0.6931
+  },
+  "rec_yds": {
+   "n": 1074,
+   "mean_p": 0.5,
+   "actual_rate": 0.5121,
+   "logloss": 0.6937
+  },
+  "receptions": {
+   "n": 1074,
+   "mean_p": 0.4941,
+   "actual_rate": 0.5102,
+   "logloss": 0.686
+  },
+  "rush_yds": {
+   "n": 715,
+   "mean_p": 0.4976,
+   "actual_rate": 0.4867,
+   "logloss": 0.6923
+  },
+  "spread": {
+   "n": 172,
+   "mean_p": 0.4875,
+   "actual_rate": 0.4419,
+   "logloss": 0.6909
+  },
+  "total": {
+   "n": 179,
+   "mean_p": 0.4858,
+   "actual_rate": 0.5307,
+   "logloss": 0.6965
+  }
+ },
+ "training": {
+  "plays": 707233,
+  "game_train": 3028,
+  "game_dist_fit": 1942,
+  "team_games": 6056,
+  "prop_train": {
+   "pass_yds": 6002,
+   "rush_yds": 20226,
+   "rec_yds": 57593,
+   "receptions": 57593,
+   "anytime_td": 64776
+  },
+  "test_games": 179
+ }
+}
