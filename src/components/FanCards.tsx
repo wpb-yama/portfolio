@@ -5,15 +5,20 @@ export type FanCard = { src: string; alt: string; caption?: string; position?: s
 // A hand of photo cards that spreads out from a stacked pile on page load, then lifts a card on hover
 // (or focuses it, by keyboard or tap) and shows its caption underneath. Pure CSS: each card's place in the fan comes from --i (its offset
 // from the middle card), so it works for any number of cards and needs no client JavaScript.
-export default function FanCards({ cards, className }: { cards: FanCard[]; className?: string }) {
+export default function FanCards({ cards, className, size = "md" }: { cards: FanCard[]; className?: string; size?: "md" | "sm" }) {
   const mid = (cards.length - 1) / 2;
   return (
-    <div className={`fan ${className ?? ""}`} role="list" aria-label="Photos">
+    <div className={`fan ${size === "sm" ? "fan-sm" : ""} ${className ?? ""}`} role="list" aria-label="Photos">
       <style>{`
         /* --step shrinks on mid-width screens so the five cards never run past the page edge */
         .fan { --card-w: 220px; --step: clamp(90px, calc((100vw - 48px - var(--card-w)) / 4.6), 165px); --rot: 9deg; --arc: 12px;
           position: relative; height: calc(var(--card-w) * 4 / 3 + 130px); display: flex; justify-content: center; }
         @media (max-width: 640px) { .fan { --card-w: 128px; --step: 50px; --rot: 8deg; --arc: 7px; height: calc(var(--card-w) * 4 / 3 + 96px); } }
+        /* Small fan, for use inside a text column */
+        .fan.fan-sm { --card-w: 150px; --step: 88px; --rot: 8deg; --arc: 8px; height: calc(var(--card-w) * 4 / 3 + 90px); }
+        @media (max-width: 640px) { .fan.fan-sm { --card-w: 96px; --step: 44px; --rot: 7deg; --arc: 5px; height: calc(var(--card-w) * 4 / 3 + 72px); } }
+        .fan-sm .fan-card { border-width: 4px; border-radius: 12px; }
+        .fan-sm .fan-slot:hover .fan-card, .fan-sm .fan-slot:focus .fan-card { transform: translateY(-10px) scale(1.04); }
 
         /* Final place in the fan; the opening animation starts every card from the same centred pile */
         .fan-slot { position: absolute; top: 12px; width: var(--card-w); aspect-ratio: 3 / 4; will-change: transform;
