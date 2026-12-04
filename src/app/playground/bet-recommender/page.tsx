@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 import metrics from "@/data/bet-recs/metrics.json";
 import demo from "@/data/bet-recs/demo.json";
+import loop from "@/data/bet-recs/loop.json";
+import exp from "@/data/bet-recs/experiments.json";
 import BetRecommenderDemo from "./Demo";
+import LoopChart from "./LoopChart";
 
 export const metadata: Metadata = {
   title: "Bet Recommender | Will Booth",
@@ -26,6 +29,33 @@ const bbExample = (b: BB, together: boolean) => ({
 const featureRows = Object.entries(metrics.feature_groups)
   .filter(([, v]) => v >= 0.02)
   .map(([k, v]) => [k, pct(v, 0)]);
+
+// Simulated live period (scripts/bet-recs/run_loop.py): boost 1 is the main run, boost 2 the stronger nudge.
+type CI = { mean: number; lo: number; hi: number };
+type Diff = { diff: number; lo: number; hi: number };
+type LoopRun = {
+  beta: number;
+  summary: Record<string, { all: { hit: CI; organic: CI }; drifted: { organic: CI }; coverage: number }>;
+  retrains: { arm: string; promoted: boolean }[];
+  vs_frozen: Record<string, { organic: Diff }>;
+};
+const runs = (loop as unknown as { runs: LoopRun[] }).runs;
+const run1 = runs.find((r) => r.beta === 1)!;
+const run2 = runs.find((r) => r.beta === 2)!;
+const promoted = (r: LoopRun, arm: string) => {
+  const rs = r.retrains.filter((x) => x.arm === arm);
+  return `${rs.filter((x) => x.promoted).length} of ${rs.length}`;
+};
+const pts = (d: Diff) => `${d.diff >= 0 ? "+" : ""}${(d.diff * 100).toFixed(1)} (${(d.lo * 100).toFixed(1)} to ${d.hi >= 0 ? "+" : ""}${(d.hi * 100).toFixed(1)})`;
+
+// Follow-up experiments (scripts/bet-recs/run_experiments.py, run_retrieval.py -> export_experiments.py).
+const ret = exp.retrieval;
+const ips = exp.ips.policies;
+const harm0 = exp.harm["0.0"];
+const harm5 = exp.harm["0.5"];
+const ciPct = (c: { mean: number; lo: number; hi: number }) => `${pct(c.mean)} (${pct(c.lo)} to ${pct(c.hi)})`;
+const ipsRow = (label: string, k: keyof typeof ips) => [label, pct(ips[k].truth.mean), ciPct(ips[k].ips_observed), ciPct(ips[k].naive_observed)];
+const slipsCut = 1 - harm5.guard.slips_per_day.mean / harm5.fair.slips_per_day.mean;
 
 // Rendered by the shared case-study layout; LabShell supplies the contents rail and Next up.
 const lab = {
@@ -118,6 +148,13 @@ const lab = {
           { title: "Variety has a price", text: `Keeping each player's sport mix lifts the sports per list from ${m.ranker.sports_in_list.toFixed(1)} to ${m.ranker_slip.sports_in_list.toFixed(1)}, and costs ${((m.ranker.hit_rate - m.ranker_slip.hit_rate) * 100).toFixed(1)} points of hit rate. I'd still ship it: a list of nothing but one sport gets stale.` },
           { title: "Some bets are unreachable", text: `Stage 1 surfaces ${pct(metrics.candidate_recall, 0)} of the events players go on to bet on. The rest fall outside all four sources, mostly one-off choices away from their usual patterns.` },
         ] },
+        { type: "h3", text: "Learning the candidates instead" },
+        { type: "p", text: `To reach more of those bets, I tried learning Stage 1: a two-tower model, the retrieval approach YouTube uses, which learns a vector for each player and each selection and shortlists by how well they match. At the same shortlist size of about ${Math.round(ret.rules.size)} selections, it finds ${pct(ret.two_tower.recall, 0)} of the events players go on to bet on, against ${pct(ret.rules.recall, 0)} for the four sources. Shortlisting from the true probabilities finds ${pct(ret.oracle.recall, 0)}.` },
+        { type: "table", columns: ["Stage 1", "Events found", "Hit rate after ranking", "NDCG@10"], rows: [
+          ["Four sources", pct(ret.rules.recall, 0), pct(ret.rules.hit), ret.rules.ndcg.toFixed(3)],
+          ["Two-tower model", pct(ret.two_tower.recall, 0), pct(ret.two_tower.hit), ret.two_tower.ndcg.toFixed(3)],
+        ] },
+        { type: "p", text: "Finding more candidates barely changed the final list. The extra events were mostly ones the ranker wouldn't have put in a top 10 anyway. With about 1,600 live selections, scoring all of them is cheap; two towers earn their keep at millions of items, where they're the only affordable way to shortlist." },
       ],
     },
     {
@@ -131,12 +168,70 @@ const lab = {
       ],
     },
     {
+      id: "after-launch",
+      eyebrow: "After launch",
+      heading: "Learning from its own results.",
+      blocks: [
+        { type: "p", text: "Everything above is one model, trained once and tested on days it never saw. A live engine also has to keep learning: from bets that came from its own picks, and from picks nobody took. There's no live data, so I simulated a launch." },
+        { type: "points", columns: true, cols: 3, items: [
+          { label: "Step 1", title: "Players react", text: "A pick a player is shown becomes more likely to be bet on, more so near the top of the list. How much more is an assumption, so I ran it at two strengths." },
+          { label: "Step 2", title: "Random groups", text: "From day 42, players are split like an A/B test: popular picks, a frozen model, weekly retraining, and weekly retraining with exploration. Every group starts on the same model." },
+          { label: "Step 3", title: "Two hit rates", text: "What the sportsbook sees, and the bets the player would have placed anyway. The second comes from replaying each bet with the same dice and no recommendations, which only a simulation can do." },
+        ] },
+        { type: "node", node: <LoopChart /> },
+        { type: "caption", text: "Weekly hit rate for seven weeks after launch, at the main strength. Switch measures to see how much the recommendations flatter themselves. Hover a week for the numbers." },
+        { type: "h3", text: "The model marks its own homework" },
+        { type: "p", text: "The obvious way to keep learning is to train a new model each week and swap it in if it scores better on recent bets. But recent bets were partly caused by the current model's own picks, so it gets credit for its own nudges." },
+        { type: "table", columns: ["New model checked against", "Promoted (main)", "Promoted (strong nudge)"], rows: [
+          ["The group's own recent bets", promoted(run1, "retrain"), promoted(run2, "retrain")],
+          ["The popular-picks group's bets", promoted(run1, "fair"), promoted(run2, "fair")],
+        ] },
+        { type: "p", text: "Checked against its own logs, the challenger almost never wins, and the stronger the nudge, the bigger its loss. Checked against the popular-picks group, whose bets no model influenced, it wins about half the time, which is what an honest comparison looks like. YouTube's recommender papers make the same point: logged feedback only reflects what the system chose to show." },
+        { type: "h3", text: "Scoring a model without shipping it" },
+        { type: "p", text: `Even the fair check needs a model to be live before it can be judged. The standard fix is to show a small group random lists, where the chance of each pick appearing is known, and reweight their bets so any model can be scored on them: inverse propensity scoring. I ran a second launch with ${pct(exp.ips.random_share, 0)} of players on random lists and scored four models on their bets, and on the frozen group's logs for comparison.` },
+        { type: "table", columns: ["Model", "True hit rate", "Random group, reweighted", "Frozen group's logs"], rows: [
+          ipsRow("Popular picks", "popular"),
+          ipsRow("Preference rules", "rules"),
+          ipsRow("Frozen ranker", "frozen"),
+          ipsRow("Retrained, fair check", "fair"),
+        ] },
+        { type: "caption", text: "Hit rate on bets the sportsbook can see, with 95% ranges. True hit rate counts only bets the player would have placed with no list." },
+        { type: "p", text: "Both methods put the models in the right order, and both overstate every one of them by one to two points: even a random list nudges players towards what it shows. Random lists fix which bets get logged, not the nudge. Reweighting only the bets players would have placed anyway lands within 0.2 points of the truth, but only a simulation can count those. The frozen group's logs look more precise, but their range misses the true value just the same." },
+        { type: "h3", text: "Retraining didn't move the needle" },
+        { type: "table", columns: ["Group", "Change against frozen, in points (95% range)"], rows: [
+          ["Retrained, checked on its own bets", pts(run1.vs_frozen.retrain.organic)],
+          ["Retrained, fair check", pts(run1.vs_frozen.fair.organic)],
+          ["Retrained, fair check + exploration", pts(run1.vs_frozen.explore.organic)],
+        ] },
+        { type: "caption", text: "Bets players would have placed anyway, each group measured against its own first week, when every group ran the launch model. That removes the gap that comes from which players landed in which group." },
+        { type: "p", text: "None of these is distinguishable from zero. Player profiles refresh every day, so even a frozen model reads current tastes. What the model learned is how much to trust each signal, and in this world that doesn't change. Retraining earns its keep when the rules do: a new season, a new market, a redesigned app. The simulation has none of those." },
+        { type: "h3", text: "What it did show" },
+        { type: "points", items: [
+          { title: "Recommendations flatter themselves", text: `With the stronger nudge, the frozen model's hit rate looks like ${pct(run2.summary.frozen.all.hit.mean)}, but only ${pct(run2.summary.frozen.all.organic.mean)} are bets the player would have placed anyway. A real sportsbook only sees the first number.` },
+          { title: "Exploration is cheap", text: `Giving two of ten slots to random candidates shows ${pct(run1.summary.explore.coverage, 0)} of available events instead of ${pct(run1.summary.frozen.coverage, 0)}, with no measurable loss in hit rate.` },
+          { title: "Changing tastes are the weak spot", text: `For players whose tastes shift after launch, the frozen model hits ${pct(run1.summary.frozen.drifted.organic.mean)}, against ${pct(run1.summary.frozen.all.organic.mean)} overall. The retrained groups do slightly better, but the ranges overlap.` },
+        ] },
+        { type: "h3", text: "A harm limit" },
+        { type: "p", text: "Personalised picks are marketing, and UK Gambling Commission guidance already requires operators to stop targeted marketing to customers showing strong signs of harm. So I added harm to the simulation. A hidden 10% of players develop a problem after launch: they bet more often, stake more and bet later at night. Another 10% look risky but aren't: high rollers, night owls and weekend spikers. A detector that reads only the betting log flags players whose betting escalates, and one group shows flagged players no picks at all." },
+        { type: "p", text: "Whether picks make at-risk players bet more, not just differently, is something only real data could show, so I ran it both ways." },
+        { type: "table", columns: ["", "Picks change what people bet on", "Picks also make at-risk players bet more"], rows: [
+          ["Flags that were really at risk", pct(harm0.detector.precision, 0), pct(harm5.detector.precision, 0)],
+          ["At-risk players caught", pct(harm0.detector.recall, 0), pct(harm5.detector.recall, 0)],
+          ["Median days to flag", String(harm0.detector.median_days_to_flag), String(harm5.detector.median_days_to_flag)],
+          ["At-risk slips per day, no limit", harm0.fair.slips_per_day.mean.toFixed(2), harm5.fair.slips_per_day.mean.toFixed(2)],
+          ["At-risk slips per day, with the limit", harm0.guard.slips_per_day.mean.toFixed(2), harm5.guard.slips_per_day.mean.toFixed(2)],
+          ["Everyone else's hit rate, no limit / limit", `${pct(harm0.fair.organic_not_at_risk.mean)} / ${pct(harm0.guard.organic_not_at_risk.mean)}`, `${pct(harm5.fair.organic_not_at_risk.mean)} / ${pct(harm5.guard.organic_not_at_risk.mean)}`],
+        ] },
+        { type: "p", text: `If picks only change what people bet on, switching them off for flagged players changes nothing measurable. If they also make at-risk players bet more, the limit cuts those players' slips by about ${pct(slipsCut, 0)}, at no cost to anyone else's hit rate. The detector is the weak link. It catches only about 3 in 10 at-risk players, and about two weeks after their betting turns. Its false flags are mostly ordinary players having a busy fortnight, not the lookalikes.` },
+      ],
+    },
+    {
       id: "verdict",
       eyebrow: "Verdict",
       heading: "The ranker earns its place.",
       blocks: [
         { type: "p", text: "Simple preference scores already beat popular picks comfortably, and they're easy to explain. A learned ranker on top of the same signals closes most of the remaining gap, and its feature contributions still give a readable reason for every pick." },
-        { type: "p", text: "With real data, the next steps would be an A/B test against a holdout group, in-play recommendations that update as the match changes, and better handling for new players, who have the most room to improve." },
+        { type: "p", text: "With real data, the next steps would be running that holdout for real, with new models checked against holdout bets rather than their own, in-play recommendations that update as the match changes, using what the player is doing right now, such as the sport they've just opened, and better handling for new players, who have the most room to improve." },
       ],
     },
   ],

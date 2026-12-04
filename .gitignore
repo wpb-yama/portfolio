@@ -55,3 +55,7 @@ __pycache__/
 /.agents/
 /skills-lock.json
 /video-src/
+
+# nfl-pricing pipeline
+/scripts/nfl-pricing/.venv/
+/scripts/nfl-pricing/data/

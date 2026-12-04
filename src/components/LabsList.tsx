@@ -1,7 +1,7 @@
 import FrameLines, { FrameRule } from "@/components/FrameLines";
 import Link from "next/link";
 import ProjectCardTransition from "@/components/ProjectCardTransition";
-import { labItems } from "@/data/labs";
+import { listedLabs as labItems } from "@/data/labs";
 
 const projects = labItems.map((l) => ({ slug: l.slug, title: l.title, image: l.image, video: (l as { video?: string }).video, date: l.date, summary: l.description, tag: l.tag }));
 

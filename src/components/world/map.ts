@@ -3,7 +3,7 @@
 // project or Playground lab automatically gets a place in town.
 
 import projects from "@/data/projects";
-import { labItems } from "@/data/labs";
+import { listedLabs as labItems } from "@/data/labs";
 import { makeCanvas, rect, rng, shade } from "./pixels";
 import * as S from "./sprites";
 

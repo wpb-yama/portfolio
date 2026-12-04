@@ -1,11 +1,11 @@
 import projects from "@/data/projects";
-import { labItems } from "@/data/labs";
+import { listedLabs as labItems } from "@/data/labs";
 import { visibleArticles, parseArticleDate } from "@/components/ArticleList";
 import type { BodyBlock } from "@/data/articles";
 import { abs } from "@/lib/site";
 
 // Every public page, built from the same data the site renders, so sitemap.xml and llms.txt stay
-// in step with it. Hidden articles and unlisted playground pages (not in data/labs.ts) are left out.
+// in step with it. Hidden articles and unlisted playground pages (not in data/labs.ts, or marked hidden there) are left out.
 
 export type IndexEntry = { title: string; url: string; description: string; date?: Date };
 
