@@ -640,18 +640,21 @@ function Block({ b, numbered = true }) {
   return null;
 }
 
+// Opt-in per block: `numeric: true` right-aligns every column after the first, with tabular figures;
+// `strong: <row index>` bolds and tints one row (e.g. the shipped result).
 function Table({ b }) {
+  const right = (ci) => b.numeric && ci > 0;
   return (
     <div style={{ ...card, padding: '8px 24px', overflowX: 'auto', marginTop: 24 }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, lineHeight: 1.6, color: 'var(--ink-soft)' }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, lineHeight: 1.6, color: 'var(--ink-soft)', fontVariantNumeric: b.numeric ? 'tabular-nums' : undefined }}>
         <thead>
-          <tr>{b.columns.map((c) => <th key={c} style={{ ...label, textAlign: 'left', padding: '14px 16px 10px 0', fontWeight: 400, borderBottom: '1px solid var(--line)' }}>{c}</th>)}</tr>
+          <tr>{b.columns.map((c, ci) => <th key={c} style={{ ...label, textAlign: right(ci) ? 'right' : 'left', padding: right(ci) ? '14px 0 10px 16px' : '14px 16px 10px 0', fontWeight: 400, borderBottom: '1px solid var(--line)' }}>{c}</th>)}</tr>
         </thead>
         <tbody>
           {b.rows.map((r, ri) => (
-            <tr key={ri}>
+            <tr key={ri} style={ri === b.strong ? { background: 'color-mix(in srgb, var(--accent) 7%, transparent)' } : undefined}>
               {r.map((cell, ci) => (
-                <td key={ci} style={{ padding: '14px 16px 14px 0', verticalAlign: 'top', borderBottom: ri < b.rows.length - 1 ? '1px solid var(--line)' : 0, color: ci === 0 ? 'var(--ink)' : undefined, fontWeight: ci === 0 ? 500 : 400 }}>{cell}</td>
+                <td key={ci} style={{ padding: right(ci) ? '14px 0 14px 16px' : '14px 16px 14px 0', textAlign: right(ci) ? 'right' : undefined, whiteSpace: right(ci) ? 'nowrap' : undefined, verticalAlign: 'top', borderBottom: ri < b.rows.length - 1 ? '1px solid var(--line)' : 0, color: ci === 0 || ri === b.strong ? 'var(--ink)' : undefined, fontWeight: ci === 0 || ri === b.strong ? 500 : 400 }}>{cell}</td>
               ))}
             </tr>
           ))}
@@ -678,6 +681,8 @@ export default function CaseStudyLayout({ project, embedded = false }) {
     if (headCard && (!embedded || lab)) rememberProject(cardKey);
   }, [headCard, embedded, lab, cardKey]);
   // Playground write-ups (embedded) have no wide hero or launch banner: the header card is enough
+  // Playground write-ups have no wide hero, so a launch link moves up under the title instead.
+  const headerLink = project.headerLink ?? (embedded && project.launch ? { href: project.launch.href, label: project.launch.label } : null);
   const showHero = !embedded && Boolean((project.heroCover ?? cardImage) && (project.heroCover || project.launch || !headCard));
   const next = project.nextProject && projects.find((p) => p.slug === project.nextProject.slug);
   // Lead with the strongest two results (their order in the data decides)
@@ -762,10 +767,10 @@ export default function CaseStudyLayout({ project, embedded = false }) {
               {project.heroTitle ?? project.title}
             </h1>
             {/* headerLink: { href, label }: a button under the title that opens the thing itself in a new tab */}
-            {project.headerLink && (
-              <a href={project.headerLink.href} target="_blank" rel="noopener noreferrer" className="cs-head-link" aria-label={`${project.headerLink.label} (opens in a new tab)`}
+            {headerLink && (
+              <a href={headerLink.href} target="_blank" rel="noopener noreferrer" className="cs-head-link" aria-label={`${headerLink.label} (opens in a new tab)`}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, margin: '24px 0 0', padding: '10px 18px', borderRadius: 999, background: 'var(--accent)', color: '#fff', fontSize: 15, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                {project.headerLink.label} <Arrow dir="up-right" />
+                {headerLink.label} <Arrow dir="up-right" />
               </a>
             )}
           </div>
@@ -821,7 +826,15 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           </p>
         )}
 
-        {/* Summary + meta + stats in one hairline-split panel (matches the facts strip and problem cards) */}
+        {/* With nothing to sit beside it (no stats, meta or note), the summary is plain text in the
+            reading column, styled like a section opener, rather than a lone box */}
+        {!stats.length && !meta.length && !project.statsNote ? (
+          <Reveal style={{ ...READ, marginTop: 56 }}>
+            <p style={{ ...label, fontSize: 14, color: 'var(--accent)', margin: '0 0 14px' }}>Summary</p>
+            <p style={{ fontSize: 19, lineHeight: 1.55, color: 'var(--ink)', margin: 0 }}>{project.heroDescription ?? project.description}</p>
+          </Reveal>
+        ) : (
+        /* Summary + meta + stats in one hairline-split panel (matches the facts strip and problem cards) */
         <Reveal style={{ marginTop: 24 }}>
           <div className="cs-stats" style={{ display: 'grid', gridTemplateColumns: `repeat(${stats.length || 1}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden' }}>
             <div style={{ gridColumn: '1 / -1', background: 'var(--paper)', padding: '26px 30px 28px' }}>
@@ -849,6 +862,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
             )}
           </div>
         </Reveal>
+        )}
 
         {/* Sections: eyebrow + statement heading, then one reading column; visuals break out wide */}
         <div style={{ maxWidth: 840, margin: '0 auto' }}>

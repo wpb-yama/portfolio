@@ -21,7 +21,7 @@ const lab = {
   season: "April 2026",
   heroCover: "/images/labs/chicken-road.png",
   launch: {
-    href: "/lab/chicken-road/app/",
+    href: "/lab/chicken-road/app/index.html",
     label: "Play Chicken Road",
     note: "Free · opens in a new tab",
     alt: "Chicken Road artwork",

@@ -37,7 +37,7 @@ export default function LabsList() {
               </ProjectCardTransition>
               <div style={{ padding: "14px 0 0", display: "flex", flexDirection: "column", flex: 1 }}>
                 <h3 className="gp-h3" style={{ margin: "0 0 6px" }}>{p.title}</h3>
-                <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-1 lab-sub">
+                <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.5, margin: 0 }} className="line-clamp-2 lab-sub">
                   {p.summary}
                 </p>
               </div>
