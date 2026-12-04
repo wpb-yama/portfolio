@@ -21,52 +21,51 @@ const MARKET: Record<string, string> = {
   receptions: "Receptions", anytime_td: "Anytime TD",
 };
 const ORDER = ["pass_yds", "rush_yds", "rec_yds", "receptions", "anytime_td"];
-const SOURCE: Record<string, string> = { "ml+sim+claude": "ML + sim + Claude", "ml+sim": "ML + sim", ml: "ML" };
+const SOURCE: Record<string, string> = { "ml+sim+claude": "ML + sim + Claude", "ml+sim": "ML + sim", ml: "ML only" };
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
-const odds = (v: number) => (1 / v).toFixed(2);
-const signed = (v: number) => (v > 0 ? `+${v}` : `${v}`);
+const signed = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${Math.abs(v)}` : "0");
+const kickoff = (utc: string) =>
+  new Date(utc.replace(" ", "T") + "Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 
-function Panel({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
-  return (
-    <section style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "14px 16px", background: "var(--paper, transparent)" }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 10 }}>
-        <h4 style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", margin: 0 }}>{title}</h4>
-        {note && <span style={{ fontSize: 12, color: "var(--ink-mute)", marginLeft: "auto" }}>{note}</span>}
-      </div>
-      {children}
-    </section>
-  );
-}
+const panel: React.CSSProperties = { border: "1px solid var(--line)", borderRadius: 14, padding: "16px 18px", background: "var(--paper)", minWidth: 0 };
+const head: React.CSSProperties = { display: "flex", alignItems: "baseline", gap: 8, margin: "0 0 12px" };
+const h4: React.CSSProperties = { fontSize: 14, fontWeight: 600, color: "var(--ink)", margin: 0 };
+const note: React.CSSProperties = { fontSize: 12, color: "var(--ink-mute)", marginLeft: "auto", whiteSpace: "nowrap" };
 
-function Result({ won, show }: { won: boolean | null; show: boolean }) {
+// ✓ / ✗ once results are shown; an empty cell keeps the columns aligned otherwise.
+function Mark({ won, show }: { won: boolean | null; show: boolean }) {
   if (!show || won === null) return <span />;
   return (
-    <span style={{ fontFamily: mono, fontSize: 11, color: won ? "var(--accent)" : "var(--ink-mute)", textAlign: "right" }}>
-      {won ? "won" : "lost"}
+    <span aria-label={won ? "won" : "lost"} style={{ fontSize: 12, textAlign: "right", color: won ? "var(--accent)" : "var(--ink-mute)" }}>
+      {won ? "✓" : "✗"}
     </span>
   );
 }
 
-function Ladder({ rungs, label, prob, won, show }: {
-  rungs: Rung[]; label: (r: Rung) => string; prob: (r: Rung) => number; won: (r: Rung) => boolean | null; show: boolean;
+function Ladder({ title, sub, rungs, label, prob, won, show }: {
+  title: string; sub: string; rungs: Rung[]; label: (r: Rung) => string; prob: (r: Rung) => number;
+  won: (r: Rung) => boolean; show: boolean;
 }) {
   return (
-    <div style={{ display: "grid", gap: 4 }}>
-      {rungs.map((r) => (
-        <div key={r.line} style={{
-          display: "grid", gridTemplateColumns: "minmax(0,1fr) 120px 56px 40px", alignItems: "center", gap: 8,
-          fontSize: 13, padding: "3px 6px", borderRadius: 6,
-          background: r.is_main ? "color-mix(in srgb, var(--accent) 10%, transparent)" : undefined,
-        }}>
-          <span style={{ color: "var(--ink)" }}>{label(r)}{r.is_main && <span style={{ color: "var(--ink-mute)", fontSize: 11 }}> · main</span>}</span>
-          <span style={{ height: 6, borderRadius: 4, background: "var(--line)", overflow: "hidden" }}>
-            <span style={{ display: "block", height: "100%", width: `${prob(r) * 100}%`, background: "var(--accent)" }} />
-          </span>
-          <span style={{ fontFamily: mono, color: "var(--ink-soft)", textAlign: "right" }}>{pct(prob(r))}</span>
-          <Result won={won(r)} show={show} />
-        </div>
-      ))}
-    </div>
+    <section style={panel}>
+      <div style={head}><h4 style={h4}>{title}</h4><span style={note}>{sub}</span></div>
+      <div style={{ display: "grid", gap: 2 }}>
+        {rungs.map((r) => (
+          <div key={r.line} style={{
+            display: "grid", gridTemplateColumns: "76px minmax(0,1fr) 50px 14px", alignItems: "center", gap: 10,
+            fontSize: 13, padding: "5px 8px", borderRadius: 8,
+            background: r.is_main ? "color-mix(in srgb, var(--accent) 10%, transparent)" : undefined,
+          }}>
+            <span style={{ fontFamily: mono, whiteSpace: "nowrap", color: "var(--ink)", fontWeight: r.is_main ? 600 : 400 }}>{label(r)}</span>
+            <span style={{ height: 6, borderRadius: 4, background: "var(--line)", overflow: "hidden" }}>
+              <span style={{ display: "block", height: "100%", width: `${prob(r) * 100}%`, background: "var(--accent)", opacity: r.is_main ? 1 : 0.55 }} />
+            </span>
+            <span style={{ fontFamily: mono, textAlign: "right", color: r.is_main ? "var(--ink)" : "var(--ink-soft)" }}>{pct(prob(r))}</span>
+            <Mark won={won(r)} show={show} />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -76,18 +75,24 @@ export default function PriceList() {
   const g = DATA.games[gi];
   const margin = g.home_score - g.away_score;
   const totalPts = g.home_score + g.away_score;
-  // half-point lines only: whole numbers also carry a push, which the ladder would hide
-  const spread = g.spread.filter((r) => !Number.isInteger(r.line));
-  const total = g.total.filter((r) => !Number.isInteger(r.line));
-  const props = [...g.props].sort((a, b) => ORDER.indexOf(a.market) - ORDER.indexOf(b.market));
+  // Half-point lines only (whole numbers carry a push), kept to three either side of the market's line.
+  const near = (rs: Rung[]) => {
+    const half = rs.filter((r) => !Number.isInteger(r.line));
+    const m = Math.max(0, half.findIndex((r) => r.is_main));
+    return half.slice(Math.max(0, m - 3), m + 4);
+  };
+  const ml = g.moneyline;
+  const winner = margin > 0 ? "home" : margin < 0 ? "away" : "tie";
+  const groups = ORDER.map((m) => ({ market: m, props: g.props.filter((p) => p.market === m) })).filter((x) => x.props.length);
 
   return (
-    <div style={{ display: "grid", gap: 14 }}>
+    <div style={{ display: "grid", gap: 16 }}>
+      {/* Game picker */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }} role="tablist" aria-label={`Week ${DATA.week} games`}>
         {DATA.games.map((x, i) => (
           <button key={x.game_id} type="button" role="tab" aria-selected={i === gi} onClick={() => setGi(i)}
             style={{
-              fontFamily: mono, fontSize: 12, padding: "5px 9px", borderRadius: 999, cursor: "pointer",
+              fontFamily: mono, fontSize: 12, padding: "5px 10px", borderRadius: 999, cursor: "pointer",
               border: `1px solid ${i === gi ? "var(--accent)" : "var(--line)"}`,
               background: i === gi ? "var(--accent)" : "transparent", color: i === gi ? "#fff" : "var(--ink-soft)",
             }}>
@@ -96,81 +101,97 @@ export default function PriceList() {
         ))}
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: 12 }}>
-        <span style={{ fontSize: 15, color: "var(--ink)", fontWeight: 500 }}>
-          {g.away} @ {g.home}
-          <span style={{ color: "var(--ink-mute)", fontWeight: 400 }}>
-            {" "}· market line {g.home} {signed(-g.market_spread)}, total {g.market_total}
-          </span>
-        </span>
-        <label style={{ marginLeft: "auto", fontSize: 13, color: "var(--ink-soft)", display: "flex", gap: 6, alignItems: "center", cursor: "pointer" }}>
-          <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
-          Show what happened{show && <span style={{ fontFamily: mono, color: "var(--ink)" }}> {g.away} {g.away_score}, {g.home} {g.home_score}</span>}
-        </label>
+      {/* Game header: matchup, the market's lines, and the result toggle */}
+      <div style={{ ...panel, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 24px" }}>
+        <div>
+          <p style={{ fontSize: 20, fontWeight: 600, color: "var(--ink)", margin: 0, letterSpacing: "-0.01em" }}>
+            {g.away} <span style={{ color: "var(--ink-mute)", fontWeight: 400 }}>at</span> {g.home}
+          </p>
+          <p style={{ fontSize: 12, color: "var(--ink-mute)", margin: "2px 0 0" }}>
+            Week {DATA.week} · {kickoff(g.kickoff_utc)} · market line {g.home} {signed(-g.market_spread)}, total {g.market_total}
+          </p>
+        </div>
+        <button type="button" aria-pressed={show} onClick={() => setShow((s) => !s)}
+          style={{
+            marginLeft: "auto", fontSize: 13, padding: "8px 14px", borderRadius: 999, cursor: "pointer",
+            border: `1px solid ${show ? "var(--accent)" : "var(--line)"}`, background: show ? "color-mix(in srgb, var(--accent) 10%, transparent)" : "transparent",
+            color: "var(--ink)", whiteSpace: "nowrap",
+          }}>
+          {show
+            ? <>Final: <span style={{ fontFamily: mono }}>{g.away} {g.away_score} – {g.home_score} {g.home}</span></>
+            : "Show what happened"}
+        </button>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 12 }}>
-        <Panel title="Moneyline" note="probability · fair odds">
-          {(["home", "away", "tie"] as const).map((k) => {
-            const won = k === "home" ? margin > 0 : k === "away" ? margin < 0 : margin === 0;
+      {/* Moneyline: one split bar, away on the left, home on the right */}
+      <section style={panel}>
+        <div style={head}><h4 style={h4}>Moneyline</h4><span style={note}>chance of winning</span></div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, margin: "0 0 8px" }}>
+          <span style={{ color: "var(--ink)" }}>
+            {g.away} <span style={{ fontFamily: mono }}>{pct(ml.away)}</span>
+            {show && winner === "away" && <span style={{ color: "var(--accent)" }}> ✓</span>}
+          </span>
+          <span style={{ color: "var(--ink-mute)", fontSize: 12 }}>tie {pct(ml.tie)}</span>
+          <span style={{ color: "var(--ink)" }}>
+            {show && winner === "home" && <span style={{ color: "var(--accent)" }}>✓ </span>}
+            <span style={{ fontFamily: mono }}>{pct(ml.home)}</span> {g.home}
+          </span>
+        </div>
+        <div style={{ display: "flex", height: 10, borderRadius: 6, overflow: "hidden", background: "var(--line)" }}>
+          <span style={{ width: `${ml.away * 100}%`, background: "var(--ink-mute)" }} />
+          <span style={{ width: `${ml.tie * 100}%` }} />
+          <span style={{ width: `${ml.home * 100}%`, background: "var(--accent)" }} />
+        </div>
+      </section>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+        <Ladder title="Spread" sub={`chance ${g.home} covers`} rungs={near(g.spread)} show={show}
+          label={(r) => `${g.home} ${signed(r.line)}`} prob={(r) => r.home!} won={(r) => margin + r.line > 0} />
+        <Ladder title="Total points" sub="chance of the over" rungs={near(g.total)} show={show}
+          label={(r) => `Over ${r.line}`} prob={(r) => r.over!} won={(r) => totalPts > r.line} />
+      </div>
+
+      {/* Player props, one card per market */}
+      <div>
+        <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", margin: "8px 0 4px" }}>Player props</p>
+        <p style={{ fontSize: 13, color: "var(--ink-mute)", margin: "0 0 12px" }}>
+          Each line is set where the over is closest to even money, so the line itself is the prediction.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
+          {groups.map(({ market, props }) => {
+            const td = market === "anytime_td";
             return (
-              <div key={k} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 56px 48px 40px", gap: 8, fontSize: 13, padding: "3px 0" }}>
-                <span style={{ color: "var(--ink)" }}>{k === "tie" ? "Tie" : g[k]}</span>
-                <span style={{ fontFamily: mono, color: "var(--ink-soft)", textAlign: "right" }}>{pct(g.moneyline[k])}</span>
-                <span style={{ fontFamily: mono, color: "var(--ink-mute)", textAlign: "right" }}>{odds(g.moneyline[k])}</span>
-                <Result won={won} show={show} />
-              </div>
+              <section key={market} style={panel}>
+                <div style={head}><h4 style={h4}>{MARKET[market]}</h4><span style={note}>{SOURCE[props[0].source] ?? props[0].source}</span></div>
+                <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 62px 62px" + (show ? " 54px" : ""), fontSize: 13 }}>
+                  <span style={{ fontSize: 11, color: "var(--ink-mute)" }}>Player</span>
+                  <span style={{ fontSize: 11, color: "var(--ink-mute)", textAlign: "right" }}>{td ? "" : "Line"}</span>
+                  <span style={{ fontSize: 11, color: "var(--ink-mute)", textAlign: "right" }}>{td ? "Scores" : "Over"}</span>
+                  {show && <span style={{ fontSize: 11, color: "var(--ink-mute)", textAlign: "right" }}>Actual</span>}
+                  {props.map((p) => {
+                    const won = p.actual === null ? null : td ? p.actual >= 1 : p.actual > p.line;
+                    const cell: React.CSSProperties = { padding: "6px 0", borderTop: "1px solid var(--line)", opacity: p.listable ? 1 : 0.45 };
+                    return (
+                      <div key={p.player} style={{ display: "contents" }}>
+                        <span style={{ ...cell, color: "var(--ink)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          {p.player} <span style={{ color: "var(--ink-mute)", fontSize: 11 }}>{p.team}</span>
+                        </span>
+                        <span style={{ ...cell, fontFamily: mono, textAlign: "right", color: "var(--ink)", fontWeight: 600 }}>{td ? "" : p.line}</span>
+                        <span style={{ ...cell, fontFamily: mono, textAlign: "right", color: "var(--ink-soft)" }}>{pct(p.p)}</span>
+                        {show && (
+                          <span style={{ ...cell, fontFamily: mono, textAlign: "right", color: won ? "var(--accent)" : "var(--ink-mute)" }}>
+                            {p.actual === null ? "—" : td ? (p.actual >= 1 ? "yes" : "no") : p.actual}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             );
           })}
-        </Panel>
-        <Panel title="Spread" note={`P(${g.home} covers)`}>
-          <Ladder rungs={spread} show={show} label={(r) => `${g.home} ${signed(r.line)}`} prob={(r) => r.home!}
-            won={(r) => margin + r.line > 0} />
-        </Panel>
-        <Panel title="Total points" note="P(over)">
-          <Ladder rungs={total} show={show} label={(r) => `Over ${r.line}`} prob={(r) => r.over!}
-            won={(r) => totalPts > r.line} />
-        </Panel>
-      </div>
-
-      <Panel title="Player props" note="main line · final price vs ML model alone">
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ color: "var(--ink-mute)", fontSize: 12, textAlign: "left" }}>
-                <th style={{ fontWeight: 400, padding: "4px 6px" }}>Player</th>
-                <th style={{ fontWeight: 400, padding: "4px 6px" }}>Market</th>
-                <th style={{ fontWeight: 400, padding: "4px 6px", textAlign: "right" }}>Line</th>
-                <th style={{ fontWeight: 400, padding: "4px 6px", textAlign: "right" }}>P(over)</th>
-                <th style={{ fontWeight: 400, padding: "4px 6px", textAlign: "right" }}>ML alone</th>
-                <th style={{ fontWeight: 400, padding: "4px 6px" }}>Source</th>
-                {show && <th style={{ fontWeight: 400, padding: "4px 6px", textAlign: "right" }}>Actual</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {props.map((p) => {
-                const td = p.market === "anytime_td";
-                const won = p.actual === null ? null : td ? p.actual >= 1 : p.actual > p.line;
-                return (
-                  <tr key={`${p.market}-${p.player}`} style={{ borderTop: "1px solid var(--line)", opacity: p.listable ? 1 : 0.55 }}>
-                    <td style={{ padding: "5px 6px", color: "var(--ink)" }}>{p.player} <span style={{ color: "var(--ink-mute)", fontSize: 11 }}>{p.team}</span></td>
-                    <td style={{ padding: "5px 6px", color: "var(--ink-soft)" }}>{MARKET[p.market]}</td>
-                    <td style={{ padding: "5px 6px", fontFamily: mono, textAlign: "right", color: "var(--ink-soft)" }}>{td ? "—" : p.line}</td>
-                    <td style={{ padding: "5px 6px", fontFamily: mono, textAlign: "right", color: "var(--ink)" }}>{pct(p.p)}</td>
-                    <td style={{ padding: "5px 6px", fontFamily: mono, textAlign: "right", color: "var(--ink-mute)" }}>{pct(p.p_model)}</td>
-                    <td style={{ padding: "5px 6px", color: "var(--ink-mute)", fontSize: 12 }}>{SOURCE[p.source] ?? p.source}</td>
-                    {show && (
-                      <td style={{ padding: "5px 6px", fontFamily: mono, textAlign: "right", color: won ? "var(--accent)" : "var(--ink-mute)" }}>
-                        {p.actual === null ? "—" : td ? (p.actual >= 1 ? "scored" : "no") : p.actual}
-                      </td>
-                    )}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
         </div>
-      </Panel>
+      </div>
     </div>
   );
 }

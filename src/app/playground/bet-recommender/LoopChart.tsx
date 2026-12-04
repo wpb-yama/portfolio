@@ -80,7 +80,7 @@ export default function LoopChart() {
               </g>
             ))}
             {series[0].values.map((_, i) => (
-              <text key={i} x={x(i)} y={H - 10} textAnchor="middle" fontSize={11} fill="var(--ink-mute)">Week {i + 1}</text>
+              <text key={i} x={x(i)} y={H - 10} textAnchor={i === series[0].values.length - 1 ? "end" : "middle"} fontSize={11} fill="var(--ink-mute)">Week {i + 1}</text>
             ))}
             {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={H - PAD.b} stroke="var(--ink-mute)" strokeWidth={1} />}
             {series.map((s) => (
