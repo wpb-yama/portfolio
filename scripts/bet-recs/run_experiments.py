@@ -3,6 +3,7 @@
     .venv/Scripts/python.exe run_experiments.py ips
     .venv/Scripts/python.exe run_experiments.py harm --gamma 0.5     # gamma: extra slips for at-risk players
     .venv/Scripts/python.exe run_experiments.py session              #        shown a personalised list
+    .venv/Scripts/python.exe run_experiments.py session --mood uniform   # mood sport drawn uniformly, not from tastes
     .venv/Scripts/python.exe run_experiments.py ips --quick          # 10 days, for testing
 
 Leaves loop.json, metrics.json, demo.json and the shipped ranker untouched.
@@ -131,16 +132,19 @@ def main():
     name = sys.argv[1]
     quick = "--quick" in sys.argv
     gamma = float(sys.argv[sys.argv.index("--gamma") + 1]) if "--gamma" in sys.argv else 0.0
+    mood_dist = sys.argv[sys.argv.index("--mood") + 1] if "--mood" in sys.argv else "own"   # own | uniform
     world, legs = pickle.loads((DATA / "world.pkl").read_bytes())
     w_cf = pickle.load(open(DATA / "tuning.pkl", "rb"))["best_w"]
     last = LAUNCH + 16 if quick else HIST_DAYS
-    out = run(world, legs, Engine, w_cf, name, log=log, vol_gamma=gamma, last_day=last)
+    out = run(world, legs, Engine, w_cf, name, log=log, vol_gamma=gamma, last_day=last,
+              mood_dist=mood_dist)
     tag = f"{name}_g{gamma}" if name == "harm" else name
+    tag += "_uniform" if name == "session" and mood_dist == "uniform" else ""
     tag += "_quick" if quick else ""
     pickle.dump(out, open(DATA / f"exp_{tag}.pkl", "wb"))
     res = {"ips": lambda: analyse_ips(out), "harm": lambda: analyse_harm(out, last),
            "session": lambda: analyse_session(out)}[name]()
-    res.update(experiment=name, gamma=gamma, launch_day=LAUNCH, last_day=last - 1,
+    res.update(experiment=name, gamma=gamma, mood=mood_dist, launch_day=LAUNCH, last_day=last - 1,
                retrains=out["retrains"].to_dict(orient="records"))
     (DATA / f"exp_{tag}.json").write_text(json.dumps(res, indent=1, default=float))
     log("wrote", DATA / f"exp_{tag}.json")

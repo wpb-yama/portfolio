@@ -173,7 +173,8 @@ def top_events(S, ev, sp):
 
 
 # ---------------------------------------------------------------- the run
-def run(world, legs, eng_cls, w_cf, name, beta=1.0, seed=21, log=print, vol_gamma=0.0, last_day=HIST_DAYS):
+def run(world, legs, eng_cls, w_cf, name, beta=1.0, seed=21, log=print, vol_gamma=0.0, last_day=HIST_DAYS,
+        mood_dist="own"):
     cfg = CONFIGS[name]
     cat, df = world.cat, world.pl.df
     eng = eng_cls(cat.items, cat.events, len(cat.teams), df, legs[legs.t < LAUNCH * 24].copy())
@@ -183,7 +184,7 @@ def run(world, legs, eng_cls, w_cf, name, beta=1.0, seed=21, log=print, vol_gamm
     arm_players = {a: np.where(arm_of == i)[0] for i, a in enumerate(arms)}
     rng_sim, rng_act, rng_rand = (np.random.default_rng(seed + k) for k in range(3))
     harm = harm_state(df, np.random.default_rng(seed + 9), cfg["harm"]) if "harm" in cfg else None
-    mood_cfg = cfg.get("mood")
+    mood_cfg = dict(cfg["mood"], dist=mood_dist) if "mood" in cfg else None
     sport_share = world.pl.sport                                   # [2, P, S] hidden tastes (simulator side)
 
     # one launch model for every ranker group
@@ -225,7 +226,9 @@ def run(world, legs, eng_cls, w_cf, name, beta=1.0, seed=21, log=print, vol_gamm
                 cur_v = holdout_ndcg(cur_m, cur_f, g, eng)
                 if new_v >= cur_v:
                     models[arm] = (cand_m, feats)
-                retrains.append(dict(day=day, arm=arm, new=new_v, current=cur_v, promoted=bool(new_v >= cur_v)))
+                imp = dict(zip(cand_m.feature_name(), cand_m.feature_importance("gain")))
+                retrains.append(dict(day=day, arm=arm, new=new_v, current=cur_v, promoted=bool(new_v >= cur_v),
+                                     session_gain_share=float(imp.get("session_sport", 0.0) / max(sum(imp.values()), 1e-9))))
                 log(f"  day {day} {arm}: challenger {new_v:.4f} vs current {cur_v:.4f}")
 
         # ---- who opens the app today (and what they open)
@@ -242,7 +245,7 @@ def run(world, legs, eng_cls, w_cf, name, beta=1.0, seed=21, log=print, vol_gamm
             mood = {}
             for pid in actives:
                 share = sport_share[drifted[pid], pid]
-                s = int(rng_act.choice(len(share), p=share / share.sum()))
+                s = int(rng_act.integers(len(share))) if mood_cfg.get("dist") == "uniform" else                     int(rng_act.choice(len(share), p=share / share.sum()))
                 mood[int(pid)] = s
                 opened[int(pid)] = s if rng_act.random() < mood_cfg["match"] else \
                     int(rng_act.choice(len(share), p=share / share.sum()))
