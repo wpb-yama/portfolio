@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 import metrics from "@/data/bet-recs/metrics.json";
 import demo from "@/data/bet-recs/demo.json";
+import loop from "@/data/bet-recs/loop.json";
 import BetRecommenderDemo from "./Demo";
+import LoopChart from "./LoopChart";
 
 export const metadata: Metadata = {
   title: "Bet Recommender | Will Booth",
@@ -26,6 +28,24 @@ const bbExample = (b: BB, together: boolean) => ({
 const featureRows = Object.entries(metrics.feature_groups)
   .filter(([, v]) => v >= 0.02)
   .map(([k, v]) => [k, pct(v, 0)]);
+
+// Simulated live period (scripts/bet-recs/run_loop.py): boost 1 is the main run, boost 2 the stronger nudge.
+type CI = { mean: number; lo: number; hi: number };
+type Diff = { diff: number; lo: number; hi: number };
+type LoopRun = {
+  beta: number;
+  summary: Record<string, { all: { hit: CI; organic: CI }; drifted: { organic: CI }; coverage: number }>;
+  retrains: { arm: string; promoted: boolean }[];
+  vs_frozen: Record<string, { organic: Diff }>;
+};
+const runs = (loop as unknown as { runs: LoopRun[] }).runs;
+const run1 = runs.find((r) => r.beta === 1)!;
+const run2 = runs.find((r) => r.beta === 2)!;
+const promoted = (r: LoopRun, arm: string) => {
+  const rs = r.retrains.filter((x) => x.arm === arm);
+  return `${rs.filter((x) => x.promoted).length} of ${rs.length}`;
+};
+const pts = (d: Diff) => `${d.diff >= 0 ? "+" : ""}${(d.diff * 100).toFixed(1)} (${(d.lo * 100).toFixed(1)} to ${d.hi >= 0 ? "+" : ""}${(d.hi * 100).toFixed(1)})`;
 
 // Rendered by the shared case-study layout; LabShell supplies the contents rail and Next up.
 const lab = {
@@ -131,12 +151,49 @@ const lab = {
       ],
     },
     {
+      id: "after-launch",
+      eyebrow: "After launch",
+      heading: "Learning from its own results.",
+      blocks: [
+        { type: "p", text: "Everything above is one model, trained once and tested on days it never saw. A live engine also has to keep learning: from bets that came from its own picks, and from picks nobody took. There's no live data, so I simulated a launch." },
+        { type: "points", columns: true, cols: 3, items: [
+          { label: "Step 1", title: "Players react", text: "A pick a player is shown becomes more likely to be bet on, more so near the top of the list. How much more is an assumption, so I ran it at two strengths." },
+          { label: "Step 2", title: "Random groups", text: "From day 42, players are split like an A/B test: popular picks, a frozen model, weekly retraining, and weekly retraining with exploration. Every group starts on the same model." },
+          { label: "Step 3", title: "Two hit rates", text: "What the sportsbook sees, and the bets the player would have placed anyway. The second comes from replaying each bet with the same dice and no recommendations, which only a simulation can do." },
+        ] },
+        { type: "node", node: <LoopChart /> },
+        { type: "caption", text: "Weekly hit rate for seven weeks after launch, at the main strength. Switch measures to see how much the recommendations flatter themselves. Hover a week for the numbers." },
+        { type: "h3", text: "The model marks its own homework" },
+        { type: "p", text: "The obvious way to keep learning is to train a new model each week and swap it in if it scores better on recent bets. But recent bets were partly caused by the current model's own picks, so it gets credit for its own nudges." },
+        { type: "table", columns: ["New model checked against", "Promoted (main)", "Promoted (strong nudge)"], rows: [
+          ["The group's own recent bets", promoted(run1, "retrain"), promoted(run2, "retrain")],
+          ["The popular-picks group's bets", promoted(run1, "fair"), promoted(run2, "fair")],
+        ] },
+        { type: "p", text: "Checked against its own logs, the challenger almost never wins, and the stronger the nudge, the bigger its loss. Checked against the popular-picks group, whose bets no model influenced, it wins about half the time, which is what an honest comparison looks like. YouTube's recommender papers make the same point: logged feedback only reflects what the system chose to show." },
+        { type: "h3", text: "Retraining didn't move the needle" },
+        { type: "table", columns: ["Group", "Change against frozen, in points (95% range)"], rows: [
+          ["Retrained, checked on its own bets", pts(run1.vs_frozen.retrain.organic)],
+          ["Retrained, fair check", pts(run1.vs_frozen.fair.organic)],
+          ["Retrained, fair check + exploration", pts(run1.vs_frozen.explore.organic)],
+        ] },
+        { type: "caption", text: "Bets players would have placed anyway, each group measured against its own first week, when every group ran the launch model. That removes the gap that comes from which players landed in which group." },
+        { type: "p", text: "None of these is distinguishable from zero. Player profiles refresh every day, so even a frozen model reads current tastes. What the model learned is how much to trust each signal, and in this world that doesn't change. Retraining earns its keep when the rules do: a new season, a new market, a redesigned app. The simulation has none of those." },
+        { type: "h3", text: "What it did show" },
+        { type: "points", items: [
+          { title: "Recommendations flatter themselves", text: `With the stronger nudge, the frozen model's hit rate looks like ${pct(run2.summary.frozen.all.hit.mean)}, but only ${pct(run2.summary.frozen.all.organic.mean)} are bets the player would have placed anyway. A real sportsbook only sees the first number.` },
+          { title: "Exploration is cheap", text: `Giving two of ten slots to random candidates shows ${pct(run1.summary.explore.coverage, 0)} of available events instead of ${pct(run1.summary.frozen.coverage, 0)}, with no measurable loss in hit rate.` },
+          { title: "Changing tastes are the weak spot", text: `For players whose tastes shift after launch, the frozen model hits ${pct(run1.summary.frozen.drifted.organic.mean)}, against ${pct(run1.summary.frozen.all.organic.mean)} overall. The retrained groups do slightly better, but the ranges overlap.` },
+        ] },
+        { type: "p", text: "One limit: in this world, recommendations change what people bet on, not how much. A real engine would need that tested too, alongside safer-gambling checks. UK Gambling Commission guidance already requires operators to stop targeted marketing to customers showing strong signs of harm, and personalised picks count." },
+      ],
+    },
+    {
       id: "verdict",
       eyebrow: "Verdict",
       heading: "The ranker earns its place.",
       blocks: [
         { type: "p", text: "Simple preference scores already beat popular picks comfortably, and they're easy to explain. A learned ranker on top of the same signals closes most of the remaining gap, and its feature contributions still give a readable reason for every pick." },
-        { type: "p", text: "With real data, the next steps would be an A/B test against a holdout group, in-play recommendations that update as the match changes, and better handling for new players, who have the most room to improve." },
+        { type: "p", text: "With real data, the next steps would be running that holdout for real, with new models checked against holdout bets rather than their own, in-play recommendations that update as the match changes, and better handling for new players, who have the most room to improve." },
       ],
     },
   ],
