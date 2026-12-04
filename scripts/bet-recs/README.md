@@ -51,7 +51,7 @@ Each one asks a single question of the simulated live period and writes `data/ex
 ```sh
 .venv/Scripts/python.exe run_experiments.py ips                # ~8 min
 .venv/Scripts/python.exe run_experiments.py harm               # ~10 min; --gamma 0.5 for the volume variant
-.venv/Scripts/python.exe run_experiments.py session            # ~25 min
+.venv/Scripts/python.exe run_experiments.py session            # ~25 min; --mood uniform draws the mood evenly
 .venv/Scripts/python.exe run_retrieval.py                      # two-tower vs rule-based candidates
 ```
 
@@ -85,7 +85,7 @@ When recommendations don't change how much people bet (gamma 0), blocking them c
 
 ### Session context (`session`)
 
-Each day an active player is in the mood for one sport, drawn from their own sport mix (+1.0 utility on it), and opens the app on that sport 70% of the time. The session arm's ranker adds `session_sport` (1 if the selection's sport is the one opened) from its first retrain. Result: no measurable difference. The organic hit-rate change against fair is +0.03 points (−0.70 to +0.83), and both arms are at 12.5%. The likely reason is that the mood is drawn from the player's own sport shares, so the opened sport is usually one the profile already favours.
+Each day an active player is in the mood for one sport, drawn from their own sport mix (+1.0 utility on it), and opens the app on that sport 70% of the time. The session arm's ranker adds `session_sport` (1 if the selection's sport is the one opened) from its first retrain. Result: no measurable difference. The organic hit-rate change against fair is +0.03 points (−0.70 to +0.83), and both arms are at 12.5%. 72% of moods are the player's top sport, so I re-ran it with the mood drawn uniformly over the five sports (`--mood uniform`). That was null too: +0.29 points (−0.38 to +1.03), with the fair arm at 12.2% and the session arm at 12.0%. In both runs `session_sport` takes under 2.2% of the ranker's gain at every retrain (0.3–2.2% default, 0.2–0.9% uniform), so the ranker barely uses it. Players' tastes aren't the cause; in this simulator, a +1.0 mood bonus on one sport is too weak against everything else in the ranking to register. Left as a future direction, with a stronger or more specific session signal (the event or market opened, not just the sport). It is in the page's Verdict as a next step, not as a result.
 
 ### Learned retrieval (`run_retrieval.py`, static history, same splits as `run.py`)
 
