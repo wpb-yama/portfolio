@@ -173,11 +173,6 @@
    Reading first: 17px ink body on a 640px measure (~70 characters a line). */
 .gp-article .ga-col { max-width: 688px; margin: 0 auto; padding: 40px 24px 80px; }
 .gp-article .ga-header { margin-bottom: 40px; }
-.gp-article .ga-back {
-  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px;
-  font-size: 14px; color: var(--ink-soft); text-decoration: none; transition: color 0.15s ease;
-}
-.gp-article .ga-back:hover { color: var(--ink); }
 .gp-article .ga-title {
   margin: 0 0 16px; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; color: var(--ink);
 }

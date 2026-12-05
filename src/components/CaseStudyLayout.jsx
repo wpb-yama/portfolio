@@ -8,6 +8,7 @@ import { labItems } from '@/data/labs';
 import SectionRail from '@/components/SectionRail';
 import SystemMap from '@/components/SystemMap';
 import Arrow from '@/components/Arrow';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import BeforeAfter from '@/components/BeforeAfter';
 import { BlueprintOverlay } from '@/components/Blueprint';
 import { rememberProject } from '@/components/ProjectCardTransition';
@@ -260,6 +261,107 @@ function Swap({ v }) {
 }
 
 // Image that opens full size on click/tap; the overlay scrolls so detail is readable on phones.
+// Player journeys: one lane per widget, numbered steps on a line, both lanes curving into one shared end card.
+function Journey({ b }) {
+  return (
+    <div className="cs-jr" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 56px minmax(0, 200px)', alignItems: 'stretch', margin: '24px 0 0' }}>
+      <div style={{ display: 'grid', gap: 16 }}>
+        {b.lanes.map((ln, li) => (
+          <div key={li} style={{ ...card, borderRadius: 20, padding: '20px 24px 22px' }}>
+            <p style={{ ...caption, color: 'var(--accent)', margin: 0 }}>{ln.name}</p>
+            {ln.question && <p style={{ fontSize: 17, fontWeight: 500, color: 'var(--ink)', margin: '2px 0 20px', letterSpacing: '-0.01em' }}>{ln.question}</p>}
+            <ol className="cs-jr-steps" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: `repeat(${ln.steps.length}, minmax(0, 1fr))`, gap: 16, position: 'relative' }}>
+              <span aria-hidden className="cs-jr-line" style={{ position: 'absolute', top: 14, left: `calc(100% / ${ln.steps.length * 2})`, right: `calc(100% / ${ln.steps.length * 2})`, borderTop: '1.5px solid var(--line)' }} />
+              {ln.steps.map((st, si) => (
+                <li key={si} className="cs-jr-step" style={{ listStyle: 'none', position: 'relative', textAlign: 'center' }}>
+                  <span style={{ width: 28, height: 28, borderRadius: 99, margin: '0 auto 12px', display: 'grid', placeItems: 'center', background: 'var(--paper)', border: '1.5px solid var(--accent)', color: 'var(--accent)', fontFamily: mono, fontSize: 12, position: 'relative' }}>{si + 1}</span>
+                  <span style={{ display: 'block' }}>
+                    <span style={{ display: 'block', fontSize: 15, fontWeight: 600, color: 'var(--ink)', lineHeight: 1.3, margin: '0 0 4px' }}>{st.title}</span>
+                    <span style={{ display: 'block', fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-soft)' }}>{st.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      {/* Connectors: each lane's middle curves into the end card */}
+      <svg className="cs-jr-link" aria-hidden viewBox="0 0 56 100" preserveAspectRatio="none" style={{ width: '100%', height: '100%', display: 'block' }}>
+        {[25, 75].map((y) => <path key={y} d={`M0 ${y} C 34 ${y}, 22 50, 56 50`} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />)}
+      </svg>
+      <div className="cs-jr-end" style={{ alignSelf: 'center', background: 'var(--accent)', color: '#fff', borderRadius: 20, padding: '24px 22px', textAlign: 'center' }}>
+        <span style={{ width: 44, height: 44, borderRadius: 99, background: 'rgba(255,255,255,0.18)', display: 'grid', placeItems: 'center', margin: '0 auto 14px' }}>
+          <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>
+        </span>
+        <p style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.25, margin: '0 0 6px' }}>{b.end.title}</p>
+        <p style={{ fontSize: 14, lineHeight: 1.5, margin: 0, opacity: 0.85 }}>{b.end.text}</p>
+      </div>
+    </div>
+  );
+}
+
+// Measurement funnel: tracked steps as bars that narrow towards the end; results slot on the right.
+function Funnel({ b }) {
+  const n = b.steps.length;
+  return (
+    <ol style={{ listStyle: 'none', padding: 0, margin: '24px 0 0', display: 'grid', gap: 8, justifyItems: 'center' }}>
+      {b.steps.map((st, i) => (
+        <li key={i} className="cs-fn-row" style={{ listStyle: 'none', width: `${100 - (i * 36) / Math.max(n - 1, 1)}%`, display: 'grid', gridTemplateColumns: '32px minmax(0, 1fr) auto', alignItems: 'center', gap: 14, padding: '14px 20px', borderRadius: 14,
+          background: `color-mix(in srgb, var(--accent) ${16 - i * 2}%, var(--paper))`, border: '1px solid color-mix(in srgb, var(--accent) 22%, var(--paper))' }}>
+          <span style={{ fontFamily: mono, fontSize: 12, color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</span>
+          <span>
+            <span style={{ display: 'block', fontSize: 16, fontWeight: 600, color: 'var(--ink)', lineHeight: 1.3 }}>{st.title}</span>
+            <span style={{ display: 'block', fontSize: 13.5, lineHeight: 1.45, color: 'var(--ink-soft)' }}>{st.text}</span>
+          </span>
+          <span style={{ fontSize: 12.5, fontWeight: 500, color: 'var(--ink-mute)', whiteSpace: 'nowrap', padding: '4px 10px', borderRadius: 999, border: '1px dashed var(--ink-mute)' }}>{b.pending ?? 'To follow'}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function IntroVideo({ it }) {
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const start = () => { setPlaying(true); ref.current?.play(); };
+  return (
+    <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', border: '1px solid var(--line)', background: 'var(--surface)' }}>
+      <video ref={ref} controls={playing} muted playsInline preload="none" poster={it.poster} aria-label={it.alt}
+        style={{ width: '100%', aspectRatio: '16 / 9', display: 'block' }}>
+        {it.mobileSrc && <source src={it.mobileSrc} type="video/mp4" media="(max-width: 768px)" />}
+        <source src={it.src} type="video/mp4" />
+      </video>
+      {!playing && (
+        <button type="button" onClick={start} aria-label={`Play the ${it.name} video`} className="cs-intro-play"
+          style={{ position: 'absolute', inset: 0, border: 0, padding: 0, background: 'transparent', cursor: 'pointer', display: 'grid', placeItems: 'center' }}>
+          <span style={{ width: 58, height: 58, borderRadius: 99, background: 'var(--accent)', color: '#fff', display: 'grid', placeItems: 'center', boxShadow: '0 10px 26px rgba(0,0,0,0.22)', transition: 'transform .2s ease' }}>
+            <svg width="18" height="18" viewBox="0 0 12 12" aria-hidden style={{ marginLeft: 3 }}><path d="M2.5 1.5v9l8-4.5z" fill="currentColor" /></svg>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Feature films side by side under the summary: name and the question each answers, then the video (click to play).
+function IntroVideos({ v }) {
+  return (
+    <Reveal style={{ marginTop: 40 }}>
+      <div className="cs-stack" style={{ display: 'grid', gridTemplateColumns: `repeat(${v.items.length}, minmax(0, 1fr))`, gap: 20 }}>
+        {v.items.map((it) => (
+          <figure key={it.src} style={{ margin: 0 }}>
+            <p style={{ ...caption, color: 'var(--accent)', margin: 0 }}>{it.name}</p>
+            <p style={{ fontSize: 18, fontWeight: 500, letterSpacing: '-0.01em', color: 'var(--ink)', margin: '2px 0 12px' }}>{it.question}</p>
+            <IntroVideo it={it} />
+            {it.text && <figcaption style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--ink-soft)', margin: '12px 0 0' }}>{it.text}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      {v.caption && <p style={{ fontSize: 14, lineHeight: 1.65, color: 'var(--ink-mute)', margin: '16px 0 0', textAlign: 'center' }}>{v.caption}</p>}
+    </Reveal>
+  );
+}
+
 function ZoomImg({ src, alt, style }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -343,7 +445,7 @@ function CountUp({ value, duration = 1400 }) {
   );
 }
 
-const WIDE = new Set(['problems', 'map', 'ul','columns', 'flow', 'widgets', 'table', 'placeholder', 'pair', 'img', 'caption', 'issue', 'parts', 'cms', 'inplay', 'gallery', 'video', 'igcards', 'offers']);
+const WIDE = new Set(['problems', 'map', 'ul','columns', 'flow', 'widgets', 'table', 'placeholder', 'pair', 'img', 'caption', 'issue', 'parts', 'cms', 'inplay', 'gallery', 'video', 'igcards', 'offers', 'journey', 'funnel']);
 // Media laid out centred in the column; a caption right after it is centred to match.
 const isCentred = (b) => !!b && ((b.type === 'gallery' && !b.scroll) || b.type === 'compare' || b.type === 'video' || b.type === 'igcards' || b.type === 'offers' || (b.type === 'img' && b.maxWidth));
 const isWide = (b) => WIDE.has(b.type) || (b.type === 'points' && b.columns) || (b.type === 'node' && b.wide !== false);
@@ -375,7 +477,7 @@ function Block({ b, numbered = true }) {
   if (b.type === 'points') return b.columns ? (
     // Grids of stat cards keep two columns on phones (like the header stats); other card grids stack
     // One hairline-split panel (like the problem cards): a stat when there is one, otherwise a mono number.
-    <div className={b.items.every((it) => it.stat) ? 'cs-stats' : 'cs-stack'} style={{ display: 'grid', gridTemplateColumns: `repeat(${b.cols ?? b.items.length}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden', margin: '8px 0 56px' }}>
+    <div className={b.items.every((it) => it.stat) && !b.stack ? 'cs-stats' : 'cs-stack'} style={{ display: 'grid', gridTemplateColumns: `repeat(${b.cols ?? b.items.length}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden', margin: '8px 0 56px' }}>
       {b.items.map((it, i) => {
         const cols = b.cols ?? b.items.length;
         // A short last row stretches its final cell so the panel has no empty gaps.
@@ -438,17 +540,22 @@ function Block({ b, numbered = true }) {
   );
   // Numbered problem cards in a hairline grid (two per row; one on phones).
   if (b.type === 'problems') return (
-    <div className="cs-stack" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.items.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden', margin: '8px 0 24px' }}>
+    // Compact: the number sits beside the title; hairline dividers on every screen size.
+    <div className="cs-problems" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.items.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 18, overflow: 'hidden', margin: '8px 0 24px' }}>
       {b.items.map((it, i) => (
-        <div key={i} style={{ background: 'var(--paper)', padding: '28px 30px 30px' }}>
-          <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', color: 'var(--accent)', margin: 0 }}>{String(i + 1).padStart(2, '0')}</p>
-          <p style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '16px 0 8px' }}>{it.title}</p>
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)', margin: 0, maxWidth: 420 }}>{it.text}</p>
+        <div key={i} style={{ background: 'var(--paper)', padding: '20px 24px 22px', display: 'grid', gridTemplateColumns: '26px minmax(0, 1fr)', columnGap: 10, alignContent: 'start' }}>
+          <span style={{ fontFamily: mono, fontSize: 11.5, letterSpacing: '0.08em', color: 'var(--accent)', lineHeight: '22px' }}>{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <p style={{ fontSize: 16.5, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.35, color: 'var(--ink)', margin: '0 0 5px' }}>{it.title}</p>
+            <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0 }}>{it.text}</p>
+          </div>
         </div>
       ))}
     </div>
   );
   if (b.type === 'map') return <SystemMap b={b} />;
+  if (b.type === 'journey') return <Journey b={b} />;
+  if (b.type === 'funnel') return <Funnel b={b} />;
   if (b.type === 'compare') return <BeforeAfter b={b} />;
   if (b.type === 'cms') return <CmsMock b={b} />;
   // Any React element (interactive demos, iframes). Wide unless `wide: false`.
@@ -465,7 +572,7 @@ function Block({ b, numbered = true }) {
   // Hairline-separated, no outer card: label + title, one diagram panel, then the rows as columns.
   if (b.type === 'issue') return (
     <div className="cs-issue" style={{ borderTop: '1px solid var(--line)', padding: '28px 0 40px' }}>
-      <p style={{ fontFamily: mono, fontSize: 12, color: 'var(--accent)', margin: '0 0 10px' }}>Issue {String(b.number).padStart(2, '0')}</p>
+      <p style={{ fontFamily: mono, fontSize: 12, color: 'var(--accent)', margin: '0 0 10px' }}>{b.kicker ?? 'Issue'} {String(b.number).padStart(2, '0')}</p>
       <p style={{ fontSize: 22, fontWeight: 500, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '0 0 20px' }}>{b.title}</p>
       {b.visual && (
         <div className="cs-issue-visual" style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 16, padding: '22px 22px 18px', margin: '0 0 24px' }}>
@@ -712,10 +819,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         .cs-head.has-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 40px; align-items: center; }
         @media (max-width: 720px) { .cs-head.has-card { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
         .cs-head-card { box-shadow: 0 18px 40px -22px rgba(0,0,0,.35); }
-        .cs-back { transition: color .2s ease; }
-        .cs-back:hover { color: var(--ink) !important; }
-        .cs-back-arrow { transition: transform .2s ease; }
-        .cs-back:hover .cs-back-arrow { transform: translateX(-3px); }
+        .cs-intro-play:hover > span { transform: scale(1.08); }
         @media (max-width: 640px) {
           .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .cs-stack { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
@@ -747,6 +851,16 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           .cs-flow-box { flex: none !important; }
           .cs-flow-arrow { align-self: center; transform: rotate(90deg); padding: 4px 0 !important; }
           .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .cs-problems { grid-template-columns: minmax(0, 1fr) !important; }
+          .cs-jr { grid-template-columns: minmax(0, 1fr) !important; row-gap: 12px; }
+          .cs-jr-link { display: none !important; }
+          .cs-jr-end { justify-self: stretch; }
+          .cs-jr-steps { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
+          .cs-jr-line { display: none; }
+          .cs-jr-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; text-align: left !important; }
+          .cs-jr-step > span:first-child { margin: 0 !important; }
+          .cs-fn-row { width: 100% !important; padding: 12px 14px !important; grid-template-columns: 24px minmax(0, 1fr) !important; }
+          .cs-fn-row > span:last-child { grid-column: 2; justify-self: start; }
           .cs-fact { padding-left: 0 !important; border-left: 0 !important; }
           .cs-fact:nth-child(even) { padding-left: 16px !important; border-left: 1px solid var(--line) !important; }
           .cs-fact:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -755,9 +869,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
       {/* Hero */}
       <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0' }}>
         {(!embedded || lab) && (
-          <Link href={lab ? '/playground' : '/projects'} className="cs-back" style={{ fontSize: 14, color: 'var(--ink-soft)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
-            <Arrow dir="left" className="cs-back-arrow" />{lab ? 'All playground' : 'All projects'}
-          </Link>
+          <Breadcrumbs section={lab ? { href: '/playground', label: 'Playground' } : { href: '/projects', label: 'Projects' }} current={lab?.title ?? project.title} />
         )}
         {/* Title left, the project's card top-right. The card shares a view-transition name with
             the card on /projects, so clicking one slides it up here. */}
@@ -863,6 +975,8 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           </div>
         </Reveal>
         )}
+
+        {project.introVideos && <IntroVideos v={project.introVideos} />}
 
         {/* Sections: eyebrow + statement heading, then one reading column; visuals break out wide */}
         <div style={{ maxWidth: 840, margin: '0 auto' }}>

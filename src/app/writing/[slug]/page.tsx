@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import articles, { type BodyBlock } from "@/data/articles";
 import ArticleTOC, { type TOCItem } from "@/components/ArticleTOC";
 import CopyLinkButton from "@/components/CopyLinkButton";
-import Arrow from "@/components/Arrow";
 import { ArticleRow } from "@/components/ArticleList";
 import { BlueprintOverlay } from "@/components/Blueprint";
 import { geist, geistMono } from "@/lib/fonts";
@@ -150,9 +149,7 @@ export default async function ArticlePage({
       <article className="ga-col">
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <header className="ga-header">
-          <Link href="/writing" className="ga-back">
-            <Arrow dir="left" /> Writing
-          </Link>
+          <Breadcrumbs section={{ href: "/writing", label: "Writing" }} current={article.title} style={{ margin: "0 0 24px" }} />
           <h1 className="ga-title">{article.title}</h1>
           <p className="ga-standfirst">{article.excerpt}</p>
           <div className="ga-byline">
