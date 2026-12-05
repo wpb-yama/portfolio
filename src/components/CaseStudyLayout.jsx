@@ -300,6 +300,65 @@ function Journey({ b }) {
   );
 }
 
+// The lobby, folded: one strip per section, in page order. Pointing at a strip (or focusing / tapping it)
+// unfolds that section to full size; the others stay folded. Opening waits for real pointer movement plus
+// a short pause, so strips shifting under a still pointer don't set off a chain of openings.
+function LobbyExplorer({ b }) {
+  const [open, setOpen] = useState(b.open ?? 0);
+  const [w, setW] = useState(0);
+  const wrap = useRef(null);
+  const timer = useRef(null);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width));
+    ro.observe(el);
+    return () => { ro.disconnect(); clearTimeout(timer.current); };
+  }, []);
+  const intend = (i) => {
+    if (i === open) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(i), 140);
+  };
+  return (
+    <div ref={wrap} className="cs-lobby" style={{ margin: '24px 0 0', background: '#000', borderRadius: 20, border: '1px solid var(--line)', overflow: 'hidden' }}
+      onMouseLeave={() => clearTimeout(timer.current)}>
+      {b.items.map((it, i) => {
+        const on = i === open;
+        const pad = w < 600 ? 12 : 20; // side padding; the lobby comp itself runs edge to edge
+        const h = w ? Math.round(((w - 2 * pad) * it.h) / it.w) + pad + 6 : 0;
+        return (
+          <div key={it.src} onMouseMove={() => intend(i)} style={{ borderTop: i ? '1px solid #1d1f1e' : 0 }}>
+            <button type="button" className="cs-lobby-head" aria-expanded={on} aria-controls={`lobby-${i}`}
+              onClick={() => setOpen(on ? -1 : i)} onFocus={() => setOpen(i)}
+              style={{ position: 'relative', width: '100%', height: 56, display: 'flex', alignItems: 'center', gap: 14, padding: '0 20px', border: 0, background: on ? '#0b0c0c' : '#000', color: '#fff', cursor: 'pointer', textAlign: 'left', overflow: 'hidden', font: 'inherit' }}>
+              {/* folded: a sliver of the section shows through behind the label */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={it.src} alt="" aria-hidden loading="lazy" className="cs-lobby-sliver"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', opacity: on ? 0 : 0.42, transition: 'opacity .3s ease', pointerEvents: 'none' }} />
+              <span aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.15) 100%)', opacity: on ? 0 : 1, transition: 'opacity .3s ease', pointerEvents: 'none' }} />
+              <span style={{ position: 'relative', fontFamily: mono, fontSize: 12, color: 'rgba(255,255,255,0.55)', width: 22, flexShrink: 0 }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ position: 'relative', fontSize: 15.5, fontWeight: 600, letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>{it.name}</span>
+              <span className="cs-lobby-desc" style={{ position: 'relative', flex: 1, minWidth: 0, fontSize: 13.5, color: 'rgba(255,255,255,0.68)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{it.text}</span>
+              <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" style={{ position: 'relative', flexShrink: 0, marginLeft: 'auto', transform: on ? 'rotate(180deg)' : 'none', transition: 'transform .3s ease', opacity: 0.7 }}>
+                <path d="M3 5.5 7 9.5 11 5.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div id={`lobby-${i}`} role="region" aria-label={it.name} className="cs-lobby-panel"
+              style={{ height: on ? h : 0, overflow: 'hidden', transition: 'height .38s cubic-bezier(.2,.7,.2,1)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <div style={{ padding: `6px ${pad}px ${pad}px`, background: '#0b0c0c' }}>
+                <img src={it.src} alt={`${it.name}: ${it.text}`} loading="lazy" width={it.w} height={it.h} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 8 }} />
+              </div>
+            </div>
+            {on && <p className="cs-lobby-mdesc" style={{ display: 'none', margin: 0, padding: '10px 20px 14px', fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.72)', background: '#0b0c0c' }}>{it.text}</p>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 // Measurement funnel: tracked steps as bars that narrow towards the end; results slot on the right.
 function Funnel({ b }) {
   const n = b.steps.length;
@@ -445,7 +504,7 @@ function CountUp({ value, duration = 1400 }) {
   );
 }
 
-const WIDE = new Set(['problems', 'map', 'ul','columns', 'flow', 'widgets', 'table', 'placeholder', 'pair', 'img', 'caption', 'issue', 'parts', 'cms', 'inplay', 'gallery', 'video', 'igcards', 'offers', 'journey', 'funnel']);
+const WIDE = new Set(['problems', 'map', 'ul','columns', 'flow', 'widgets', 'table', 'placeholder', 'pair', 'img', 'caption', 'issue', 'parts', 'cms', 'inplay', 'gallery', 'video', 'igcards', 'offers', 'journey', 'funnel', 'lobby']);
 // Media laid out centred in the column; a caption right after it is centred to match.
 const isCentred = (b) => !!b && ((b.type === 'gallery' && !b.scroll) || b.type === 'compare' || b.type === 'video' || b.type === 'igcards' || b.type === 'offers' || (b.type === 'img' && b.maxWidth));
 const isWide = (b) => WIDE.has(b.type) || (b.type === 'points' && b.columns) || (b.type === 'node' && b.wide !== false);
@@ -556,6 +615,7 @@ function Block({ b, numbered = true }) {
   if (b.type === 'map') return <SystemMap b={b} />;
   if (b.type === 'journey') return <Journey b={b} />;
   if (b.type === 'funnel') return <Funnel b={b} />;
+  if (b.type === 'lobby') return <LobbyExplorer b={b} />;
   if (b.type === 'compare') return <BeforeAfter b={b} />;
   if (b.type === 'cms') return <CmsMock b={b} />;
   // Any React element (interactive demos, iframes). Wide unless `wide: false`.
@@ -820,6 +880,8 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         @media (max-width: 720px) { .cs-head.has-card { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
         .cs-head-card { box-shadow: 0 18px 40px -22px rgba(0,0,0,.35); }
         .cs-intro-play:hover > span { transform: scale(1.08); }
+        .cs-lobby-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+        @media (prefers-reduced-motion: reduce) { .cs-lobby-panel, .cs-lobby-sliver { transition: none !important; } }
         @media (max-width: 640px) {
           .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .cs-stack { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
@@ -852,6 +914,9 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           .cs-flow-arrow { align-self: center; transform: rotate(90deg); padding: 4px 0 !important; }
           .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .cs-problems { grid-template-columns: minmax(0, 1fr) !important; }
+          .cs-lobby-desc { display: none; }
+          .cs-lobby-mdesc { display: block !important; }
+          .cs-lobby-head { padding: 0 14px !important; }
           .cs-jr { grid-template-columns: minmax(0, 1fr) !important; row-gap: 12px; }
           .cs-jr-link { display: none !important; }
           .cs-jr-end { justify-self: stretch; }
