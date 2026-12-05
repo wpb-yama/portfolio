@@ -28,6 +28,18 @@ const projects = [
     beforeAfterImages: [],
 
     heroDescription: 'Two widgets from the Casino Rebuild that show players real wins as they happen, then take them from a win straight into the same game.',
+    // Both feature films side by side under the summary: the quickest way in to what the widgets are.
+    introVideos: {
+      items: [
+        { name: 'Recent Winners', question: 'What is happening right now?', text: 'A live carousel of real wins. Tap one to see the bet behind it, then play the same game.',
+          src: '/videos/recent-winners-v2-1440p.mp4', mobileSrc: '/videos/recent-winners-v2-720p.mp4', poster: '/images/social-proofing/recent-winners-v2-poster.jpg',
+          alt: 'Recent Winners: players winning, gathered into a live carousel in the lobby, the bet behind a win and one-tap play' },
+        { name: 'Major Winners', question: 'What are the biggest wins?', text: 'The top win leads, with a replay of the spin that landed it. One tap opens the same game.',
+          src: '/videos/major-winners-v3-1440p.mp4', mobileSrc: '/videos/major-winners-v3-720p.mp4', poster: '/images/social-proofing/major-winners-v3-poster.jpg',
+          alt: 'Major Winners: wins circling the lobby, filtered down to the biggest, a real winning spin on replay and opening the game' },
+      ],
+      caption: 'The Major Winners replay is a real winning spin; other amounts are placeholder data.',
+    },
     impactStats: [],
 
     sections: [],
@@ -56,49 +68,102 @@ const projects = [
         ],
       },
       {
-        id: 'recent-winners',
-        eyebrow: 'Recent Winners',
-        heading: 'Every win builds trust.',
+        id: 'how-it-works',
+        eyebrow: 'How it works',
+        heading: 'Two widgets, one path into play.',
         blocks: [
-          { type: 'p', text: 'A live carousel of real wins streams across the lobby, giving players something to scroll. Tap any win to see the bet behind it, then play the same game in one tap.' },
-          { type: 'video', full: true, src: '/videos/recent-winners-v2-1440p.mp4', mobileSrc: '/videos/recent-winners-v2-720p.mp4', poster: '/images/social-proofing/recent-winners-v2-poster.jpg', alt: 'Recent Winners: players winning, gathered into a live carousel in the lobby, the bet behind a win and one-tap play' },
-          { type: 'caption', text: 'Recent Winners, from the live feed to the game. Amounts are placeholder data.' },
-          { type: 'h3', text: 'How it works' },
-          { type: 'points', items: [
-            { title: 'Wins stream in, right to left', text: 'A live feed of bets landing across the lobby.' },
-            { title: 'Tap any win to see the bet', text: 'Game, provider, stake, payout and multiplier, in a bet details sheet.' },
-            { title: 'Play the same game in one tap', text: 'From social proof straight into play.' },
-          ] },
-          { type: 'h3', text: 'What operators control' },
-          { type: 'points', items: [
-            { label: 'e.g. $10+', title: 'Win threshold', text: 'Only wins above a set amount appear, so the feed shows wins worth noticing.' },
-            { label: 'Configurable', title: 'Frequency', text: 'Control how often a new win is shown.' },
-            { label: 'Always on', title: 'Player privacy', text: 'Usernames are masked as “Hidden”.' },
-            { label: 'Every win', title: 'One-tap play', text: 'Every win links straight to its game.' },
-          ] },
+          { type: 'p', text: 'Each widget starts from a different question, and both end in the same place: the game behind the win.' },
+          {
+            type: 'journey',
+            lanes: [
+              { name: 'Recent Winners', question: 'What is happening right now?', steps: [
+                { title: 'See wins land', text: 'A live feed of wins streams across the lobby.' },
+                { title: 'Tap a win', text: 'Any win in the carousel opens.' },
+                { title: 'See the bet behind it', text: 'Game, provider, stake, payout and multiplier.' },
+              ] },
+              { name: 'Major Winners', question: 'What are the biggest wins?', steps: [
+                { title: 'See the biggest wins', text: 'The top win is featured; swipe for the rest.' },
+                { title: 'Tap Watch', text: 'On the featured win.' },
+                { title: 'See the spin that landed it', text: 'A replay of the winning spin.' },
+              ] },
+            ],
+            end: { title: 'Play the same game', text: 'One tap, from either widget.' },
+          },
+          { type: 'caption', text: 'Both journeys end one tap from the game that produced the win.' },
         ],
       },
       {
-        id: 'major-winners',
-        eyebrow: 'Major Winners',
-        heading: 'Big wins, front and centre.',
+        id: 'under-the-hood',
+        eyebrow: 'Under the hood',
+        heading: 'One feed of wins, shaped by each brand.',
+        sub: 'Scroll to follow a win from the feed to the game. Hover a box for more.',
         blocks: [
-          { type: 'p', text: 'One showcase for the biggest wins. The top win leads the lobby with a replay of the spin that landed it, and the rest snap into view as players swipe. From the replay, one tap opens the same game.' },
-          { type: 'video', full: true, src: '/videos/major-winners-v3-1440p.mp4', mobileSrc: '/videos/major-winners-v3-720p.mp4', poster: '/images/social-proofing/major-winners-v3-poster.jpg', alt: 'Major Winners: wins circling the lobby, filtered down to the biggest, a real winning spin on replay and opening the game' },
-          { type: 'caption', text: 'Major Winners, from the showcase to the replay to the game. The replay is a real winning spin; other amounts are placeholder data.' },
-          { type: 'h3', text: 'How it works' },
-          { type: 'points', items: [
-            { title: 'Swipe through the biggest wins', text: 'The top win stays featured; the rest snap into view.' },
-            { title: 'Watch the winning spin', text: 'Replay the session that landed the payout.' },
-            { title: 'Jump into the same game', text: 'One tap from the replay straight into play.' },
+          {
+            type: 'map',
+            title: 'Systems map',
+            subtitle: 'from a win to the game',
+            footer: 'Social proofing the casino',
+            alt: 'Systems map: wins from the bet feed pass through rules each operator sets per brand, into Recent Winners and Major Winners, and from either one tap opens the same game.',
+            view: [440, 544],
+            nodes: [
+              { id: 'operators', x: 20, y: 10, w: 180, h: 52, title: 'Operators', sub: 'set the rules per brand', detail: 'Each brand sets its own rules in the CMS, without a developer.' },
+              { id: 'feed', x: 240, y: 10, w: 180, h: 52, title: 'Bet feed', sub: 'wins with their game data', dashed: true, detail: 'Each win arrives with its game, provider, stake, payout and multiplier.' },
+              { id: 'rules', x: 20, y: 112, w: 400, h: 136, title: 'Rules', sub: 'CMS · per brand', items: ['Win threshold', 'Time window', 'Frequency', 'Provider filter', 'Username masking'], detail: 'Decide which wins qualify and how they are shown. Usernames are always masked.' },
+              { id: 'recent', x: 20, y: 298, w: 180, h: 122, title: 'Recent Winners', sub: 'what is happening now', items: ['Live carousel', 'Bet details', 'Game data'], detail: 'Wins above the threshold stream in. Tap one for the bet behind it.' },
+              { id: 'major', x: 240, y: 298, w: 180, h: 122, title: 'Major Winners', sub: 'the biggest wins', items: ['Featured top win', 'Swipe row', 'Spin replay'], detail: 'The biggest wins in the window. The top one leads, with a replay of the spin.' },
+              { id: 'game', x: 20, y: 470, w: 400, h: 56, title: 'Same game, one tap', sub: 'from the bet details or the replay', detail: 'Every win links straight to the game that produced it.' },
+            ],
+            edges: [
+              ['operators', 'rules', 'configure'],
+              ['feed', 'rules', 'filter'],
+              ['rules', 'recent', 'live'],
+              ['rules', 'major', 'ranked'],
+              ['recent', 'game', 'play'],
+              ['major', 'game', 'play'],
+            ],
+            steps: [
+              { title: 'Every win, with its game data', text: 'Wins come in from the bet feed with their game, provider, stake, payout and multiplier.', focus: ['feed'] },
+              { title: 'Operators set the rules', text: 'Per brand, in the CMS: the minimum win, the time window, how often a new win shows and which providers to hide. Usernames are always masked.', focus: ['operators', 'rules'] },
+              { title: 'Recent Winners', text: 'Wins above the threshold stream into a live carousel. Tap one to see the bet behind it.', focus: ['rules', 'recent'] },
+              { title: 'Major Winners', text: 'The biggest wins in the window, the top one featured with a replay of the spin that landed it.', focus: ['rules', 'major'] },
+              { title: 'Into the game', text: 'From the bet details or the replay, one tap opens the same game.', focus: ['recent', 'major', 'game'] },
+            ],
+          },
+          { type: 'h3', text: 'The two widgets side by side' },
+          { type: 'table', columns: ['', 'Recent Winners', 'Major Winners'], rows: [
+            ['Answers', 'What is happening right now?', 'What are the biggest wins?'],
+            ['Shows', 'A live carousel of wins', 'The top win featured, the rest in a swipe row'],
+            ['Win threshold', 'e.g. $10+', 'e.g. €1,000+'],
+            ['Time window', 'Live', 'e.g. 7 days'],
+            ['Frequency', 'Configurable', '—'],
+            ['Provider filter', '—', 'Per brand, e.g. hide Pragmatic Play'],
+            ['On tap', 'Bet details: game, provider, stake, payout, multiplier', 'A replay of the winning spin'],
+            ['Player privacy', 'Usernames shown as “Hidden”', 'Usernames masked as ******'],
+            ['Into play', 'One tap from the bet details', 'One tap from the replay'],
           ] },
-          { type: 'h3', text: 'What operators control' },
-          { type: 'points', items: [
-            { label: 'e.g. €1,000+', title: 'Win threshold', text: 'Only wins above a set amount qualify.' },
-            { label: 'e.g. 7 days', title: 'Time window', text: 'Rank the biggest wins from a set period.' },
-            { label: 'Top win', title: 'Featured win', text: 'The top win leads the lobby, with its replay.' },
-            { label: 'Always on', title: 'Player privacy', text: 'Usernames are masked as ******.' },
-            { label: 'Per brand', title: 'Provider filter', text: 'Hide chosen providers, for example Pragmatic Play.' },
+          { type: 'caption', text: 'Values are examples; each brand sets its own.' },
+        ],
+      },
+      {
+        id: 'decisions',
+        eyebrow: 'Decisions',
+        heading: 'What we chose to show, and why.',
+        blocks: [
+          { type: 'issue', kicker: 'Decision', number: 1, title: 'Amounts are configurable, not hard-coded', rows: [
+            { label: 'Why', text: 'What counts as a win worth showing depends on the brand and its players. One fixed number would suit some brands and not others.' },
+            { label: 'In the widgets', text: 'Operators set the win threshold, time window and frequency per brand in the CMS, without a developer.' },
+          ] },
+          { type: 'issue', kicker: 'Decision', number: 2, title: 'Major Winners shows the spin, not just the number', rows: [
+            { label: 'Why', text: 'A big number on its own is easy to doubt. Watching the spin that landed it shows the win was real.' },
+            { label: 'In the widgets', text: 'Watch on the featured win plays a replay of the winning spin.' },
+          ] },
+          { type: 'issue', kicker: 'Decision', number: 3, title: 'Every win opens its game in one tap', rows: [
+            { label: 'Why', text: 'Interest used to end at the tile. When a win catches a player’s eye, the game behind it should be one tap away.' },
+            { label: 'In the widgets', text: 'Play, from the bet details or the replay, opens the same game.' },
+          ] },
+          { type: 'issue', kicker: 'Decision', number: 4, title: 'Game details travel with the win', rows: [
+            { label: 'Why', text: 'The game, stake, payout and multiplier show what a win took, so it reads as a real bet rather than a marketing number.' },
+            { label: 'In the widgets', text: 'Tapping a Recent Winners win opens its bet details: for example, a $0.50 bet paying $48.00 at 96x.' },
           ] },
         ],
       },
@@ -108,9 +173,13 @@ const projects = [
         heading: 'Why social proof works.',
         blocks: [
           { type: 'p', text: 'Seeing other people act shapes what we do next. The research behind both widgets comes from e-commerce and from gambling venues.' },
-          { type: 'points', columns: true, cols: 2, items: [
+          { type: 'h3', text: 'In e-commerce' },
+          { type: 'points', columns: true, cols: 2, stack: true, items: [
             { stat: '270%', title: 'Higher purchase likelihood', text: 'Products with five reviews against none. Spiegel Research Center, Northwestern University (2017).' },
             { stat: '+3.55%', title: 'Mobile conversion lift', text: 'From social proof messaging. Fabletics × Taggstar test, via the U.S. Chamber of Commerce.' },
+          ] },
+          { type: 'h3', text: 'In gambling venues' },
+          { type: 'points', columns: true, cols: 2, stack: true, items: [
             { stat: 'More bets', title: 'When others’ wins are visible', text: 'Players shown other players’ wins placed more bets. Rockloff & Dyer (2007), Journal of Gambling Studies.' },
             { stat: '+12%', title: 'More bets per session', text: 'In venues with 6–10 machines against one; 93,034 players. Sagoe et al. (2018), Frontiers in Psychology.' },
           ] },
@@ -122,7 +191,15 @@ const projects = [
         eyebrow: 'Measurement',
         heading: 'Tracking first, results to follow.',
         blocks: [
-          { type: 'p', text: 'Google Tag Manager events are in place for both widgets, covering each step from seeing a win to opening the game. I will add measured results once there is enough data to compare.' },
+          { type: 'p', text: 'Google Tag Manager events are in place for both widgets, one at each step from seeing a win to opening the game. I will add the counts and the rate between each step once there is enough data to compare.' },
+          { type: 'funnel', steps: [
+            { title: 'Widget seen', text: 'Recent Winners or Major Winners scrolls into view' },
+            { title: 'Win opened', text: 'A win tapped, or Watch pressed' },
+            { title: 'Bet details or replay viewed', text: 'The bet behind the win, or the winning spin' },
+            { title: 'Play tapped', text: 'From the bet details or the replay' },
+            { title: 'Game opened', text: 'The same game launches' },
+          ] },
+          { type: 'caption', text: 'The tracked journey. Counts and step-to-step rates will be added once there is enough data.' },
         ],
       },
       {
