@@ -84,7 +84,7 @@ const projects = [
         heading: 'Big wins, front and centre.',
         blocks: [
           { type: 'p', text: 'One showcase for the biggest wins. The top win leads the lobby with a replay of the spin that landed it, and the rest snap into view as players swipe. From the replay, one tap opens the same game.' },
-          { type: 'video', full: true, src: '/videos/major-winners-v2-1440p.mp4', mobileSrc: '/videos/major-winners-v2-720p.mp4', poster: '/images/social-proofing/major-winners-v2-poster.jpg', alt: 'Major Winners: a wall of wins filtered down to the biggest, a real winning spin on replay and opening the game' },
+          { type: 'video', full: true, src: '/videos/major-winners-v3-1440p.mp4', mobileSrc: '/videos/major-winners-v3-720p.mp4', poster: '/images/social-proofing/major-winners-v3-poster.jpg', alt: 'Major Winners: wins circling the lobby, filtered down to the biggest, a real winning spin on replay and opening the game' },
           { type: 'caption', text: 'Major Winners, from the showcase to the replay to the game. The replay is a real winning spin; other amounts are placeholder data.' },
           { type: 'h3', text: 'How it works' },
           { type: 'points', items: [
