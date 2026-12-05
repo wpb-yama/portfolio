@@ -8,6 +8,7 @@ import { labItems } from '@/data/labs';
 import SectionRail from '@/components/SectionRail';
 import SystemMap from '@/components/SystemMap';
 import Arrow from '@/components/Arrow';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import BeforeAfter from '@/components/BeforeAfter';
 import { BlueprintOverlay } from '@/components/Blueprint';
 import { rememberProject } from '@/components/ProjectCardTransition';
@@ -816,10 +817,6 @@ export default function CaseStudyLayout({ project, embedded = false }) {
         @media (max-width: 720px) { .cs-head.has-card { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
         .cs-head-card { box-shadow: 0 18px 40px -22px rgba(0,0,0,.35); }
         .cs-intro-play:hover > span { transform: scale(1.08); }
-        .cs-back { transition: color .2s ease; }
-        .cs-back:hover { color: var(--ink) !important; }
-        .cs-back-arrow { transition: transform .2s ease; }
-        .cs-back:hover .cs-back-arrow { transform: translateX(-3px); }
         @media (max-width: 640px) {
           .cs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .cs-stack { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
@@ -868,9 +865,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
       {/* Hero */}
       <header style={{ maxWidth: 888, margin: '0 auto', padding: '40px 24px 0' }}>
         {(!embedded || lab) && (
-          <Link href={lab ? '/playground' : '/projects'} className="cs-back" style={{ fontSize: 14, color: 'var(--ink-soft)', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none', margin: '0 0 28px' }}>
-            <Arrow dir="left" className="cs-back-arrow" />{lab ? 'All playground' : 'All projects'}
-          </Link>
+          <Breadcrumbs section={lab ? { href: '/playground', label: 'Playground' } : { href: '/projects', label: 'Projects' }} current={lab?.title ?? project.title} />
         )}
         {/* Title left, the project's card top-right. The card shares a view-transition name with
             the card on /projects, so clicking one slides it up here. */}
