@@ -540,12 +540,15 @@ function Block({ b, numbered = true }) {
   );
   // Numbered problem cards in a hairline grid (two per row; one on phones).
   if (b.type === 'problems') return (
-    <div className="cs-stack" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.items.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 20, overflow: 'hidden', margin: '8px 0 24px' }}>
+    // Compact: the number sits beside the title; hairline dividers on every screen size.
+    <div className="cs-problems" style={{ display: 'grid', gridTemplateColumns: `repeat(${b.items.length === 3 ? 3 : 2}, minmax(0, 1fr))`, gap: 1, background: 'var(--line)', border: '1px solid var(--line)', borderRadius: 18, overflow: 'hidden', margin: '8px 0 24px' }}>
       {b.items.map((it, i) => (
-        <div key={i} style={{ background: 'var(--paper)', padding: '28px 30px 30px' }}>
-          <p style={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.2em', color: 'var(--accent)', margin: 0 }}>{String(i + 1).padStart(2, '0')}</p>
-          <p style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3, color: 'var(--ink)', margin: '16px 0 8px' }}>{it.title}</p>
-          <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--ink-soft)', margin: 0, maxWidth: 420 }}>{it.text}</p>
+        <div key={i} style={{ background: 'var(--paper)', padding: '20px 24px 22px', display: 'grid', gridTemplateColumns: '26px minmax(0, 1fr)', columnGap: 10, alignContent: 'start' }}>
+          <span style={{ fontFamily: mono, fontSize: 11.5, letterSpacing: '0.08em', color: 'var(--accent)', lineHeight: '22px' }}>{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <p style={{ fontSize: 16.5, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.35, color: 'var(--ink)', margin: '0 0 5px' }}>{it.title}</p>
+            <p style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0 }}>{it.text}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -848,6 +851,7 @@ export default function CaseStudyLayout({ project, embedded = false }) {
           .cs-flow-box { flex: none !important; }
           .cs-flow-arrow { align-self: center; transform: rotate(90deg); padding: 4px 0 !important; }
           .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+          .cs-problems { grid-template-columns: minmax(0, 1fr) !important; }
           .cs-jr { grid-template-columns: minmax(0, 1fr) !important; row-gap: 12px; }
           .cs-jr-link { display: none !important; }
           .cs-jr-end { justify-self: stretch; }
